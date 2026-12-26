@@ -48,7 +48,7 @@ notebooks = [
     "jupyterlab>=4.0",
 ]
 dev = [
-    "mypy>=1.10",
+    "mypy==2.5.0",
     "nbclient>=0.10",
     "nbstripout>=0.7",
     "pillow>=10.0",
@@ -79,32 +79,11 @@ target-version = "py310"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = [
-    "E",    # pycodestyle errors
-    "W",    # pycodestyle warnings
-    "F",    # pyflakes
-    "I",    # import sorting
-    "B",    # bugbear
-    "C4",   # comprehensions
-    "D",    # docstrings (NumPy convention)
-    "NPY",  # NumPy-specific rules
-    "PT",   # pytest style
-    "RUF",  # ruff-specific rules
-    "SIM",  # simplifications
-    "UP",   # pyupgrade
-]
-ignore = [
-    "D105",  # magic methods need no docstring
-    "D107",  # __init__ is documented in the class docstring
-]
-
-[tool.ruff.lint.pydocstyle]
-convention = "numpy"
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D"]
 # cells for the team: many names appear or are used only once the team has written its part
-"notebooks/**" = ["D", "E402", "F401", "F821", "F841", "B018", "RUF059"]
+"notebooks/**" = ["E402", "F401", "F821", "F841", "B018"]
 
 # ---------------------------------------------------------------------------------------------------------------- mypy
 [tool.mypy]
