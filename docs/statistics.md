@@ -1,0 +1,81 @@
+# Statistics on one page
+
+Three ideas return in every block of the project: the likelihood, the unbinned likelihood and the coverage.
+
+## Likelihood and posterior
+
+The **likelihood** $L(\theta) = p(x \mid \theta)$ says how probable the observed data $x$ are for given parameters
+$\theta$. The best fit is its maximum. A region with $-2 \Delta \ln L \lt 1$ around the best value of one parameter holds
+the truth in about 68% of all experiments. For two parameters the limit is 2.3.
+
+The **posterior** $p(\theta \mid x)$ says how probable the parameters are for given data. Bayes' theorem connects both:
+
+```math
+p(\theta \mid x) = \frac{p(x \mid \theta)\, \pi(\theta)}{p(x)}
+```
+
+The **prior** $\pi(\theta)$ is what you know before the measurement. In simulation-based inference it is also the
+distribution from which you draw the parameters of the simulated examples.
+
+If the prior is flat, the posterior has the shape of the likelihood. This is the case for our flashes. Their simulated
+energies are uniform between 0.8 and 9 MeV, and their places are uniform in the scintillator.
+
+## From one event to many
+
+An analysis has thousands of events. Every event $i$ is antineutrino or background, and nobody knows which. With $N_s$
+antineutrinos and $N_b$ background events the likelihood of all events is
+
+```math
+-2 \ln L = 2 (N_s + N_b) - 2 \sum_i \ln \left[ N_s\, p_s(x_i) + N_b\, p_b(x_i) \right]
+```
+
+Here $p_s$ and $p_b$ are the densities of one event for both kinds. The first term comes from the Poisson fluctuation of
+the total number. This is called the **extended unbinned likelihood**. A histogram does the same with counts in bins. A
+histogram with very small bins and no cut gives the same result.
+
+An unbinned analysis is not better by itself. It is better when every event brings more than one number, for example its
+energy and its radius. In a histogram of the energy the radius is lost.
+
+## The density of one event
+
+What is $p_s(x_i)$ for the light $x_i$ of one flash? The light does not tell the energy exactly, so all true energies
+contribute:
+
+```math
+p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int q_i(E)\, \frac{p_s(E)}{\pi(E)}\, dE
+```
+
+The second form uses Bayes' theorem. The posterior $q_i(E)$ of the event stands where the likelihood of its light was. The
+constant in front is the same for antineutrinos and background, so it drops out of the fit.
+
+This is the bridge from the reconstruction to the physics. A network gives the posterior of every event once. After that
+you can ask any question about the spectrum $p_s(E)$, without a new training. Astronomers use the same step to learn
+about all black holes from the posteriors of single gravitational waves
+([arXiv:1809.02293](https://arxiv.org/abs/1809.02293), Section 5).
+
+## Coverage
+
+<p align="center">
+  <img src="img/statistics/coverage.gif" width="760" alt="Animation: the 68% intervals of the energy appear for one simulated flash after another, blue if they hold the true energy and red if they miss it, and the fraction that holds it settles near 68%">
+  <br>
+  <em>Left: the 68% interval of the energy for one simulated flash after another, minus the true energy. A blue interval
+  holds the truth, a red one misses it. About one third must miss it. Right: the fraction of blue intervals so far.</em>
+</p>
+
+A posterior makes a claim: "with 68% probability the energy lies in this interval". For simulated events you know the
+truth, so you can count how often the claim is right. This fraction is the **coverage**.
+
+- Coverage equal to the claim: the posterior is honest.
+- Coverage below the claim: the posterior is too narrow. It is **overconfident**.
+- Coverage above the claim: the posterior is too wide. It wastes information, but it does not mislead.
+
+With $N$ events the coverage scatters by $\sqrt{p (1 - p) / N}$. For 68% and 1000 events this is 1.5%.
+
+A good coverage on simulated events tells that the network has learned the simulation. It does not tell that the
+simulation is right. For this you need real events with a known truth, for example from a calibration source.
+
+## Closure test
+
+An analysis also makes claims, for example that $\sin^2 \theta_{12}$ is $0.31 \pm 0.01$. You test them in the same way. Simulate
+many complete data sets with a known truth, analyze each one, and look at the results. Their mean must be the truth, and
+their spread must be the claimed uncertainty. Do this before you look at the real data.
