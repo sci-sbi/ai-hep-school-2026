@@ -37,7 +37,7 @@ FUEL = (
 )
 #: Lines of the background: energy [MeV] and fraction of the events (gammas of 40K and 208Tl).
 LINES = ((1.46, 0.15), (2.61, 0.25))
-LINE_WIDTH = 0.02  #: width given to the lines, much smaller than the resolution [MeV]
+LINE_WIDTH = 0.03  #: width given to the lines [MeV], smaller than the resolution and wide enough for a grid of 0.04 MeV
 
 _GRID = np.linspace(*ENERGY_RANGE, 4101)
 

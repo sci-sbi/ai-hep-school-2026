@@ -76,3 +76,10 @@ def test_drawn_background_is_close_to_the_edge():
     depth = 17.7 - np.hypot(flashes[:, 1], flashes[:, 2])
     assert (depth < 0.6).mean() == pytest.approx(1 - 1 / np.e, abs=0.02)
     assert ((flashes[:, 0] > 2.5) & (flashes[:, 0] < 2.7)).mean() == pytest.approx(0.27, abs=0.02)
+
+
+@pytest.mark.parametrize("step", [0.01, 0.04])
+def test_a_coarse_grid_holds_the_lines(step):
+    """A sum over a grid of 0.04 MeV, as in the analysis, keeps the whole background."""
+    grid = np.arange(ENERGY_RANGE[0] + step / 2, ENERGY_RANGE[1], step)
+    assert background_spectrum(grid).sum() * step == pytest.approx(1, abs=2e-3)
