@@ -1,12 +1,10 @@
-"""Pictures: the style of all plots, the detector with its sensors, the ways of photons and posterior regions."""
+"""Pictures of the detector with its sensors, of the ways of photons and of posterior regions."""
 
 from __future__ import annotations
 
-import sys
 from collections.abc import Sequence
 from typing import Any
 
-import matplotlib as mpl
 import numpy as np
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import LinearSegmentedColormap, Normalize
@@ -15,52 +13,13 @@ from matplotlib.patches import Circle, Wedge
 
 from .detector import Detector
 from .light import Path
+from .style import NPE, TRUTH
 
-__all__ = [
-    "BACKGROUND",
-    "CLASSICAL",
-    "NPE_COLOR",
-    "TRUTH",
-    "density_on_grid",
-    "draw_detector",
-    "draw_paths",
-    "draw_region",
-    "draw_truth",
-    "region_levels",
-    "set_style",
-]
+__all__ = ["density_on_grid", "draw_detector", "draw_paths", "draw_region", "draw_truth", "region_levels"]
 
-NPE_COLOR = "royalblue"  #: NPE, in every plot
-CLASSICAL = "peru"  #: the classical fit
-BACKGROUND = "firebrick"  #: background events
-TRUTH = "gold"  #: the true values (a star)
+WATER, SCINTILLATOR, OUTLINE = "#dfeaf5", "#f7fbff", "royalblue"  #: fill of the two liquids and the line between them
 PATH_COLORS = {"direct": "royalblue", "reflected": "firebrick", "scattered": "gray", "absorbed": "lightgray"}
 CHARGE_MAP = LinearSegmentedColormap.from_list("charge", ["black", "#8a8a8a", "#1bb07a"])
-
-
-def set_style() -> None:
-    """Set the style of all plots: ticks inside on four sides, no grid, DejaVu Sans, sharp in a notebook."""
-    settings: dict[str, Any] = {
-        "font.family": "DejaVu Sans",
-        "font.size": 12,
-        "axes.labelsize": 13,
-        "axes.linewidth": 1.25,
-        "axes.grid": False,
-        "legend.fontsize": 10,
-        "lines.linewidth": 2,
-        "savefig.dpi": 200,
-        "savefig.bbox": "tight",
-        "xtick.top": True,
-        "ytick.right": True,
-    }
-    for axis in ("xtick", "ytick"):
-        settings |= {f"{axis}.direction": "in", f"{axis}.minor.visible": True, f"{axis}.labelsize": 12}
-        settings |= {f"{axis}.major.size": 6, f"{axis}.minor.size": 3.5, f"{axis}.major.width": 1.25}
-    mpl.rcParams.update(settings)  # type: ignore[arg-type]
-    if "ipykernel" in sys.modules:  # in a notebook: twice as many pixels, the same size
-        from matplotlib_inline.backend_inline import set_matplotlib_formats
-
-        set_matplotlib_formats("retina")
 
 
 def draw_detector(
@@ -80,8 +39,8 @@ def draw_detector(
         Add a color bar for the charges.
     """
     detector = detector or Detector()
-    ax.add_patch(Circle((0, 0), detector.wall, fc="#dfeaf5", ec="none", zorder=0))
-    ax.add_patch(Circle((0, 0), detector.radius, fc="#f7fbff", ec=NPE_COLOR, lw=1.6, zorder=1))
+    ax.add_patch(Circle((0, 0), detector.wall, fc=WATER, ec="none", zorder=0))
+    ax.add_patch(Circle((0, 0), detector.radius, fc=SCINTILLATOR, ec=OUTLINE, lw=1.6, zorder=1))
     scale = Normalize(0, max(1, charge.max()) if charge is not None else 1)
     thick, half = 0.055 * detector.wall, np.degrees(detector.half_width)
     for i, angle in enumerate(np.degrees(detector.angles)):
@@ -142,7 +101,7 @@ def region_levels(density: np.ndarray, probabilities: Sequence[float] = (0.68, 0
 def draw_region(
     ax: Any,
     samples: np.ndarray,
-    color: str = NPE_COLOR,
+    color: str = NPE,
     probabilities: Sequence[float] = (0.68, 0.95),
     points: bool = True,
 ) -> None:

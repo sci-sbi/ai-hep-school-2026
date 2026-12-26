@@ -15,7 +15,7 @@ import torch
 
 from .classical import ClassicalFit, LightMap
 from .detector import Detector
-from .drawing import draw_detector, draw_paths, draw_region, draw_truth, set_style
+from .drawing import draw_detector, draw_paths, draw_region, draw_truth
 from .events import Events, load_events
 from .light import Path, follow
 from .neutrinos import (
@@ -33,6 +33,7 @@ from .npe import NPE, History
 from .priors import Box, FlashPrior
 from .reconstruction import Reconstruction, network_input, turn
 from .simulation import simulate, simulate_paths, uniform_flashes
+from .style import set_style
 
 __version__ = "0.1.0"
 
