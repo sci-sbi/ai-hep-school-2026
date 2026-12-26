@@ -59,8 +59,21 @@ def test_the_average_over_the_place_agrees_with_samples(reconstruction: Reconstr
 
 
 def test_real_events_cannot_train(detector: Detector, events: Events):
+    real = Events(events.charge[:10], events.first[:10])
     with pytest.raises(ValueError, match="truth"):
-        Reconstruction(detector).fit(Events(events.charge[:10], events.first[:10]), verbose=False)
+        Reconstruction(detector).fit(real, verbose=False)
+    with pytest.raises(ValueError, match="truth"):
+        LightMap(real, detector)
+
+
+def test_a_turned_event_has_the_same_density_at_its_truth(
+    reconstruction: Reconstruction, detector: Detector, events: Events
+):
+    """The detector looks the same in every direction, so an event and its truth may be turned by five sensors."""
+    some = events[slice(0, 200)]
+    truth = np.column_stack([some.energy, turn(some.truth[:, 1:], np.full(200, 5), detector)])
+    turned = Events(np.roll(some.charge, 5, axis=1), np.roll(some.first, 5, axis=1), truth)
+    np.testing.assert_allclose(reconstruction.log_prob(turned), reconstruction.log_prob(some), atol=2e-3)
 
 
 @pytest.fixture(scope="module")
