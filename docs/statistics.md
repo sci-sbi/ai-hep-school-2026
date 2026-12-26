@@ -33,8 +33,9 @@ Here $p_s$ and $p_b$ are the densities of one event for both kinds. The first te
 the total number. This is called the **extended unbinned likelihood**. A histogram does the same with counts in bins. A
 histogram with very small bins and no cut gives the same result.
 
-An unbinned analysis is not better by itself. It is better when every event brings more than one number, for example its
-energy and its radius. In a histogram of the energy the radius is lost.
+An unbinned analysis is not better by itself. It pays off when every event brings more than one number, for example its
+energy and its radius. A histogram of the energy loses the radius. A histogram in energy and radius keeps it, but with every
+further number the bins become more and the events in each of them fewer. An unbinned analysis has no such limit.
 
 ## The density of one event
 
@@ -48,11 +49,16 @@ p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int q_i(E)\, \frac{p_s(
 The second form uses Bayes' theorem. The posterior $q_i(E)$ of the event stands where the likelihood of its light was. The
 constant in front is the same for antineutrinos and background, so it drops out of the fit.
 
+This is the whole formula for the antineutrinos, because their places are uniform, as in the training. The background prefers
+the edge. Its density has one more factor in the integral: how much more likely the background is at a place, averaged over
+the posterior of the place.
+
 <p align="center">
   <img src="img/statistics/one_event.gif" width="760" alt="Animation: the spectrum of the antineutrinos changes with the mass difference, and the densities of two events with narrow posteriors follow it, one grows while the other one falls">
   <br>
-  <em>Left: the spectrum for a changing mass difference, and the posteriors of two events. Right: the density of both events, which
-  is the spectrum averaged over their posteriors. Event A prefers a large mass difference, event B a small one.</em>
+  <em>Left: the spectrum for a changing mass difference, and the posteriors of two events (their height is not to scale).
+  Right: the density of both events, which is the spectrum averaged over their posteriors. Event A prefers a large mass
+  difference, event B a small one.</em>
 </p>
 
 This is the bridge from the reconstruction to the physics. A network gives the posterior of every event once. After that
@@ -85,8 +91,12 @@ truth, so you can count how often the claim is right. This fraction is the **cov
 
 With $N$ events the coverage scatters by $\sqrt{p (1 - p) / N}$. For 68% and 1000 events this is 1.5%.
 
-A good coverage on simulated events tells that the network has learned the simulation. It does not tell that the
-simulation is right. For this you need real events with a known truth, for example from a calibration source.
+A good coverage on simulated events tells that the widths are honest on average. Two things it does not tell:
+
+- **How much the network has learned.** An answer that is always the prior has a perfect coverage and says nothing about the
+  event. The loss tells the difference.
+- **Whether the simulation is right.** For this you need real events with a known truth, for example from a calibration
+  source.
 
 ## Closure test
 
