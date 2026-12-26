@@ -28,6 +28,8 @@ The light flies in all directions to the **sensors** on the wall. Every sensor r
 
 These 128 numbers are all you get from one event. From them you reconstruct $E$, $x$ and $y$.
 
+<p align="center"><img src="img/detector/moving.gif" width="760" alt="Animation: a flash moves from the center to the edge of the detector. The sensors close to it get more and more light, and the times of the first photons spread between 10 and 180 ns"><br><em>A flash of 4 MeV moves from the center to the edge. Left: the light in the sensors. Right: the time of the first photon in every sensor. Every point is the typical value of 200 flashes.</em></p>
+
 **Our detector is a flat JUNO.** JUNO is a sphere with 20 000 tons of scintillator in China. We take a disc with nearly the
 same radius, a ring of water around it, and 64 sensors. The disc is much easier to draw and to simulate, and it
 shows the same effects at the edge. We leave out:
