@@ -43,10 +43,10 @@ PAGES = ["README.md", *(f"docs/{p.name}" for p in sorted((ROOT / "docs").glob("*
 def test_local_links_and_pictures_exist(page: str):
     path = ROOT / page
     if path.suffix == ".ipynb":
-        text = "\n".join("".join(cell["source"]) for cell in cells(path.stem) if cell["cell_type"] == "markdown")
+        text = "\n".join("".join(cell["source"]) for cell in cells(path.stem))
     else:
         text = path.read_text(encoding="utf-8")
-    targets = re.findall(r"\]\(([^)#\s]+)[^)]*\)", text) + re.findall(r'src="([^"]+)"', text)
+    targets = re.findall(r"\]\(([^)#\s]+)[^)]*\)", text) + re.findall(r'(?:src=|Image\()"([^"]+)"', text)
     for target in targets:
         if not target.startswith(("http://", "https://", "mailto:")):
             assert (path.parent / target).exists(), f"{page} points to {target}, which does not exist"
