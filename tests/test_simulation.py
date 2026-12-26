@@ -1,5 +1,7 @@
 """The simulator turns flashes into events that can be repeated, stored and trusted."""
 
+from collections.abc import Callable
+
 import numpy as np
 import pytest
 
@@ -79,3 +81,17 @@ def test_real_events_have_no_truth(events: Events):
     real = Events(events.charge[:3], events.first[:3])
     with pytest.raises(ValueError, match="not known"):
         _ = real.energy
+
+
+@pytest.mark.parametrize(
+    ("build", "reason"),
+    [
+        (lambda: Detector(radius=20.0), "radius < wall"),
+        (lambda: Detector(coverage=1.5), "coverage between 0 and 1"),
+        (lambda: Events(np.zeros(64), np.zeros(64)), "must have the shape"),
+        (lambda: Events(np.zeros((2, 64)), np.zeros((2, 64)), np.zeros((3, 3))), "truth must have the shape"),
+    ],
+)
+def test_a_wrong_input_is_refused_with_its_reason(build: Callable[[], object], reason: str):
+    with pytest.raises(ValueError, match=reason):
+        build()
