@@ -3,10 +3,22 @@
 
 import torch
 
+from .detector import Detector
+from .events import Events, load_events
+from .light import Path, follow
+from .simulation import simulate, simulate_paths, uniform_flashes
 
 __version__ = "0.1.0"
 
 __all__ = [
+    "Detector",
+    "Events",
+    "Path",
+    "follow",
+    "load_events",
+    "simulate",
+    "simulate_paths",
+    "uniform_flashes",
 ]
 
 

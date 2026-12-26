@@ -1,0 +1,91 @@
+"""The photons follow the laws of optics, and none of them gets lost."""
+
+import math
+
+import numpy as np
+import pytest
+import torch
+
+from prob_reco_school import Detector, follow, simulate, simulate_paths
+from prob_reco_school.detector import SPEED_OF_LIGHT
+from prob_reco_school.light import reflection_probability
+
+
+def generator(seed: int) -> torch.Generator:
+    return torch.Generator().manual_seed(seed)
+
+
+def test_reflection_at_normal_incidence_is_the_textbook_value():
+    """Closed form: ((n1 - n2) / (n1 + n2))^2."""
+    probability, cos_out = reflection_probability(torch.ones(1), 1.49, 1.33)
+    assert probability.item() == pytest.approx(((1.49 - 1.33) / (1.49 + 1.33)) ** 2, rel=1e-4)
+    assert cos_out.item() == pytest.approx(1)
+
+
+def test_light_beyond_the_critical_angle_is_totally_reflected():
+    """Snell's law: the critical angle is arcsin(n2 / n1)."""
+    critical = math.asin(1.33 / 1.49)
+    angles = torch.tensor([critical - 0.01, critical + 0.01, 1.5])
+    probability, _ = reflection_probability(torch.cos(angles), 1.49, 1.33)
+    assert probability[0] < 0.8
+    assert probability[1:].tolist() == pytest.approx([1, 1])
+
+
+def test_no_light_is_reflected_between_equal_media():
+    probability, cos_out = reflection_probability(torch.linspace(0.1, 1, 10), 1.4, 1.4)
+    torch.testing.assert_close(probability, torch.zeros(10), atol=1e-6, rtol=0)
+    torch.testing.assert_close(cos_out, torch.linspace(0.1, 1, 10))
+
+
+def test_light_from_the_center_arrives_after_the_straight_flight():
+    """Without scattering every photon from the center flies along the radius."""
+    clear = Detector(absorption=1e9, scattering=1e9, coverage=1.0)
+    x = torch.zeros(20_000)
+    arrivals = follow(x, x, clear, generator(1))
+    direct = arrivals.time[arrivals.time < 1.01 * arrivals.time.min()]
+    expected = (clear.radius * clear.n_scintillator + (clear.wall - clear.radius) * clear.n_water) / SPEED_OF_LIGHT
+    assert direct.median().item() == pytest.approx(expected, rel=1e-5)
+    assert (arrivals.sensor >= 0).all()  # a ring without gaps and a clear scintillator lose nothing
+    assert len(direct) / len(x) == pytest.approx(1 - ((1.49 - 1.33) / 2.82) ** 2, abs=3e-3)
+
+
+def test_the_trapped_fraction_of_the_light_is_the_geometric_one():
+    """A flash at radius r sends light to the edge at the angle arcsin(r sin(a) / R).
+
+    In a clear detector the light beyond the critical angle goes around forever, so it never arrives.
+    """
+    clear = Detector(absorption=1e9, scattering=1e12, coverage=1.0)
+    r = 16.8
+    x = torch.full((100_000,), r)
+    arrivals = follow(x, torch.zeros_like(x), clear, generator(2))
+    trapped = 1 - 2 / math.pi * math.asin(clear.reflection_radius / r)
+    assert (arrivals.sensor < 0).float().mean().item() == pytest.approx(trapped, abs=0.005)
+
+
+def test_paths_and_the_fast_way_give_the_same_light():
+    """The pictures follow every reflection, the simulation jumps over them. Both must see the same."""
+    detector, n = Detector(), 40_000
+    x = torch.full((n,), 16.8)
+    fast, slow = (follow(x, torch.zeros(n), detector, generator(s), record=r) for s, r in ((3, False), (4, True)))
+    seen = [(a.sensor >= 0).float().mean().item() for a in (fast, slow)]
+    late = [a.time[a.sensor >= 0].mean().item() for a in (fast, slow)]
+    assert seen[0] == pytest.approx(seen[1], abs=4 * math.sqrt(0.5 / n))
+    assert late[0] == pytest.approx(late[1], rel=0.03)
+
+
+def test_paths_start_at_the_flash_and_end_at_the_wall():
+    detector = Detector()
+    for path in simulate_paths(10, -5, 50, detector, seed=5).paths:
+        assert path.points[0] == pytest.approx([10, -5])
+        assert np.all(np.diff(path.times) >= 0)
+        if path.fate != "absorbed":
+            assert np.hypot(*path.points[-1]) == pytest.approx(detector.wall, rel=1e-4)
+
+
+def test_the_light_per_mev_falls_where_total_reflection_starts():
+    """The detector collects most light just inside the reflection radius (as in the figure of the introduction)."""
+    places = [0, 15.5, 17.5]
+    flashes = np.repeat([[2.0, r, 0.0] for r in places], 1000, axis=0)
+    light = simulate(flashes, seed=6).charge.sum(axis=1).reshape(3, 1000).mean(axis=1) / 2
+    assert light[1] > 1.05 * light[0]
+    assert light[1] > 1.05 * light[2]
