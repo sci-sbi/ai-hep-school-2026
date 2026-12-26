@@ -31,7 +31,11 @@ CHARGE_MAP = LinearSegmentedColormap.from_list("charge", ["black", "#8a8a8a", "#
 
 
 def draw_detector(
-    ax: Any, detector: Detector | None = None, charge: np.ndarray | None = None, bar: bool = True
+    ax: Any,
+    detector: Detector | None = None,
+    charge: np.ndarray | None = None,
+    bar: bool = True,
+    brightest: float | None = None,
 ) -> None:
     """Draw the scintillator, the water and the ring of sensors.
 
@@ -45,11 +49,15 @@ def draw_detector(
         Photons in every sensor of one event, shape ``[n_sensors]``. They color the sensors.
     bar
         Add a color bar for the charges.
+    brightest
+        The charge with the brightest color (default: the largest charge of the event). Set it to compare events.
     """
     detector = detector or Detector()
     ax.add_patch(Circle((0, 0), detector.wall, fc=WATER, ec="none", zorder=0))
     ax.add_patch(Circle((0, 0), detector.radius, fc=SCINTILLATOR, ec=OUTLINE, lw=1.6, zorder=1))
-    scale = Normalize(0, max(1, charge.max()) if charge is not None else 1)
+    if brightest is None:
+        brightest = 1 if charge is None else max(1, charge.max())
+    scale = Normalize(0, brightest)
     thick, half = 0.055 * detector.wall, np.degrees(detector.half_width)
     for i, angle in enumerate(np.degrees(detector.angles)):
         color = CHARGE_MAP(scale(charge[i])) if charge is not None else "dimgray"
