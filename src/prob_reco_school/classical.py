@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 
 from .detector import SPEED_OF_LIGHT, Detector
@@ -73,7 +76,11 @@ class LightMap:
         numpy.ndarray
             Photons per MeV, shape ``[..., n_sensors]``.
         """
-        level, angle = self._coordinates(np.asarray(places, dtype=np.float64))
+        return np.exp(self.log_light(places))
+
+    def log_light(self, places: np.ndarray) -> np.ndarray:
+        """Return the logarithm of :meth:`light` (bilinear in the squared radius and the angle)."""
+        level, angle = self._coordinates(np.asarray(places))
         i = np.clip(level[..., None] * self.N_RADIUS - 0.5, 0, self.N_RADIUS - 1.001)
         j = np.clip(angle / np.pi * self.N_ANGLE - 0.5, 0, self.N_ANGLE - 1.001)
         i0, j0 = i.astype(np.int64), j.astype(np.int64)
@@ -81,7 +88,7 @@ class LightMap:
         k = i0 * width + j0
         low = (1 - b) * t[k] + b * t[k + 1]
         high = (1 - b) * t[k + width] + b * t[k + width + 1]
-        return np.exp((1 - a) * low + a * high)
+        return (1 - a) * low + a * high
 
     def flight_time(self, places: np.ndarray) -> np.ndarray:
         """Return the time of a straight flight from ``places`` to every sensor [ns], shape ``[..., n_sensors]``."""
@@ -116,10 +123,11 @@ class ClassicalFit:
         grid = np.stack(np.meshgrid(axis, axis, indexing="ij"), -1).reshape(-1, 2)
         self._grid = grid[np.hypot(*grid.T) < self.detector.radius]
 
-    def fit(self, events: Events, at_once: int = 2000) -> np.ndarray:
-        """Return the best ``(E, x, y)`` of every event, shape ``[N, 3]``."""
-        parts = [self._fit(events[slice(i, i + at_once)]) for i in range(0, len(events), at_once)]
-        return np.concatenate(parts)
+    def fit(self, events: Events, at_once: int = 250) -> np.ndarray:
+        """Return the best ``(E, x, y)`` of every event, shape ``[N, 3]``. The events are shared between threads."""
+        parts = [events[slice(i, i + at_once)] for i in range(0, len(events), at_once)]
+        with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
+            return np.concatenate(list(pool.map(self._fit, parts)))
 
     def cost(self, event: Events, places: np.ndarray) -> np.ndarray:
         """Return ``-2 ln L`` of one event for flashes at ``places`` ``[P, 2]``, up to a constant, shape ``[P]``."""
@@ -144,8 +152,8 @@ class ClassicalFit:
 
     def _cost(self, places: np.ndarray, charge: np.ndarray, time: np.ndarray, weight: np.ndarray) -> np.ndarray:
         """Return ``-2 ln L`` up to a constant, at the best energy and time of the flash for every place."""
-        light = self.map.light(places)
-        log_l = (charge * np.log(light)).sum(-1) - charge.sum(-1) * np.log(light.sum(-1))
+        log_light = self.map.log_light(places)
+        log_l = (charge * log_light).sum(-1) - charge.sum(-1) * np.log(np.exp(log_light).sum(-1))
         late = time - self.map.flight_time(places)
         mean = (weight * late).sum(-1) / weight.sum(-1)
         return -2 * log_l + (weight * (late - mean[..., None]) ** 2).sum(-1)
