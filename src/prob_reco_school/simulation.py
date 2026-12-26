@@ -52,7 +52,8 @@ def simulate(
         raise ValueError("flashes must have the shape [N, 3], with every place inside the scintillator")
     n, s = len(flashes), detector.n_sensors
     generator = torch.Generator(device).manual_seed(seed)
-    n_photons = np.random.default_rng(seed).poisson(detector.light_yield * flashes[:, 0])
+    mean = torch.as_tensor(detector.light_yield * flashes[:, 0], dtype=torch.float64, device=device)
+    n_photons = torch.poisson(mean, generator=generator).long().cpu().numpy()
     charge, first = np.zeros((n, s), dtype=np.int32), np.full((n, s), np.nan, dtype=np.float32)
     last = np.concatenate([[0], np.cumsum(n_photons)])
     start = 0

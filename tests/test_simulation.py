@@ -42,6 +42,17 @@ def test_a_turned_flash_gives_a_turned_event():
     assert np.all(np.abs(mean - turned) < 5 * np.sqrt((mean + turned) / 1000))
 
 
+def test_flashes_and_their_light_may_use_the_same_seed():
+    """Notebooks write ``simulate(uniform_flashes(n, seed=1), seed=1)``: the light must not follow the drawn places."""
+    level, pull = [], []
+    for seed in range(300):
+        flash = uniform_flashes(1, seed=seed)
+        same, other = (int(simulate(flash, seed=k).charge.sum()) for k in (seed, seed + 1000))
+        level.append((flash[0, 1] ** 2 + flash[0, 2] ** 2) / 17.7**2)
+        pull.append((same - other) / np.sqrt(same + other))
+    assert abs(np.corrcoef(level, pull)[0, 1]) < 4 / np.sqrt(300)
+
+
 def test_uniform_flashes_fill_the_disc():
     """The squared radius of a uniform disc is uniform."""
     flashes = uniform_flashes(50_000, seed=8)
