@@ -15,6 +15,7 @@ import torch
 
 from .classical import ClassicalFit, LightMap
 from .detector import Detector
+from .drawing import draw_detector, draw_paths, draw_region, draw_truth, set_style
 from .events import Events, load_events
 from .light import Path, follow
 from .neutrinos import (
@@ -51,12 +52,17 @@ __all__ = [
     "background_profile",
     "background_spectrum",
     "draw_background",
+    "draw_detector",
     "draw_neutrinos",
+    "draw_paths",
+    "draw_region",
+    "draw_truth",
     "follow",
     "load_events",
     "network_input",
     "neutrino_spectrum",
     "reactor_spectrum",
+    "set_style",
     "simulate",
     "simulate_paths",
     "survival_probability",
