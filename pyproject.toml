@@ -124,8 +124,7 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests", "src"]
-addopts = ["-ra", "--strict-markers", "--strict-config", "--doctest-modules", "-m", "not slow"]
-markers = ["slow: tests that train a network or simulate many events (run with `pytest -m slow`)"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--doctest-modules"]
 xfail_strict = true
 
 # ------------------------------------------------------------------------------------------------------------ coverage
