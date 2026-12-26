@@ -104,7 +104,8 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests", "src"]
-addopts = ["-ra", "--strict-markers", "--strict-config", "--doctest-modules"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib", "--doctest-modules"]
+filterwarnings = ["error"]
 xfail_strict = true
 
 # ------------------------------------------------------------------------------------------------------------ coverage
