@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "prob-reco-sbi-school: probabilistic event reconstruction with simulation-based inference"
+type: software
+authors:
+  - family-names: Gavrikov
+    given-names: Arsenii
+license: MIT
+repository-code: "https://github.com/ArseniiGav/prob-reco-sbi-school"
+version: 0.1.0
