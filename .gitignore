@@ -1,0 +1,49 @@
+# Simulated events and trained networks (the events of the experiment are in data/experiment/)
+/data/simulation/
+/data/networks/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python-version
+
+# Tests, coverage and type checking
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and cluster job output
+logs/
+*.log
+*.out
+*.err
+slurm-*.out
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Copies of the notebooks in which a team works
+/notebooks/my_*.ipynb
