@@ -47,8 +47,9 @@ planets, and outside of physics for neurons, epidemics and ice shelves. This pro
 </p>
 
 **How to work.** The project is not a list of tasks for every day. The team decides who does what and when. Many steps can
-run in parallel, for example trainings with different numbers of examples. In the notebooks the tools and the pictures
-are given, and you write the physics, a few lines at a time.
+run in parallel. In the introduction one half of the team can meet the detector while the other half learns about NPE, and
+then you tell each other. In the first block everybody trains with another number of examples. In the notebooks the tools
+and the pictures are given, and you write the physics, a few lines at a time.
 
 **The talk.** On the eighth day every team tells its story in 15 minutes: one event, its posterior, why you believe it, and
 what the neutrinos say. The last slide belongs to you: where would SBI help in your own work? What is simulated, which
@@ -74,7 +75,7 @@ Then go through the notebooks in this order. Work on copies (`my_1_reconstructio
 | notebook | read before |
 |---|---|
 | [0a_detector.ipynb](notebooks/0a_detector.ipynb): look at flashes | [The detector and the neutrinos](docs/detector.md) |
-| [0b_one_code_three_worlds.ipynb](notebooks/0b_one_code_three_worlds.ipynb): NPE for a flash, a gravitational wave and a magnet | [Simulation-based inference](docs/sbi.md), [Machine learning for this week](docs/machine_learning.md) |
+| [0b_one_code_three_worlds.ipynb](notebooks/0b_one_code_three_worlds.ipynb): NPE for a flash, a gravitational wave and a magnet | [Simulation-based inference](docs/sbi.md) (the idea and two examples that you like), [Machine learning for this week](docs/machine_learning.md) |
 | [1_reconstruction.ipynb](notebooks/1_reconstruction.ipynb) | [Statistics on one page](docs/statistics.md) |
 | [2_trust.ipynb](notebooks/2_trust.ipynb) | |
 | [3_neutrinos.ipynb](notebooks/3_neutrinos.ipynb) | |
@@ -89,7 +90,7 @@ from prob_reco_school import Detector, Reconstruction, simulate, uniform_flashes
 detector = Detector()
 examples = simulate(uniform_flashes(20_000, detector, seed=1), detector, seed=1)  # flashes with a known truth
 network = Reconstruction(detector)
-network.fit(examples, epochs=10)  # NPE learns the posterior of the energy and the place
+network.fit(examples, epochs=10)  # a very short training: NPE learns the posterior of the energy and the place
 
 event = simulate([[3.0, 12.0, 5.0]], detector, seed=2)  # 3 MeV at x = 12 m, y = 5 m
 samples = network.sample(event, 1000)  # 1000 samples of (E, x, y) from its posterior
