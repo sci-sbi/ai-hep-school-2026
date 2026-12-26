@@ -33,6 +33,7 @@ def main() -> None:
         if path.exists():
             print(f"{path} exists already")
             continue
+        print(f"simulating {n} flashes for {path}", flush=True)
         start = time.perf_counter()
         events = simulate(uniform_flashes(n, detector, seed=seed), detector, seed=seed, device=options.device)
         events.save(path)
