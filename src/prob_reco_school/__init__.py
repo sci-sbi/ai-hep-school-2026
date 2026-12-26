@@ -6,18 +6,38 @@ import torch
 from .detector import Detector
 from .events import Events, load_events
 from .light import Path, follow
+from .neutrinos import (
+    BASELINE,
+    ENERGY_RANGE,
+    background_profile,
+    background_spectrum,
+    draw_background,
+    draw_neutrinos,
+    neutrino_spectrum,
+    reactor_spectrum,
+    survival_probability,
+)
 from .simulation import simulate, simulate_paths, uniform_flashes
 
 __version__ = "0.1.0"
 
 __all__ = [
+    "BASELINE",
+    "ENERGY_RANGE",
     "Detector",
     "Events",
     "Path",
+    "background_profile",
+    "background_spectrum",
+    "draw_background",
+    "draw_neutrinos",
     "follow",
     "load_events",
+    "neutrino_spectrum",
+    "reactor_spectrum",
     "simulate",
     "simulate_paths",
+    "survival_probability",
     "uniform_flashes",
 ]
 

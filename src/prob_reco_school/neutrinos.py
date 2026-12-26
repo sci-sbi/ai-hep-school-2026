@@ -1,0 +1,146 @@
+"""The physics: reactor antineutrinos, their oscillation, and the background from the edge of the detector.
+
+All functions take the energy of the flash, not the energy of the antineutrino. An antineutrino makes a flash with its
+own energy minus 0.782 MeV (inverse beta decay, without the small recoil of the neutron).
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from .detector import Detector
+
+__all__ = [
+    "BASELINE",
+    "ENERGY_RANGE",
+    "background_profile",
+    "background_spectrum",
+    "draw_background",
+    "draw_neutrinos",
+    "neutrino_spectrum",
+    "reactor_spectrum",
+    "survival_probability",
+]
+
+ENERGY_RANGE = (0.8, 9.0)  #: energies of the flashes in this project [MeV]
+BASELINE = 52.5  #: distance between the reactors and the detector, as for JUNO [km]
+SIN2_THETA13, DM2_31 = 0.022, 253.0  #: the other oscillation parameters, fixed; DM2_31 in 1e-5 eV^2, normal ordering
+DEPTH = 0.6  #: the background falls by a factor e in this distance from the edge [m]
+ENERGY_SHIFT = 0.782  #: energy of the antineutrino minus energy of the flash [MeV]
+ELECTRON_MASS = 0.511  #: [MeV]
+#: Fission fraction and flux ``exp(a + b E + c E^2)`` of 235U, 239Pu, 238U and 241Pu (Eq. 2 of arXiv:0807.3203).
+FUEL = (
+    (0.58, 0.870, -0.160, -0.0910),
+    (0.30, 0.896, -0.239, -0.0981),
+    (0.07, 0.976, -0.162, -0.0790),
+    (0.05, 0.793, -0.080, -0.1085),
+)
+#: Lines of the background: energy [MeV] and fraction of the events (gammas of 40K and 208Tl).
+LINES = ((1.46, 0.15), (2.61, 0.25))
+LINE_WIDTH = 0.02  #: width given to the lines, much smaller than the resolution [MeV]
+
+_GRID = np.linspace(*ENERGY_RANGE, 4101)
+
+
+def _integral(values: np.ndarray, grid: np.ndarray) -> float:
+    return float(np.sum(0.5 * (values[1:] + values[:-1]) * np.diff(grid)))
+
+
+def reactor_spectrum(energy: np.ndarray) -> np.ndarray:
+    """Return the spectrum of the flashes without oscillation, in arbitrary units.
+
+    It is the flux of the reactors times the cross section of the inverse beta decay (momentum times energy of the
+    positron).
+    """
+    antineutrino, positron = energy + ENERGY_SHIFT, energy - ELECTRON_MASS
+    flux = sum(f * np.exp(a + b * antineutrino + c * antineutrino**2) for f, a, b, c in FUEL)
+    return flux * positron * np.sqrt(np.maximum(positron**2 - ELECTRON_MASS**2, 0))
+
+
+def survival_probability(
+    energy: np.ndarray, sin2_theta12: float, dm2_21: float, distance: float = BASELINE
+) -> np.ndarray:
+    """Return the probability that an antineutrino arrives as an electron antineutrino.
+
+    Parameters
+    ----------
+    energy
+        Energy of the flash [MeV].
+    sin2_theta12
+        Mixing parameter ``sin^2 theta_12``.
+    dm2_21
+        Mass splitting in units of 1e-5 eV^2.
+    distance
+        Distance to the reactors [km].
+
+    Examples
+    --------
+    >>> float(survival_probability(np.array([2.4]), 0.307, 7.53).round(2)[0])
+    0.15
+    """
+    phase = 1.267e-2 * distance / (np.asarray(energy) + ENERGY_SHIFT)  # times dm2 in 1e-5 eV^2 gives the angle
+    s12, c12, s13, c13 = sin2_theta12, 1 - sin2_theta12, SIN2_THETA13, 1 - SIN2_THETA13
+    slow = 4 * c13**2 * s12 * c12 * np.sin(dm2_21 * phase) ** 2
+    fast = 4 * s13 * c13 * (c12 * np.sin(DM2_31 * phase) ** 2 + s12 * np.sin((DM2_31 - dm2_21) * phase) ** 2)
+    return 1 - slow - fast
+
+
+def neutrino_spectrum(energy: np.ndarray, sin2_theta12: float, dm2_21: float, distance: float = BASELINE) -> np.ndarray:
+    """Return the probability density of the flash energy of the antineutrinos [1/MeV]."""
+
+    def shape(e: np.ndarray) -> np.ndarray:
+        return reactor_spectrum(e) * survival_probability(e, sin2_theta12, dm2_21, distance)
+
+    return shape(np.asarray(energy)) / _integral(shape(_GRID), _GRID)
+
+
+def background_spectrum(energy: np.ndarray) -> np.ndarray:
+    """Return the probability density of the energy of the background [1/MeV]: a falling continuum and two lines."""
+
+    def continuum(e: np.ndarray) -> np.ndarray:
+        return np.exp(-(e - ENERGY_RANGE[0]) / 0.8) * (e < LINES[-1][0])
+
+    e = np.asarray(energy)
+    density = (1 - sum(f for _, f in LINES)) * continuum(e) / _integral(continuum(_GRID), _GRID)
+    for line, fraction in LINES:
+        density += fraction * np.exp(-0.5 * ((e - line) / LINE_WIDTH) ** 2) / (LINE_WIDTH * np.sqrt(2 * np.pi))
+    return density
+
+
+def background_profile(radius: np.ndarray, detector: Detector | None = None) -> np.ndarray:
+    """Return how much more likely a background event is at a radius than an antineutrino, as a density per area.
+
+    The antineutrinos are uniform in the scintillator. The background grows toward the edge.
+    """
+    edge = (detector or Detector()).radius
+    grid = np.linspace(0, edge, 4001)
+    norm = _integral(2 * grid / edge**2 * np.exp((grid - edge) / DEPTH), grid)
+    return np.exp((np.asarray(radius) - edge) / DEPTH) / norm
+
+
+def _draw(density: np.ndarray, grid: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
+    """Draw values from a density on a grid."""
+    total = np.cumsum(density)
+    return np.interp(rng.random(n) * total[-1], total, grid)
+
+
+def _flashes(energy: np.ndarray, r: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    phi = 2 * np.pi * rng.random(len(r))
+    return np.stack([energy, r * np.cos(phi), r * np.sin(phi)], axis=-1)
+
+
+def draw_neutrinos(
+    n: int, sin2_theta12: float, dm2_21: float, detector: Detector | None = None, *, seed: int = 0
+) -> np.ndarray:
+    """Draw flashes ``(E, x, y)`` of antineutrinos, uniform in the scintillator, shape ``[n, 3]``."""
+    rng = np.random.default_rng(seed)
+    r = (detector or Detector()).radius * np.sqrt(rng.random(n))
+    return _flashes(_draw(neutrino_spectrum(_GRID, sin2_theta12, dm2_21), _GRID, n, rng), r, rng)
+
+
+def draw_background(n: int, detector: Detector | None = None, *, seed: int = 0) -> np.ndarray:
+    """Draw flashes ``(E, x, y)`` of the background, close to the edge, shape ``[n, 3]``."""
+    rng, detector = np.random.default_rng(seed), detector or Detector()
+    grid = np.linspace(0, detector.radius, 4001)
+    r = _draw(grid * background_profile(grid, detector), grid, n, rng)
+    return _flashes(_draw(background_spectrum(_GRID), _GRID, n, rng), r, rng)
