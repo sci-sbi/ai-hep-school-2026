@@ -121,10 +121,18 @@ class ClassicalFit:
         parts = [self._fit(events[slice(i, i + at_once)]) for i in range(0, len(events), at_once)]
         return np.concatenate(parts)
 
-    def _fit(self, events: Events) -> np.ndarray:
+    def cost(self, event: Events, places: np.ndarray) -> np.ndarray:
+        """Return ``-2 ln L`` of one event for flashes at ``places`` ``[P, 2]``, up to a constant, shape ``[P]``."""
+        return self._cost(np.asarray(places, dtype=np.float64), *(v[0] for v in self._prepare(event)))
+
+    def _prepare(self, events: Events) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Charges, corrected times and weights of the times, each ``[N, S]``. A sensor without light has no weight."""
         shift, spread = self.map.first_photon(events.charge)
-        q, weight = events.charge.astype(np.float64), 1 / spread**2
         time = np.where(events.charge > 0, np.nan_to_num(events.first) - shift, 0)
+        return events.charge.astype(np.float64), time, 1 / spread**2
+
+    def _fit(self, events: Events) -> np.ndarray:
+        q, time, weight = self._prepare(events)
         best = self._grid[self._cost_on_grid(q, time, weight).argmin(axis=1)]
         for step in (0.18, 0.05):  # look closer around the best place, twice
             side = np.arange(-4, 5) * step

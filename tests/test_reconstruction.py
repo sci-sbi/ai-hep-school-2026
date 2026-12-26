@@ -92,10 +92,7 @@ def test_the_classical_fit_finds_flashes_in_the_middle(detector: Detector, light
 
 def test_the_fast_cost_of_the_grid_is_the_plain_one(light_map: LightMap, events: Events):
     fit, some = ClassicalFit(light_map), events[slice(0, 5)]
-    shift, spread = light_map.first_photon(some.charge)
-    q, weight = some.charge.astype(float), 1 / spread**2
-    time = np.where(some.charge > 0, np.nan_to_num(some.first) - shift, 0)
-    fast = fit._cost_on_grid(q, time, weight)
+    fast = fit._cost_on_grid(*fit._prepare(some))
     for i in range(5):
-        plain = fit._cost(fit._grid, q[i], time[i], weight[i])
+        plain = fit.cost(some[np.array([i])], fit._grid)
         np.testing.assert_allclose(fast[i] - fast[i].min(), plain - plain.min(), rtol=1e-6, atol=1e-4)
