@@ -59,7 +59,7 @@ r = R \, \frac{n_{\rm water}}{n_{\rm scintillator}} = 17.7 \ {\rm m} \times \fra
 ```
 
 A photon that is totally reflected once meets the edge again at the same angle. It goes around and around. Only a scattering
-can set it free, and often it is absorbed before.
+can set it free, and about one in four is absorbed before.
 
 <p align="center"><img src="img/detector/light.png" width="760" alt="Detected photons per MeV against the radius of the flash. The curve rises from 280 in the center to 309 at 15.5 m and falls to 283 at the edge"><br><em>How much light the sensors see for each MeV. In the red region a part of the light is totally reflected. The statistical errors are smaller than the points.</em></p>
 
@@ -81,7 +81,7 @@ A neutrino can change its kind while it flies. This is **oscillation**. An elect
 muon or tau antineutrino, which cannot make a positron, and our detector does not see it. After 52.5 km only 31% of the
 flashes are left, and how many are left depends on the energy.
 
-<p align="center"><img src="img/detector/spectrum.png" width="760" alt="Energy spectrum of the flashes without oscillation, a broad peak, and with oscillation, much lower and with a broad dip near 2.4 MeV and small fast waves"><br><em>True energies of the flashes with sin²θ₁₂ = 0.307 and Δm²₂₁ = 7.53 × 10⁻⁵ eV². Both curves are divided by the maximum of the gray one.</em></p>
+<p align="center"><img src="img/detector/spectrum.png" width="760" alt="Two energy spectra: a broad peak without oscillation, and a much lower one with a dip near 2.4 MeV and small fast waves"><br><em>True energies of the flashes with sin²θ₁₂ = 0.307 and Δm²₂₁ = 7.53 × 10⁻⁵ eV². Both curves are divided by the maximum of the gray one.</em></p>
 
 **Two parameters shape the broad dip near 2.4 MeV.** The mixing parameter $\sin^2\theta_{12}$ sets how deep it is. The
 difference of two squared masses, $\Delta m^2_{21}$, sets at which energy it is. These are the two parameters that you
