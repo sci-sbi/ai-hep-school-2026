@@ -48,6 +48,13 @@ p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int q_i(E)\, \frac{p_s(
 The second form uses Bayes' theorem. The posterior $q_i(E)$ of the event stands where the likelihood of its light was. The
 constant in front is the same for antineutrinos and background, so it drops out of the fit.
 
+<p align="center">
+  <img src="img/statistics/one_event.gif" width="760" alt="Animation: the spectrum of the antineutrinos changes with the mass difference, and the densities of two events with narrow posteriors follow it, one grows while the other one falls">
+  <br>
+  <em>Left: the spectrum for a changing mass difference, and the posteriors of two events. Right: the density of both events, which
+  is the spectrum averaged over their posteriors. Event A prefers a large mass difference, event B a small one.</em>
+</p>
+
 This is the bridge from the reconstruction to the physics. A network gives the posterior of every event once. After that
 you can ask any question about the spectrum $p_s(E)$, without a new training. Astronomers use the same step to learn
 about all black holes from the posteriors of single gravitational waves
@@ -68,6 +75,13 @@ truth, so you can count how often the claim is right. This fraction is the **cov
 - Coverage equal to the claim: the posterior is honest.
 - Coverage below the claim: the posterior is too narrow. It is **overconfident**.
 - Coverage above the claim: the posterior is too wide. It wastes information, but it does not mislead.
+
+<p align="center">
+  <img src="img/statistics/widths.gif" width="760" alt="Animation: a posterior becomes narrower and wider than the right one, and the curve of the coverage against the claimed probability falls below the diagonal and rises above it">
+  <br>
+  <em>Left: a posterior that is too narrow, right or too wide. Right: how often its intervals hold the truth, for every
+  claimed probability.</em>
+</p>
 
 With $N$ events the coverage scatters by $\sqrt{p (1 - p) / N}$. For 68% and 1000 events this is 1.5%.
 
