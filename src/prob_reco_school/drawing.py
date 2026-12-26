@@ -15,7 +15,15 @@ from .detector import Detector
 from .light import Path
 from .style import NPE, TRUTH
 
-__all__ = ["density_on_grid", "draw_detector", "draw_paths", "draw_region", "draw_truth", "region_levels"]
+__all__ = [
+    "density_on_grid",
+    "draw_detector",
+    "draw_edge",
+    "draw_paths",
+    "draw_region",
+    "draw_truth",
+    "region_levels",
+]
 
 WATER, SCINTILLATOR, OUTLINE = "#dfeaf5", "#f7fbff", "royalblue"  #: fill of the two liquids and the line between them
 PATH_COLORS = {"direct": "royalblue", "reflected": "firebrick", "scattered": "gray", "absorbed": "lightgray"}
@@ -55,6 +63,13 @@ def draw_detector(
         )
     side = 1.1 * detector.wall
     ax.set(xlim=(-side, side), ylim=(-side, side), xlabel="$x$ [m]", ylabel="$y$ [m]", aspect="equal")
+
+
+def draw_edge(ax: Any, detector: Detector | None = None, **line: Any) -> None:
+    """Draw the edge of the scintillator as a line, for a picture that shows only a part of the detector."""
+    angle = np.linspace(0, 2 * np.pi, 5000)
+    x, y = (detector or Detector()).radius * np.stack([np.cos(angle), np.sin(angle)])
+    ax.plot(x, y, **({"color": "black", "lw": 1.4, "label": "Edge of the scintillator"} | line))
 
 
 def draw_truth(ax: Any, x: float, y: float, **marker: Any) -> None:
