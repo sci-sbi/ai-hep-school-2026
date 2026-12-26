@@ -12,8 +12,10 @@ the energy of a flash. The data can be a waveform or the light in all sensors. R
 the program draws each of them. You can run it as often as you like. But to compute the **likelihood** of one observation, you
 would have to add up all random ways that lead to it. For most simulators nobody can do this.
 
-SBI learns from examples instead. You draw parameters from a **prior**, simulate data for each of them, and train a network on
-the pairs. Then you give it the data of the experiment, and you get back the parameters with their uncertainty.
+SBI learns from examples instead. Particle physicists have done this for decades: they fill histograms with simulated events
+and read the likelihood from them. This works for one or two numbers per event. Today networks do it for many numbers at
+once. You draw parameters from a **prior**, simulate data for each of them, and train a network on the pairs. Then you give
+it the data of the experiment, and you get back the parameters with their uncertainty.
 
 <p align="center">
   <img src="img/sbi/forward_backward.gif" width="760" alt="Animation: the simulator turns points in the plane of two parameters into noisy oscillations, then the inference turns the oscillation of an experiment into a small region of parameters">

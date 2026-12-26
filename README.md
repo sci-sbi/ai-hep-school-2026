@@ -18,13 +18,13 @@ neutrino oscillations.
 </p>
 
 **Simulation-based inference (SBI)** answers a question that every field of physics knows. You can simulate what your
-instrument sees, but you cannot write down the likelihood. How do you get from the data back to the parameters? SBI
+instrument sees, but you cannot write down the likelihood. How do you get from the data back to the parameters? Today SBI
 trains networks on simulated examples. The same idea works for neutrinos, black holes, the Higgs boson, galaxies and
 planets, and outside of physics for neurons, epidemics and ice shelves. This project is one example of many.
 [What SBI is and where it is used](docs/sbi.md).
 
 <p align="center">
-  <img src="docs/img/one_idea.gif" width="794" alt="Slide show of seven questions with data on the left and the answer on the right: the direction of a neutrino, the distance of two black holes, the strength of the Higgs boson at high mass, the clumping of matter, the temperature of a planet, the parameters of a simulation and the place of a flash">
+  <img src="docs/img/one_idea.gif" width="794" alt="Slide show of seven questions about a neutrino, black holes, the Higgs boson, galaxies, a planet, a simulation and a flash, with the data on the left and the answer on the right">
   <br>
   <em>One idea, seven questions. Left: the data. Right: the answer of an inference. All pictures come from small toy
   simulators. The last one is the question of this week.</em>
