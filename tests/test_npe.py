@@ -80,13 +80,15 @@ def test_the_density_belongs_to_the_samples(gaussian_npe):
 
 
 def test_training_keeps_the_best_weights():
-    prior = Box(a=(0, 1))
-    theta = prior.sample(500, seed=4)
+    """With 60 noisy pairs the network learns them by heart: the best epoch lies long before the last one."""
+    prior, rng = Box(a=(0, 1)), np.random.default_rng(4)
+    theta = prior.sample(120, seed=5)
+    x = theta + rng.normal(0, 0.3, theta.shape)
     npe = NPE(prior, n_inputs=1, hidden=(64, 64))
-    history = npe.fit(theta, theta + 0.1, epochs=6, batch_size=64, verbose=False)
+    history = npe.fit(theta, x, epochs=80, batch_size=60, learning_rate=1e-2, validation=0.5, verbose=False)
     assert history.best_epoch == int(history.validation.argmin())
-    n = round(0.05 * 500)
-    assert -npe.log_prob(theta[-n:], theta[-n:] + 0.1).mean() == pytest.approx(history.validation.min(), abs=1e-5)
+    assert history.validation[-1] > history.validation.min() + 0.05
+    assert -npe.log_prob(theta[60:], x[60:]).mean() == pytest.approx(history.validation.min(), abs=1e-5)
 
 
 def test_a_network_survives_a_file(tmp_path, gaussian_npe):
