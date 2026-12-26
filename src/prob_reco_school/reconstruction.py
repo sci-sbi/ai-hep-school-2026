@@ -162,7 +162,8 @@ class Reconstruction:
         """Average a function of the radius over the posterior of the place, for given energies.
 
         This is the integral of ``function(r) q(x, y | E, light)`` over the place. It is computed with a fixed set of
-        Gauss points, without random numbers.
+        Gauss points, without random numbers. The points reach 3.75 standard deviations. More of them would lie in the
+        far tails, where the network has seen no examples.
 
         Parameters
         ----------
