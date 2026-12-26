@@ -11,6 +11,7 @@ __all__ = [
     "BACKGROUND",
     "CENTER",
     "CHANCE",
+    "CHANCE_NARROW",
     "DATA",
     "EDGE",
     "EXACT",
@@ -52,6 +53,7 @@ CENTER = "black"  #: flashes in the center of the detector
 EDGE = "indigo"  #: flashes near its edge
 REFLECTION = "#fbe9e7"  #: shaded: places with total reflection
 CHANCE = "#e4e4e4"  #: shaded: the range of statistical fluctuations
+CHANCE_NARROW = "#c6c6c6"  #: shaded: a second, narrower one inside
 
 
 def set_style() -> None:
