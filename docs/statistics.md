@@ -35,7 +35,8 @@ histogram with very small bins and no cut gives the same result.
 
 An unbinned analysis is not better by itself. It pays off when every event brings more than one number, for example its
 energy and its radius. A histogram of the energy loses the radius. A histogram in energy and radius keeps it, but with every
-further number the bins become more and the events in each of them fewer. An unbinned analysis has no such limit.
+further number the bins become more and the events in each of them fewer. An unbinned analysis needs no bins, only the
+density of every event.
 
 ## The density of one event
 
