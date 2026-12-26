@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Sequence
 from typing import Any
 
@@ -38,7 +39,7 @@ CHARGE_MAP = LinearSegmentedColormap.from_list("charge", ["black", "#8a8a8a", "#
 
 
 def set_style() -> None:
-    """Set the style of all plots: ticks inside on four sides, no grid, DejaVu Sans."""
+    """Set the style of all plots: ticks inside on four sides, no grid, DejaVu Sans, sharp in a notebook."""
     settings: dict[str, Any] = {
         "font.family": "DejaVu Sans",
         "font.size": 12,
@@ -56,6 +57,10 @@ def set_style() -> None:
         settings |= {f"{axis}.direction": "in", f"{axis}.minor.visible": True, f"{axis}.labelsize": 12}
         settings |= {f"{axis}.major.size": 6, f"{axis}.minor.size": 3.5, f"{axis}.major.width": 1.25}
     mpl.rcParams.update(settings)  # type: ignore[arg-type]
+    if "ipykernel" in sys.modules:  # in a notebook: twice as many pixels, the same size
+        from matplotlib_inline.backend_inline import set_matplotlib_formats
+
+        set_matplotlib_formats("retina")
 
 
 def draw_detector(
