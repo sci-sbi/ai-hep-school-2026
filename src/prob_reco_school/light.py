@@ -26,7 +26,7 @@ class Path:
 
     points: np.ndarray  #: corners of the way [m], shape ``[n, 2]``
     times: np.ndarray  #: time at every corner after the emission [ns]
-    fate: str  #: ``"direct"``, ``"reflected"`` or ``"scattered"`` (arrived), or ``"absorbed"``
+    fate: str  #: ``"absorbed"``, or what happened first: ``"direct"`` (nothing), ``"reflected"`` or ``"scattered"``
 
 
 @dataclass(frozen=True)
@@ -201,10 +201,9 @@ class _Record:
         for i, a, b, path in zip(p.index.tolist(), p.x.tolist(), p.y.tolist(), p.path.tolist(), strict=True):
             self.points[i].append((a, b))
             self.times[i].append(path * self.delay)
-        for i in p.index[turned].tolist():
-            self.fate[i] = "scattered"
-        for i in p.index[mirrored].tolist():
-            self.fate[i] = "reflected"
+        for rows, fate in ((turned, "scattered"), (mirrored, "reflected")):  # what happened first gives the name
+            for i in p.index[rows].tolist():
+                self.fate[i] = fate if self.fate[i] == "direct" else self.fate[i]
         for i in p.index[lost].tolist():
             self.fate[i] = "absorbed"
         for i, a, b, dx, dy in zip(*(v.tolist() for v in (p.index[out], p.x[out], p.y[out], *end)), strict=True):

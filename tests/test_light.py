@@ -89,3 +89,13 @@ def test_the_light_per_mev_falls_where_total_reflection_starts():
     light = simulate(flashes, seed=6).charge.sum(axis=1).reshape(3, 1000).mean(axis=1) / 2
     assert light[1] > 1.05 * light[0]
     assert light[1] > 1.05 * light[2]
+
+
+def test_only_light_from_the_edge_is_totally_reflected():
+    """At the center every photon hits the edge straight on. At 16.8 m 22 % of the light is beyond the critical angle.
+
+    A part of it is scattered or absorbed before it comes to the edge, so fewer paths carry the name.
+    """
+    fates = [[path.fate for path in simulate_paths(r, 0, 1500, seed=8).paths] for r in (0.0, 16.8)]
+    assert "reflected" not in fates[0]
+    assert 0.05 < fates[1].count("reflected") / 1500 < 0.22
