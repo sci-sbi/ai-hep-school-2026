@@ -26,6 +26,13 @@ def test_spectra_are_densities(density):
     assert (values.sum() - 0.5 * (values[0] + values[-1])) * STEP == pytest.approx(1, abs=1e-3)
 
 
+def test_the_reactor_spectrum_is_the_published_one():
+    """Eq. 2 times Eq. 3 of arXiv:0807.3203, evaluated without this package, relative to an antineutrino of 4 MeV."""
+    antineutrino = np.array([4.0, 2.5, 5.5, 7.0])
+    values = reactor_spectrum(antineutrino - 0.782)
+    assert values[1:] / values[0] == pytest.approx([0.5870, 0.5090, 0.1318], abs=2e-4)
+
+
 def test_no_flash_below_the_threshold():
     """The positron at rest and an electron give 1.022 MeV."""
     assert reactor_spectrum(np.array([0.9, 1.021])).tolist() == [0, 0]
