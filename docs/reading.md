@@ -55,7 +55,7 @@ is the analysis that the third block imitates, with 59.1 days of data.
 compares several kinds of networks for the same task as in the first block. They answer with one value for the energy and the place, not with a posterior.
 
 - Q. Liu et al., [A vertex reconstruction algorithm in the central detector of JUNO](https://arxiv.org/abs/1803.09394), 2018. The classical
-  way: a maximum likelihood fit of the times and charges, with the optics of the scintillator, total reflection included.
+  way: a maximum likelihood fit of the times, with the optics of the scintillator, refraction and total reflection included.
 - A. Gavrikov, Y. Malyshkin and F. Ratnikov, [Energy reconstruction for large liquid scintillator detectors with machine learning
   techniques](https://arxiv.org/abs/2206.09040), 2022. It shows which summaries of the light carry the energy.
 
