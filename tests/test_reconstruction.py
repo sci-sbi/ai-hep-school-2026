@@ -1,0 +1,101 @@
+"""The reconstruction of flashes: the turn of the events, the direct densities and the classical fit."""
+
+import numpy as np
+import pytest
+
+from prob_reco_school import ClassicalFit, Detector, Events, LightMap, Reconstruction, network_input, simulate, turn
+
+
+@pytest.fixture(scope="module")
+def reconstruction(detector: Detector, events: Events) -> Reconstruction:
+    """A network that has seen only 20 000 flashes: good enough to test the tools around it."""
+    out = Reconstruction(detector)
+    out.fit(events, epochs=8, verbose=False)
+    return out
+
+
+def test_a_turned_event_gives_the_same_input(detector: Detector, events: Events):
+    some = events[slice(0, 200)]
+    rolled = Events(np.roll(some.charge, 5, axis=1), np.roll(some.first, 5, axis=1))
+    (a, steps_a), (b, steps_b) = network_input(some, detector), network_input(rolled, detector)
+    np.testing.assert_allclose(a, b, atol=1e-5)
+    np.testing.assert_array_equal((steps_b - steps_a) % 64, 5)
+
+
+def test_the_brightest_side_is_at_sensor_zero(detector: Detector, events: Events):
+    x, _ = network_input(events[events.radius > 10], detector)
+    light = np.expm1(x[:, :64])
+    angle = np.arctan2(light @ np.sin(detector.angles), light @ np.cos(detector.angles))
+    assert np.abs(angle).max() <= np.pi / 64 + 1e-4
+
+
+def test_a_full_turn_brings_a_place_back(detector: Detector, rng: np.random.Generator):
+    places = rng.normal(size=(10, 2))
+    np.testing.assert_allclose(turn(places, np.full(10, 64), detector), places, atol=1e-12)
+    np.testing.assert_allclose(turn(np.array([[1.0, 0.0]]), np.array([16]), detector), [[0, 1]], atol=1e-12)
+
+
+def test_the_energy_density_is_the_density_of_the_samples(reconstruction: Reconstruction, events: Events):
+    some, step = events[slice(0, 60)], 0.01
+    grid = np.arange(0.8 + step / 2, 9, step)
+    density = reconstruction.energy_density(some, grid)
+    np.testing.assert_allclose(density.sum(axis=1) * step, 1, atol=1e-2)
+    mean, samples = density @ grid * step, reconstruction.sample(some, 4000)[..., 0]
+    np.testing.assert_allclose(mean, samples.mean(axis=0), atol=5 * samples.std(axis=0).max() / np.sqrt(4000))
+
+
+def test_the_average_over_the_place_agrees_with_samples(reconstruction: Reconstruction, events: Events):
+    """The Gauss points against 20 000 random samples of the same posterior."""
+    some, step = events[slice(0, 40)], 0.02
+    grid = np.arange(0.8 + step / 2, 9, step)
+
+    def function(r: np.ndarray) -> np.ndarray:
+        return np.exp((r - 17.7) / 3)
+
+    density = reconstruction.energy_density(some, grid)
+    direct = (density * reconstruction.radius_average(some, function, grid)).sum(axis=1) / density.sum(axis=1)
+    samples = function(np.hypot(*np.moveaxis(reconstruction.sample(some, 20_000)[..., 1:], -1, 0)))
+    np.testing.assert_allclose(direct, samples.mean(axis=0), rtol=0.03)
+
+
+def test_real_events_cannot_train(detector: Detector, events: Events):
+    with pytest.raises(ValueError, match="truth"):
+        Reconstruction(detector).fit(Events(events.charge[:10], events.first[:10]), verbose=False)
+
+
+@pytest.fixture(scope="module")
+def light_map(detector: Detector, events: Events) -> LightMap:
+    return LightMap(events, detector)
+
+
+def test_the_light_map_gives_the_mean_light(detector: Detector, light_map: LightMap):
+    place = np.array([8.0, 3.0])
+    many = simulate(np.repeat([[4.0, *place]], 2000, axis=0), detector, seed=21)
+    expected = 4 * light_map.light(place)
+    assert many.charge.mean(axis=0) == pytest.approx(expected, rel=0.12)
+    assert many.charge.sum() / 2000 == pytest.approx(expected.sum(), rel=0.01)
+
+
+def test_the_flight_time_is_the_distance_over_the_speed(detector: Detector, light_map: LightMap):
+    time = light_map.flight_time(np.array([0.0, 0.0]))
+    assert time == pytest.approx(19.4 * 1.49 / 0.299792458)
+
+
+def test_the_classical_fit_finds_flashes_in_the_middle(detector: Detector, light_map: LightMap):
+    """The error of the place is about 6 cm, and the energy is right within the photon statistics."""
+    flashes = np.repeat([[4.0, 3.0, -2.0]], 400, axis=0)
+    best = ClassicalFit(light_map).fit(simulate(flashes, detector, seed=22))
+    assert np.median(np.hypot(best[:, 1] - 3, best[:, 2] + 2)) < 0.10
+    assert best[:, 0].mean() == pytest.approx(4, rel=0.01)
+    assert best[:, 0].std() / 4 == pytest.approx(1 / np.sqrt(4 * 281), rel=0.15)
+
+
+def test_the_fast_cost_of_the_grid_is_the_plain_one(light_map: LightMap, events: Events):
+    fit, some = ClassicalFit(light_map), events[slice(0, 5)]
+    shift, spread = light_map.first_photon(some.charge)
+    q, weight = some.charge.astype(float), 1 / spread**2
+    time = np.where(some.charge > 0, np.nan_to_num(some.first) - shift, 0)
+    fast = fit._cost_on_grid(q, time, weight)
+    for i in range(5):
+        plain = fit._cost(fit._grid, q[i], time[i], weight[i])
+        np.testing.assert_allclose(fast[i] - fast[i].min(), plain - plain.min(), rtol=1e-6, atol=1e-4)

@@ -1,8 +1,19 @@
 """Probabilistic event reconstruction with simulation-based inference: the tools of a one-week team project.
+
+The way through the project::
+
+    from prob_reco_school import Detector, Reconstruction, simulate, uniform_flashes
+
+    detector = Detector()
+    events = simulate(uniform_flashes(20_000, detector, seed=1), detector, seed=1)  # simulated examples
+    reconstruction = Reconstruction(detector)
+    reconstruction.fit(events, epochs=5)  # NPE learns the posterior of (E, x, y)
+    samples = reconstruction.sample(events[:10], 1000)  # [1000, 10, 3]
 """
 
 import torch
 
+from .classical import ClassicalFit, LightMap
 from .detector import Detector
 from .events import Events, load_events
 from .light import Path, follow
@@ -19,6 +30,7 @@ from .neutrinos import (
 )
 from .npe import NPE, History
 from .priors import Box, FlashPrior
+from .reconstruction import Reconstruction, network_input, turn
 from .simulation import simulate, simulate_paths, uniform_flashes
 
 __version__ = "0.1.0"
@@ -28,22 +40,27 @@ __all__ = [
     "ENERGY_RANGE",
     "NPE",
     "Box",
+    "ClassicalFit",
     "Detector",
     "Events",
     "FlashPrior",
     "History",
+    "LightMap",
     "Path",
+    "Reconstruction",
     "background_profile",
     "background_spectrum",
     "draw_background",
     "draw_neutrinos",
     "follow",
     "load_events",
+    "network_input",
     "neutrino_spectrum",
     "reactor_spectrum",
     "simulate",
     "simulate_paths",
     "survival_probability",
+    "turn",
     "uniform_flashes",
 ]
 
