@@ -27,7 +27,8 @@ class LightMap:
         The detector.
     """
 
-    N_RADIUS, N_ANGLE, MOST = 60, 96, 40
+    N_RADIUS, N_ANGLE = 60, 96  # cells of the map
+    FRONT = np.radians(30)  # a sensor within this angle from the flash is in front of it
 
     def __init__(self, events: Events, detector: Detector | None = None) -> None:
         self.detector = detector or Detector()
@@ -35,7 +36,7 @@ class LightMap:
         if truth is None:
             raise ValueError("a light map needs simulated events, whose truth is known")
         self._table = self._light_table(events, truth)
-        self._shift, self._spread = self._time_tables(events, truth)
+        self._times = self._time_table(events, truth)
 
     def _light_table(self, events: Events, truth: np.ndarray) -> np.ndarray:
         level, angle = self._coordinates(truth[:, 1:])
@@ -47,15 +48,24 @@ class LightMap:
         )
         return np.log(np.maximum(light, 0.5) / total)
 
-    def _time_tables(self, events: Events, truth: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Median and spread of the first photon minus the straight flight, against the charge."""
-        middle = np.nonzero(events.radius < 0.55 * self.detector.radius)[0][:40_000]
-        late, charge = events.first[middle] - self.flight_time(truth[middle, 1:]), events.charge[middle]
-        shift, spread = np.zeros(self.MOST + 1), np.full(self.MOST + 1, np.inf)
-        for n in range(1, self.MOST + 1):
-            low, center, high = np.percentile(late[charge == n if n < self.MOST else charge >= n], [16, 50, 84])
-            shift[n], spread[n] = center, 0.5 * (high - low)
-        return shift, spread
+    def _time_table(self, events: Events, truth: np.ndarray) -> np.ndarray:
+        """Return ``ln(charge)``, the shift and the spread of the first photon in rows of increasing charge, ``[3, n]``.
+
+        The time is the first photon minus the straight flight. It is taken where most light flies straight: from the
+        flashes in the middle, and from the sensors in front of the others. These see several hundred photons.
+        """
+        radius, angle = events.radius[:, None], self._coordinates(truth[:, 1:])[1]
+        front = (angle < self.FRONT) & (radius < 0.95 * self.detector.reflection_radius)
+        use = (events.charge > 0) & (front | (radius < 0.55 * self.detector.radius))
+        late, charge = (events.first - self.flight_time(truth[:, 1:]))[use], events.charge[use]
+        edges = np.unique(np.geomspace(1, charge.max() + 1, 45).round())
+        table = []
+        for low, high in zip(edges[:-1], edges[1:], strict=True):
+            rows = (charge >= low) & (charge < high)
+            if rows.sum() >= 200:
+                early, middle, end = np.percentile(late[rows], [16, 50, 84])
+                table.append((np.log(charge[rows]).mean(), middle, 0.5 * (end - early)))
+        return np.array(table).T
 
     def _coordinates(self, places: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Squared radius (0 to 1) and the angle to every sensor (0 to pi)."""
@@ -101,8 +111,9 @@ class LightMap:
         Both depend on the charge: the more photons, the earlier the first one. A sensor without light has an infinite
         spread.
         """
-        n = np.minimum(charge, self.MOST)
-        return self._shift[n], self._spread[n]
+        level, shift, spread = self._times
+        x = np.log(np.maximum(charge, 1))
+        return np.interp(x, level, shift), np.where(charge > 0, np.interp(x, level, spread), np.inf)
 
 
 class ClassicalFit:

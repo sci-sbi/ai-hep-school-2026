@@ -97,6 +97,15 @@ def test_the_flight_time_is_the_distance_over_the_speed(detector: Detector, ligh
     assert time == pytest.approx(19.4 * 1.49 / 0.299792458)
 
 
+def test_a_bright_sensor_sees_its_first_photon_earlier(light_map: LightMap, rng: np.random.Generator):
+    """The first of n photons has the smallest of n emission times, each smeared by the sensor."""
+    times = rng.exponential(5.0, (4000, 200)) + rng.normal(0, 1.5, (4000, 200))
+    expected = np.median(times[:, :40].min(axis=1)) - np.median(times.min(axis=1))
+    shift, spread = light_map.first_photon(np.array([0, 40, 200]))
+    assert shift[1] - shift[2] == pytest.approx(expected, abs=0.25)
+    assert spread[0] == np.inf
+
+
 def test_the_classical_fit_finds_flashes_in_the_middle(detector: Detector, light_map: LightMap):
     """The error of the place is about 6 cm, and the energy is right within the photon statistics."""
     flashes = np.repeat([[4.0, 3.0, -2.0]], 400, axis=0)
