@@ -17,6 +17,8 @@ from .neutrinos import (
     reactor_spectrum,
     survival_probability,
 )
+from .npe import NPE, History
+from .priors import Box, FlashPrior
 from .simulation import simulate, simulate_paths, uniform_flashes
 
 __version__ = "0.1.0"
@@ -24,8 +26,12 @@ __version__ = "0.1.0"
 __all__ = [
     "BASELINE",
     "ENERGY_RANGE",
+    "NPE",
+    "Box",
     "Detector",
     "Events",
+    "FlashPrior",
+    "History",
     "Path",
     "background_profile",
     "background_spectrum",
