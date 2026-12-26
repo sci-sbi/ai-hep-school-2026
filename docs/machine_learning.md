@@ -78,7 +78,7 @@ for this spectrum. We use a flat one. Block 3 replaces it by the spectrum of the
 
 ## Flows: answers of any shape
 
-A posterior is not always a Gaussian. It can lean to one side or have two peaks. A **normalizing flow** can take such
+A posterior is not always a Gaussian. It can lean to one side or have two peaks. **Normalizing flows** can take such
 shapes.
 
 The idea is a change of variables. Start with a number $z$ that always follows the same Gaussian. Connect it to the
@@ -103,7 +103,7 @@ A flash has an energy and a place. Any density of three numbers is a product of 
 q(E, x, y \mid \text{light}) = q(E \mid \text{light}) \; q(x \mid E, \text{light}) \; q(y \mid E, x, \text{light})
 ```
 
-Every factor is a flow in one dimension. It sees the light and the parameters before it, so the answer holds all
+Every factor is made by flows in one dimension. They see the light and the parameters before, so the answer holds all
 correlations. To draw a sample, draw $E$ first, then $x$ for this $E$, then $y$ for both.
 
 The energy stands first for a reason. The factor $q(E \mid \text{light})$ is the posterior of the energy alone, after
