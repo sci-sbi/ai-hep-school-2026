@@ -8,7 +8,7 @@ import torch
 
 from prob_reco_school import Detector, follow, simulate, simulate_paths
 from prob_reco_school.detector import SPEED_OF_LIGHT
-from prob_reco_school.light import reflection_probability
+from prob_reco_school.light import _scattering_angle, reflection_probability
 
 
 def generator(seed: int) -> torch.Generator:
@@ -20,6 +20,34 @@ def test_reflection_at_normal_incidence_is_the_textbook_value():
     probability, cos_out = reflection_probability(torch.ones(1), 1.49, 1.33)
     assert probability.item() == pytest.approx(((1.49 - 1.33) / (1.49 + 1.33)) ** 2, rel=1e-4)
     assert cos_out.item() == pytest.approx(1)
+
+
+def test_the_reflection_follows_the_fresnel_formulas():
+    """With the angles a and b on both sides: sin^2(a - b) / sin^2(a + b) and tan^2(a - b) / tan^2(a + b), averaged."""
+    a = np.array([0.3, 0.8, 1.0])
+    b = np.arcsin(1.49 / 1.33 * np.sin(a))
+    expected = 0.5 * ((np.sin(a - b) / np.sin(a + b)) ** 2 + (np.tan(a - b) / np.tan(a + b)) ** 2)
+    probability, cos_out = reflection_probability(torch.as_tensor(np.cos(a)), 1.49, 1.33)
+    assert probability.numpy() == pytest.approx(expected, rel=1e-6)
+    assert cos_out.numpy() == pytest.approx(np.cos(b), rel=1e-6)
+
+
+def test_a_photon_is_bent_at_the_water():
+    """Snell's law at the edge, for the photons that cross it at once: n1 sin(a) = n2 sin(b)."""
+    clear = Detector(absorption=1e9, scattering=1e9)
+    ways = [path.points for path in simulate_paths(12.0, 3.0, 300, clear, seed=9).paths if len(path.points) == 3]
+    start, edge, wall = np.stack(ways, axis=1)
+    normal = edge / np.hypot(*edge.T)[:, None]
+    before, behind = (way / np.hypot(*way.T)[:, None] for way in (edge - start, wall - edge))
+    sines = [way[:, 0] * normal[:, 1] - way[:, 1] * normal[:, 0] for way in (before, behind)]
+    assert len(ways) > 200
+    np.testing.assert_allclose(1.49 * sines[0], 1.33 * sines[1], atol=1e-4)
+
+
+def test_scattered_light_prefers_forward_and_backward():
+    """The mean of cos^2 for the density 1 + cos^2 in the plane is (1/2 + 3/8) / (1 + 1/2) = 7/12."""
+    angle = _scattering_angle(200_000, torch.zeros(1), generator(4))
+    assert (torch.cos(angle) ** 2).mean().item() == pytest.approx(7 / 12, abs=5 * 0.343 / math.sqrt(200_000))
 
 
 def test_light_beyond_the_critical_angle_is_totally_reflected():
