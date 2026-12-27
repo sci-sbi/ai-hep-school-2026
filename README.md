@@ -104,11 +104,11 @@ published results.
 | 3. Physics | What do the neutrinos say? | $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$ in three ways, and an answer to the question what NPE is good for |
 
 <p align="center">
-  <img src="docs/img/contour.gif" width="794" alt="Animation: antineutrinos and background events appear one after another in the plane of radius and energy, and the contour of the two oscillation parameters shrinks around the true values">
+  <img src="docs/img/contour.gif" width="794" alt="Animation: events appear one after another. The points of the energy spectrum settle on the curve with oscillation, far below the one without, and the contour of the two oscillation parameters shrinks around the true values">
   <br>
-  <em>The third block. Left: reconstructed events, most of the background close to the edge. Right: what all events
-  together say about the oscillation parameters, from their posteriors. The star is the truth of this simulated data
-  set.</em>
+  <em>The third block. Top left: the energy spectrum of the events near the center, with the expectation without oscillation and
+  with the best fit. Below: all events, with most of the background close to the edge. Right: what all events together say
+  about the oscillation parameters, from their posteriors. The star is the truth of this simulated data set.</em>
 </p>
 
 **The data of the experiment are simulated too.** They come from a detector that differs a little from its design, which the
