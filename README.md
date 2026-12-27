@@ -142,13 +142,6 @@ All data of this project are simulated, including the data of the experiment tha
 detector that differs slightly from its design and to oscillation parameters that are not disclosed. The notebooks refer to this
 detector as the real detector. During the project, you determine both the difference and the oscillation parameters.
 
-### Organization
-
-Many steps can be carried out in parallel, and the team decides how to divide the work. For example, one half of the team can
-study the detector while the other half becomes familiar with NPE. In the first block, each member can train the network with a
-different number of events. The notebooks provide the tools and the figures, and you implement the physics in a few lines of
-code at a time.
-
 ## Getting started
 
 The project requires Python 3.10 or newer and runs on a laptop without a graphics card. Instructions for Windows and solutions
