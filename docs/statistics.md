@@ -76,18 +76,19 @@ about all black holes from the posteriors of single gravitational waves
   holds the truth, a red one misses it. About one third must miss it. Right: the fraction of blue intervals so far.</em>
 </p>
 
-A posterior makes a claim: "with 68% probability the energy lies in this interval". For simulated events you know the
-truth, so you can count how often the claim is right. This fraction is the **coverage**.
+The 68% interval of a posterior is a **credible interval**, and 68% is its **credibility level**. It makes a claim: with 68%
+probability the energy lies in this interval. For simulated events you know the truth, so you can count how often the claim
+is right. This fraction is the **coverage**.
 
-- Coverage equal to the claim: the posterior is **calibrated**.
-- Coverage below the claim: the posterior is too narrow. It is **overconfident**.
-- Coverage above the claim: the posterior is too wide. It is **conservative**: it wastes information, but it does not mislead.
+- Coverage equal to the credibility level: the posterior is **calibrated**.
+- Coverage below it: the posterior is too narrow or shifted. It is **overconfident**.
+- Coverage above it: the posterior is too wide. It is **conservative**: it wastes information, but it does not mislead.
 
 <p align="center">
-  <img src="img/statistics/widths.gif" width="760" alt="Animation: a posterior becomes narrower and wider than the correct one, and the curve of the coverage against the claimed probability falls below the diagonal and rises above it">
+  <img src="img/statistics/widths.gif" width="760" alt="Animation: a posterior becomes narrower and wider than the correct one, and the curve of the coverage against the credibility level falls below the diagonal and rises above it">
   <br>
   <em>Left: a posterior that is too narrow, correct or too wide. Right: how often its intervals hold the truth, for every
-  claimed probability.</em>
+  credibility level.</em>
 </p>
 
 With $N$ events the statistical uncertainty of the coverage is $\sqrt{p (1 - p) / N}$. For 68% and 1000 events this is 1.5%.
