@@ -6,5 +6,5 @@ authors:
   - family-names: Gavrikov
     given-names: Arsenii
 license: MIT
-repository-code: "https://github.com/ArseniiGav/neutrino-sbi-project"
+repository-code: "https://github.com/sci-sbi/neutrino-sbi-project"
 version: 0.1.0

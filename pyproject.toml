@@ -61,9 +61,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ArseniiGav/neutrino-sbi-project"
-Issues = "https://github.com/ArseniiGav/neutrino-sbi-project/issues"
-Changelog = "https://github.com/ArseniiGav/neutrino-sbi-project/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/sci-sbi/neutrino-sbi-project"
+Issues = "https://github.com/sci-sbi/neutrino-sbi-project/issues"
+Changelog = "https://github.com/sci-sbi/neutrino-sbi-project/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/neutrino_sbi/__init__.py"

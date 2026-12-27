@@ -6,7 +6,7 @@ environment takes about 2 GB of disk, and the simulated events 100 MB.
 ## Linux and macOS
 
 ```bash
-git clone https://github.com/ArseniiGav/neutrino-sbi-project.git
+git clone https://github.com/sci-sbi/neutrino-sbi-project.git
 cd neutrino-sbi-project
 python3 -m venv .venv
 source .venv/bin/activate
@@ -21,7 +21,7 @@ In every new terminal, activate the environment again with `source .venv/bin/act
 ## Windows
 
 ```powershell
-git clone https://github.com/ArseniiGav/neutrino-sbi-project.git
+git clone https://github.com/sci-sbi/neutrino-sbi-project.git
 cd neutrino-sbi-project
 py -m venv .venv
 .venv\Scripts\Activate.ps1

@@ -128,7 +128,7 @@ parameters do you look for, and what are the data?
 Python 3.10 or newer and a laptop are enough. For Windows and for common problems see [docs/install.md](docs/install.md).
 
 ```bash
-git clone https://github.com/ArseniiGav/neutrino-sbi-project.git
+git clone https://github.com/sci-sbi/neutrino-sbi-project.git
 cd neutrino-sbi-project
 python3 -m venv .venv
 source .venv/bin/activate
