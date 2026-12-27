@@ -16,9 +16,10 @@ concurrency:
 env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
-jobs:
+jobs:  # a private repository pays for the minutes, so there the jobs run only on demand
   lint:
     name: Lint and types
+    if: &when ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -46,6 +47,7 @@ jobs:
 
   test:
     name: Tests (Linux, Python ${{ matrix.python-version }})
+    if: *when
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -71,9 +73,9 @@ jobs:
       - name: Tests
         run: pytest --cov --cov-report=term
 
-  other-systems:  # these minutes are expensive in a private repository, so there they run only on demand
+  other-systems:
     name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
-    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    if: *when
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
