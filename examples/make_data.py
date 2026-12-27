@@ -4,7 +4,7 @@ Run it once from the root of the repository::
 
     python examples/make_data.py
 
-The files contain events of the detector according to its design:
+The files contain events of the nominal detector:
 
 - ``train.npz``: 300,000 events from the prior for the training of NPE and for the light map
 - ``test.npz``: 20,000 additional events from the prior, which are not used in any training

@@ -125,7 +125,7 @@ The project consists of an introduction and three blocks, each of which builds o
 |---|---|---|
 | Introduction | What does the detector measure, and how does a network learn a posterior? | an understanding of the light propagation and of NPE, with three small simulators from different areas of physics |
 | 1. Reconstruction | Where did an event occur, and how much energy was deposited? | the precision of a classical fit and of NPE from the center to the edge of the detector |
-| 2. Reliability | Are the posteriors correct? | the coverage of the posteriors, and a network that is trained for the detector of the experiment |
+| 2. Reliability | Are the posteriors correct? | the coverage of the posteriors, and a network that is trained with a tuned simulation |
 | 3. Oscillation | What are the values of the oscillation parameters? | $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$ from three different analyses, and a comparison of their precision and bias |
 
 <p align="center">
@@ -138,9 +138,9 @@ The project consists of an introduction and three blocks, each of which builds o
   posteriors of all events. The star marks the true values of this simulated dataset.</em>
 </p>
 
-All data of this project are simulated, including the data of the experiment that you analyze. The latter correspond to a
-detector that differs slightly from its design and to oscillation parameters that are not disclosed. The notebooks refer to this
-detector as the real detector. During the project, you determine both the difference and the oscillation parameters.
+All data of this project are simulated. In an experiment, however, the simulation never describes the detector exactly. To
+include this difficulty, the data that you analyze are generated with a slightly modified detector. The modification and the
+oscillation parameters of these data are not disclosed, and you determine both during the project.
 
 ## Getting started
 

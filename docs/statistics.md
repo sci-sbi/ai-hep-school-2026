@@ -103,8 +103,8 @@ A correct coverage for simulated events shows that the widths of the posteriors 
 quantify how much information the posteriors contain. For example, a network that always returns the prior has a perfect
 coverage, although it extracts no information from the event. This case is identified by the loss.
 
-In addition, the coverage for simulated events does not test the simulation itself. For this purpose, we need events of the real
-detector with known parameters, e.g., from a calibration source.
+In addition, the coverage for simulated events does not test the simulation itself. For this purpose, we need measured events
+with known parameters, e.g., from a calibration source.
 
 ## Closure test
 

@@ -20,7 +20,7 @@ class Events:
 
     charge: np.ndarray  #: number of detected photons in every PMT, shape ``[N, S]``
     first_hit: np.ndarray  #: time of the first hit in every PMT [ns], NaN without a hit, shape ``[N, S]``
-    truth: np.ndarray | None = None  #: true ``(E, x, y)`` [MeV, m, m], shape ``[N, 3]``; ``None`` for real events
+    truth: np.ndarray | None = None  #: true ``(E, x, y)`` [MeV, m, m], shape ``[N, 3]``; ``None`` if not known
 
     def __post_init__(self) -> None:
         if self.charge.ndim != 2 or self.charge.shape != self.first_hit.shape:
@@ -37,7 +37,7 @@ class Events:
 
     def _true(self) -> np.ndarray:
         if self.truth is None:
-            raise ValueError("the truth of real events is not known")
+            raise ValueError("the truth of these events is not known")
         return self.truth
 
     @property
