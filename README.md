@@ -109,4 +109,6 @@ things that a real detector has. [What is in it and what is not](docs/detector.m
 
 ## License
 
-[MIT](LICENSE). If you use this material, please cite it as described in [CITATION.cff](CITATION.cff).
+[MIT](LICENSE). If you use this material, please cite it as described in [CITATION.cff](CITATION.cff). Pictures with data or
+results of other groups name their sources. The two figures of the tuning example are under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

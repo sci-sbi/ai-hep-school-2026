@@ -46,9 +46,7 @@ None of them is the best for everything. A [practical guide](https://arxiv.org/a
 
 ## Examples from physics
 
-The pictures of this section come from small toy simulators, not from data of the experiments. On the left are the data, on
-the right is the answer. The star is the truth of the toy. Most toys are so simple that the answer could be computed
-directly. The color shows which kind of SBI the real analysis uses: blue for NPE, green for NLE and violet for NRE.
+The pictures of this section show public data and published results. The captions name the sources.
 
 ### Neutrinos in the ice
 
@@ -58,86 +56,99 @@ of optical modules deep in the ice. The parameters are the two angles of the dir
 sky takes seconds instead of hours. The direction is also more precise than with the likelihood methods used before.
 
 <p align="center">
-  <img src="img/sbi/sky.png" width="760" alt="Left: strings of optical modules with the light of a neutrino event, colored by the arrival time. Right: a curved region on a map of the sky with the true direction inside">
+  <img src="img/sbi/sky.png" width="760" alt="Left: a map of the sky with 25 dots, one of them in a circle. Right: the region of this neutrino, which is longer to one side">
   <br>
-  <em>Toy example. Left: three strings of optical modules. A larger circle means more light. Right: the direction of the neutrino, with a
-  curved region that no single error bar can describe.</em>
+  <em>Left: the directions of 25 neutrino candidates for which IceCube sent an alert to other telescopes in 2026. Right: the
+  <a href="https://roc-2.icecube.wisc.edu/public/alerts/">public map</a> of the one in the circle, with the regions that hold it
+  with 50% and 90% probability. No single error bar describes them. NPE answers with such maps too.</em>
 </p>
 
 ### Gravitational waves
 
 Two black holes spiral into each other, and the detectors measure a short signal in noise. The parameters are the masses and
 spins of the black holes, their distance, their inclination and their position in the sky. The usual samplers need hours to
-months for one event. A [network trained with NPE](https://arxiv.org/abs/2106.12594) needs about 20 seconds. For eight real
-events it agrees closely with the standard method.
+months for one event. A [network trained with NPE](https://doi.org/10.1103/PhysRevLett.127.241103)
+([arXiv](https://arxiv.org/abs/2106.12594)) needs about 20 seconds. For eight real events, among them the one in the
+picture, it agrees closely with the standard method.
 
 <p align="center">
-  <img src="img/sbi/gravitational_wave.png" width="760" alt="Left: a signal whose frequency and amplitude grow, in noise. Right: a curved region in the plane of distance and inclination">
+  <img src="img/sbi/gravitational_wave.png" width="760" alt="Left: the measured strain, whose frequency and amplitude grow, with a smooth waveform on top. Right: a curved region in the plane of distance and inclination">
   <br>
-  <em>Toy example. Left: the signal in one of two detectors. Right: a distant source that is seen face-on looks similar to a
-  closer one that is inclined, so the two parameters are correlated.</em>
+  <em>The first gravitational wave, GW150914. Left: the <a href="https://gwosc.org/events/GW150914/">measured strain</a> in Hanford
+  and the best waveform. Right: the <a href="https://dcc.ligo.org/LIGO-P1800370/public">published posterior</a> of two parameters,
+  with regions of 68% and 95%. A distant source that is seen face-on looks similar to a closer one that is inclined.</em>
 </p>
 
 ### Tuning a detector simulation
 
 A simulation has parameters of its own, and calibration data have to fix them. In a study for a large liquid scintillator
-detector, [two networks learned the likelihood](https://arxiv.org/abs/2507.23297) of simulated calibration sources
-for three parameters of the energy response. A standard sampler then gives the posterior. The full simulation of one
-parameter point takes hours, while the networks answer in a fraction of a second. In tests with simulated data the bias is
-close to zero, and the uncertainties are limited by statistics.
+detector, [two networks learned the likelihood](https://doi.org/10.1038/s42005-026-02499-6)
+([arXiv](https://arxiv.org/abs/2507.23297)) of simulated calibration sources for three parameters of the energy response. A
+standard sampler then gives the posterior. The full simulation of one parameter point takes hours, while the networks answer
+in a fraction of a second. In tests with simulated data the bias is close to zero, and the uncertainties are limited by
+statistics.
 
 <p align="center">
-  <img src="img/sbi/calibration.png" width="760" alt="Left: the spectrum of a calibration source with a simulated curve before and after the tuning. Right: a narrow, tilted region in the plane of light yield and Birks' coefficient">
+  <img src="img/sbi/tuning_spectra.png" width="760" alt="Spectra of five calibration sources on a logarithmic scale, with the dashed curves of two networks on top">
   <br>
-  <em>Toy example. Left: a calibration source, with the simulation before and after the tuning. Right: the two parameters
-  after a fit of three sources. Birks' coefficient describes quenching, the loss of light where a particle deposits much
-  energy on a short path.</em>
+  <img src="img/sbi/tuning_posterior.png" width="760" alt="Two corner plots with the posterior of three parameters, one for each network, around the green lines of the true values">
+  <br>
+  <em>Two figures of <a href="https://doi.org/10.1038/s42005-026-02499-6">this paper</a>
+  (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>). Top: the simulated spectra of five
+  sources, and the densities that the networks learned (dashed). Bottom: the posterior of the three parameters for both
+  networks. The green lines are the true values.</em>
 </p>
 
 ### The off-shell Higgs boson
 
 ATLAS measures the production of Higgs bosons far above their resonance mass, the **off-shell** production, in the decay to
 four leptons. This signal interferes with the background, so no single observable is the best one for all signal strengths.
-ATLAS trains networks for the [ratio of the densities](https://arxiv.org/abs/2412.01600) of two hypotheses. They use many
-observables of every event at once, without a histogram. With the same collision data, the
-[expected significance](https://arxiv.org/abs/2412.01548) in this channel grew from 0.5σ to 1.3σ.
+ATLAS trains networks for the [ratio of the densities](https://doi.org/10.1088/1361-6633/add370)
+([arXiv](https://arxiv.org/abs/2412.01600)) of two hypotheses. They use many observables of every event at once, without a
+histogram. With the same collision data, the [expected significance](https://doi.org/10.1088/1361-6633/adcd9a)
+([arXiv](https://arxiv.org/abs/2412.01548)) in this channel grew from 0.5σ to 1.3σ.
 
 <p align="center">
-  <img src="img/sbi/interference.png" width="760" alt="Left: spectra of the four-lepton mass for three signal strengths. Right: two curves of minus two delta log likelihood, the one from ratios for every event is narrower">
+  <img src="img/sbi/higgs.png" width="760" alt="Two scans of the signal strength, expected and with the data. In both the curve from the density ratios is narrower than the one from the histogram">
   <br>
-  <em>Toy example. Left: the interference removes events at low mass and the signal adds events at high mass. Right: the scan
-  from the ratios is narrower than the one from a histogram.</em>
+  <em>The scan of the signal strength from the <a href="https://doi.org/10.17182/hepdata.156805">public tables</a> of ATLAS. Left:
+  expected. Right: with the data. The scan from the density ratios is narrower than the earlier one from a histogram. ATLAS
+  takes the limits at 68% and 95% from simulated experiments (Neyman construction).</em>
 </p>
 
 ### Galaxies
 
 The positions of galaxies tell how much matter the universe has and how strongly it clusters. Analytic models work well only
 on large scales. Simulations also describe the small ones. An
-[analysis of about 110,000 galaxies](https://arxiv.org/abs/2211.00723) trained NPE on 20,000 simulated galaxy samples. Its
-result for $\sigma_8$, the amplitude of the matter fluctuations, is 27% more precise than that of standard analyses. A
-[later analysis](https://arxiv.org/abs/2310.15246) also uses the bispectrum, which compares triplets of galaxies,
-and a network that reads the whole field. It is more precise again.
+[analysis of about 110,000 galaxies](https://doi.org/10.1073/pnas.2218810120) ([arXiv](https://arxiv.org/abs/2211.00723))
+trained NPE on 20,000 simulated galaxy samples. Its result for $\sigma_8$, the amplitude of the matter fluctuations, is 27%
+more precise than that of standard analyses. A [later analysis](https://doi.org/10.1038/s41550-024-02344-2)
+([arXiv](https://arxiv.org/abs/2310.15246)) also uses the bispectrum, which compares triplets of galaxies, and a network that
+reads the whole field. It is more precise again.
 
 <p align="center">
-  <img src="img/sbi/galaxies.png" width="760" alt="Left: a map of galaxies with clusters and empty regions. Right: two regions in the plane of matter density and fluctuation amplitude, the one from all scales is smaller">
+  <img src="img/sbi/galaxies.png" width="760" alt="Left: a map of galaxies with clusters, filaments and empty regions. Right: three results for the matter density and the fluctuation amplitude, the first one has the largest error bars">
   <br>
-  <em>Toy example. Left: a simulated field of galaxies. Right: the posterior from the large scales only, and from all scales.
-  Here NPE was really trained, on 30,000 toy universes.</em>
+  <em>Left: 2528 galaxies of the <a href="https://data.sdss.org/sas/dr12/boss/lss/">BOSS survey</a>, in a slice of two degrees.
+  Right: the results of the later analysis for three summaries of the galaxies, with 68% uncertainties.</em>
 </p>
 
 ### The atmosphere of an exoplanet
 
-The infrared spectrum of an exoplanet carries the traces of the molecules in its atmosphere. An **atmospheric retrieval**
-estimates the temperatures, the chemical composition and the clouds. In a
-[test with simulated spectra](https://arxiv.org/abs/2301.06575) one retrieval with nested sampling took more than a hundred
-hours on a computer cluster. NPE needs a few seconds, after one long simulation and training. With such speed one can check
-the coverage on many simulated planets.
+The spectrum of an exoplanet carries the traces of the molecules in its atmosphere. An **atmospheric retrieval** estimates the
+temperatures, the chemical composition and the clouds. In a
+[test with simulated spectra](https://doi.org/10.1051/0004-6361/202245263) ([arXiv](https://arxiv.org/abs/2301.06575)) one
+retrieval with nested sampling took more than a hundred hours on a computer cluster. NPE needs a few seconds, after one long
+simulation and training. A [recent preprint](https://arxiv.org/abs/2611.23818) applies NPE to the observations of the planet
+WASP-39 b with the James Webb Space Telescope, and its results are close to those of nested sampling.
 
 <p align="center">
-  <img src="img/sbi/exoplanet.png" width="760" alt="Left: a noisy spectrum with two broad maxima between bands of water. Right: a region in the plane of water and temperature">
+  <img src="img/sbi/exoplanet.png" width="760" alt="Left: a spectrum with broad bands of water and a strong peak of carbon dioxide at 4.3 micrometers. Right: two results for the carbon-to-oxygen ratio and the metallicity that overlap">
   <br>
-  <em>Toy example. Left: the spectrum of a planet, with dips where water absorbs. Right: the abundance of water and the
-  temperature.</em>
+  <em>Left: the <a href="https://doi.org/10.5281/zenodo.10161743">spectrum</a> of WASP-39 b
+  (<a href="https://doi.org/10.1038/s41550-024-02292-x">paper</a>, <a href="https://arxiv.org/abs/2407.13893">arXiv</a>). The planet
+  hides more of its star where water and carbon dioxide absorb. Right: the results of the preprint for the ratio of carbon to
+  oxygen and for the metallicity, with 68% uncertainties.</em>
 </p>
 
 ## Beyond physics
