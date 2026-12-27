@@ -2,9 +2,9 @@
 
 In a large liquid scintillator detector, the energy of an antineutrino is converted into light. This page describes the
 simplified, two-dimensional detector of this project. It explains how the light propagates to the photomultiplier tubes, why
-events near the edge of the detector are difficult to reconstruct, and how neutrino oscillation changes the energy spectrum. No
-previous knowledge of neutrino physics is required. The corresponding exercises are given in the notebook
-[0a_detector.ipynb](../notebooks/0a_detector.ipynb).
+events near the edge of the detector are difficult to reconstruct, how neutrino oscillation changes the energy spectrum, and
+which backgrounds have to be considered. No previous knowledge of neutrino physics is required. The corresponding exercises are
+given in the notebook [0a_detector.ipynb](../notebooks/0a_detector.ipynb).
 
 ## From an antineutrino to an event
 
@@ -45,7 +45,7 @@ the effects at the edge remain similar. Note that it is a model for teaching and
 particular, we neglect:
 
 - the third dimension and the acrylic vessel between the scintillator and the water
-- the delayed signal of the neutron, about 0.2 ms after the positron, which experiments use to suppress the background
+- the delayed signal of the neutron, about 0.2 ms after the positron, i.e., each event consists of its prompt signal only
 - the nonlinearity of the light yield and the wavelength dependence of the optical properties
 - the dark noise of the PMTs
 
@@ -124,28 +124,47 @@ P = 1 - \cos^4\theta_{13} \, \sin^2 2\theta_{12} \, \sin^2\Delta_{21} - \sin^2 2
 
 This formula holds in vacuum. Experiments with such a baseline also include the small effect of the matter of the Earth.
 
-## External background
+## Backgrounds
+
+In addition to the reactor antineutrinos, the data contain background events. We include the types of background that are most
+relevant for this project.
+
+### Accidental coincidences
 
 The rock, steel, glass, and acrylic around the scintillator contain traces of **natural radioactivity**. The emitted gamma rays
-enter the scintillator and also deposit energy. Since most of them are absorbed after a short distance, this **external
-background** increases toward the edge. The gamma rays have characteristic energies. In our model, the background consists of a
-falling continuum and two lines, at 1.46 MeV from potassium (⁴⁰K) and at 2.61 MeV from thallium (²⁰⁸Tl). The second line
-coincides with the oscillation dip, and the first one lies at its lower end.
+enter the scintillator and deposit energy near its edge. In an experiment, a single gamma ray is rejected, since the delayed
+signal of a neutron is missing. However, a second, neutron-like signal can follow by chance, and the pair is then selected as an
+**accidental coincidence**. Its prompt energy is that of the gamma ray. The spectrum consists of a falling continuum and two
+lines, at 1.46 MeV from potassium (⁴⁰K) and at 2.61 MeV from thallium (²⁰⁸Tl). The second line coincides with the oscillation
+dip.
 
-In an experiment, the coincidence of the prompt and the delayed signal suppresses the external background strongly. The
-remaining background is dominated by other processes, e.g., the decays of cosmogenic ⁹Li and ⁸He, and antineutrinos from the
-Earth ([2511.14593](https://arxiv.org/abs/2511.14593), Table 1). Our model does not include these processes.
+The number of accidental coincidences increases rapidly toward the edge. For the design of JUNO, about 70 of them per day were
+expected in the whole scintillator, compared with 60 inverse beta decays ([2107.03669](https://arxiv.org/abs/2107.03669),
+Section 5.3). Near the edge, their number decreases by more than a factor of two within 10 cm. In our model, the scintillator is
+less pure, and neutron-like signals are therefore more frequent. We simulate three accidental coincidences per antineutrino.
+Their number decreases by a factor e for every 0.3 m from the edge toward the center.
 
-<p align="center"><img src="img/detector/background.png" width="760" alt="Left: energy distribution of the background with two lines, and of the antineutrinos. Right: radial distribution of the background, which is concentrated at the edge, and of the antineutrinos, with a line at 16.5 m"><br><em>Distributions of the deposited energy (left) and of the radius of the vertex (right) for the background and the antineutrinos. Each distribution is normalized to unity.</em></p>
+### Uniform background
 
-For this reason, analyses often exclude the edge with a **fiducial volume cut**. A JUNO-like fiducial volume cut selects the
-events within 16.5 m of the center, compared with the full radius of 17.7 m. In addition to the background, such a cut removes
-about two thirds of the region with total reflection. However, it also reduces the statistics. In a sphere of this size, about
-80% of the reactor antineutrinos pass the cut ([2511.14593](https://arxiv.org/abs/2511.14593), Table 1), i.e., one in five is
-lost.
+Two other types of background are distributed uniformly in the scintillator. Cosmic muons produce the unstable **cosmogenic
+isotopes** ⁹Li and ⁸He, whose decays can emit an electron and a neutron and thus resemble an inverse beta decay. In addition,
+the decays of uranium and thorium in the Earth emit electron antineutrinos, the so-called **geoneutrinos**, with prompt energies
+of up to 2.5 MeV. Neither type can be removed by a cut on the radius.
 
-In our two-dimensional detector, 87% of the background and 13% of the antineutrinos lie beyond 16.5 m. In the third block, you
-investigate how much is gained if the events near the edge are included and the vertex of each event is used in the analysis.
+We use the rates of the first JUNO analysis, i.e., 4.3 and 1.2 events per day, compared with 33.5 reactor antineutrinos
+([2511.14593](https://arxiv.org/abs/2511.14593), Table 1). Such rates are determined by independent measurements and models. For
+simplicity, we assume that the expected number of these events is known exactly.
+
+<p align="center"><img src="img/detector/background.png" width="760" alt="Left: energy spectra on a logarithmic scale. The accidental coincidences dominate below 3 MeV and have two lines, the geoneutrinos end at 2.5 MeV, and the cosmogenic isotopes have a broad spectrum. Right: number of events as a function of the radius. The accidental coincidences increase steeply beyond 16 m, and the other events increase slowly"><br><em>Expected number of events for 2400 reactor antineutrinos as a function of the prompt energy (left) and of the radius of the vertex (right). The energy resolution of the detector is included.</em></p>
+
+### Fiducial volume cut
+
+Because of the accidental coincidences, analyses often exclude the edge with a **fiducial volume cut**. A JUNO-like fiducial
+volume cut keeps about 80% of the reactor antineutrinos ([2511.14593](https://arxiv.org/abs/2511.14593), Table 1). In our
+two-dimensional detector, this corresponds to a cut at a radius of 16 m, which keeps 82% of the antineutrinos and removes 99.7%
+of the accidental coincidences. In addition, it excludes almost the complete region with total reflection. However, about one in
+five antineutrinos is lost. In the third block, you investigate how much is gained if the events near the edge are included and
+the vertex of each event is used in the analysis.
 
 ## Parameters of the model
 
@@ -165,19 +184,24 @@ investigate how much is gained if the events near the edge are included and the 
 | antineutrino flux of the reactors | formula with four isotopes | [0807.3203](https://arxiv.org/abs/0807.3203), Eq. 2 |
 | cross section of the inverse beta decay | $\propto p_e E_e$ of the positron | [0807.3203](https://arxiv.org/abs/0807.3203), Eq. 3 |
 | $\sin^2\theta_{13}$, $\Delta m^2_{31}$ | 0.022, 2.53 × 10⁻³ eV² | close to the global fit [2410.05380](https://arxiv.org/abs/2410.05380) |
-| gamma lines of the background | 1.46 and 2.61 MeV | [2107.03669](https://arxiv.org/abs/2107.03669) |
-| attenuation of the background | factor e within 0.6 m | our choice, weaker than in a real detector ([2107.03669](https://arxiv.org/abs/2107.03669), Sec. 4) |
-| spectrum and rate of the background | falling continuum and the two lines | our choice |
+| gamma lines of the accidental coincidences | 1.46 and 2.61 MeV | [2107.03669](https://arxiv.org/abs/2107.03669) |
+| spectrum and number of the accidental coincidences | falling continuum and the two lines, three events per antineutrino | our choice, more than expected for JUNO |
+| attenuation of the accidental coincidences | factor e within 0.3 m | our choice, weaker than expected for JUNO |
+| spectrum of the cosmogenic isotopes | allowed beta spectrum with an end point of 11.2 MeV | decay of ⁹Li to the level of ⁹Be at 2.4 MeV ([ENSDF](https://www.nndc.bnl.gov/ensnds/9/Be/beta_decay.pdf)) |
+| spectrum of the geoneutrinos | five beta decays in the chains of ²³⁸U and ²³²Th | [0707.3203](https://arxiv.org/abs/0707.3203), Tables III and V |
+| number of cosmogenic isotopes and geoneutrinos | 0.13 and 0.04 events per antineutrino | JUNO-like ([2511.14593](https://arxiv.org/abs/2511.14593), Table 1) |
 
-The values correspond to the defaults of `Detector` and `neutrino_sbi.neutrinos`, where they can be changed.
+The values correspond to the defaults of `Detector` and `neutrino_sbi.neutrinos`, where they can be changed. The numbers of
+events are set in the third block.
 
 ## References
 
 | arXiv | journal | used for |
 |---|---|---|
-| [2511.14593](https://arxiv.org/abs/2511.14593) | [Nature 654, 343 (2026)](https://doi.org/10.1038/s41586-026-10538-z) | the dimensions of the detector, the baseline, and the first oscillation analysis of JUNO |
+| [2511.14593](https://arxiv.org/abs/2511.14593) | [Nature 654, 343 (2026)](https://doi.org/10.1038/s41586-026-10538-z) | the dimensions of the detector, the baseline, the uniform background, and the first oscillation analysis of JUNO |
 | [2104.02565](https://arxiv.org/abs/2104.02565) | [Prog. Part. Nucl. Phys. 123, 103927 (2022)](https://doi.org/10.1016/j.ppnp.2021.103927) | the design and the optical properties of the detector |
 | [1504.00987](https://arxiv.org/abs/1504.00987) | [Rev. Sci. Instrum. 86, 073310 (2015)](https://doi.org/10.1063/1.4927458) | the refractive index and the scattering length of the scintillator |
 | [0807.3203](https://arxiv.org/abs/0807.3203) | [Phys. Rev. D 78, 111103 (2008)](https://doi.org/10.1103/PhysRevD.78.111103) | the antineutrino flux of the reactors and the cross section |
 | [2410.05380](https://arxiv.org/abs/2410.05380) | [JHEP 12 (2024) 216](https://doi.org/10.1007/JHEP12(2024)216) | the oscillation parameters |
-| [2107.03669](https://arxiv.org/abs/2107.03669) | [JHEP 11 (2021) 102](https://doi.org/10.1007/JHEP11(2021)102) | the natural radioactivity |
+| [2107.03669](https://arxiv.org/abs/2107.03669) | [JHEP 11 (2021) 102](https://doi.org/10.1007/JHEP11(2021)102) | the natural radioactivity and the accidental coincidences |
+| [0707.3203](https://arxiv.org/abs/0707.3203) | [Phys. Rept. 453, 117 (2007)](https://doi.org/10.1016/j.physrep.2007.09.001) | the geoneutrinos |

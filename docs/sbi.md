@@ -203,8 +203,8 @@ Unless a reference is given, the following points are expectations and not estab
   included in the inference.
 - **Speed.** The computing time is spent on the simulation and the training. Afterwards, the posterior of each new event is
   obtained in a fraction of a second, and it can be used in many analyses.
-- **Events near the edge.** Analyses often use only the events in a fiducial volume in order to avoid the external background
-  and the complicated light propagation near the edge. In a large detector, [about
+- **Events near the edge.** Analyses often use only the events in a fiducial volume in order to avoid the background from
+  natural radioactivity and the complicated light propagation near the edge. In a large detector, [about
   80%](https://doi.org/10.1038/s41586-026-10538-z) ([arXiv](https://arxiv.org/abs/2511.14593)) of the reactor antineutrinos
   remain after such a cut. If all of them were used, the statistical uncertainty would decrease by at most about 10%. The
   background near the edge reduces this gain.

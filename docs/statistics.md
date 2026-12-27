@@ -33,8 +33,9 @@ signal events and $N_b$ expected background events, the likelihood of all events
 ```
 
 where $p_s$ and $p_b$ are the probability densities of the signal and of the background. The first term results from the Poisson
-distribution of the total number of events. This expression is called the **extended unbinned likelihood**. The fit of a
-histogram is based on the number of events in each bin instead, and it becomes equivalent for very small bins.
+distribution of the total number of events. This expression is called the **extended unbinned likelihood**. If there are several
+types of background, each of them contributes its own term to the sum in the brackets. The fit of a histogram is based on the
+number of events in each bin instead, and it becomes equivalent for very small bins.
 
 An unbinned analysis is advantageous if each event is described by more than one observable, e.g., by its energy and its radius.
 A histogram of the energy does not contain the information about the radius. A two-dimensional histogram contains it, but the
@@ -51,11 +52,11 @@ p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int q_i(E)\, \frac{p_s(
 ```
 
 In the second expression, we use Bayes' theorem to replace the likelihood of the event by its posterior $q_i(E)$. The constant
-of proportionality is the same for the signal and the background, and therefore it does not affect the fit.
+of proportionality is the same for all types of events, and therefore it does not affect the fit.
 
-This formula is sufficient for the antineutrinos, because their vertices are uniform, as in the training dataset. The
-background, however, is concentrated near the edge. Its density contains an additional factor in the integral, namely the ratio
-of the background density to the uniform density at the vertex, averaged over the posterior of the vertex.
+This formula is sufficient for the antineutrinos and for the uniform background, because their vertices are uniform, as in the
+training dataset. The accidental coincidences, however, are concentrated near the edge. Their density contains an additional
+factor in the integral, namely the ratio of their vertex density to the uniform one, averaged over the posterior of the vertex.
 
 <p align="center">
   <img src="img/statistics/one_event.gif" width="760" alt="Animation: the spectrum of the antineutrinos changes with the mass splitting. The densities of two events with narrow posteriors change accordingly, one of them increases while the other one decreases">
