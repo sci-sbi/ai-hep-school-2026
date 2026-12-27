@@ -106,11 +106,12 @@ published results.
 | 3. Physics | What do the neutrinos say? | $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$ in three ways, and an answer to the question what NPE is good for |
 
 <p align="center">
-  <img src="docs/img/contour.gif" width="794" alt="Animation: events appear one after another. The points of the energy spectrum settle on the curve with oscillation, far below the one without, and the contour of the two oscillation parameters shrinks around the true values">
+  <img src="docs/img/contour.gif" width="794" alt="Animation: the number of events increases. The energy spectrum approaches the best-fit curve, which is far below the expectation without oscillation, and the contour of the two oscillation parameters shrinks around the true values">
   <br>
-  <em>The third block. Top left: the energy spectrum of the events near the center, with the expectation without oscillation and
-  with the best fit. Below: all events, with most of the background close to the edge. Right: what all events together say
-  about the oscillation parameters, from their posteriors. The star is the truth of this simulated data set.</em>
+  <em>Result of the third block. Top left: energy spectrum of the events within 16 m of the center, compared with the best fit and
+  with the expectation without oscillation. About one sixth of these events are background. Bottom left: energy and radius of all
+  events, where the background is concentrated close to the edge. Right: constraints on the oscillation parameters from the
+  posteriors of all events. The star marks the true values of this simulated dataset.</em>
 </p>
 
 **The data of the experiment are simulated too.** They come from a detector that differs a little from its design, which the
