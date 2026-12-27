@@ -49,12 +49,14 @@ which the parameters and the data have been shuffled. Its output can be converte
 
 | method | learned quantity | how the posterior is obtained | particularly suitable for |
 |---|---|---|---|
-| **NPE** | posterior $p(\theta \mid x)$ | directly, for every new observation | a large number of observations, or problems that require fast inference |
-| **NLE** | likelihood $p(x \mid \theta)$ | with a fit or a sampler | many independent events with common parameters, since their likelihoods can be multiplied |
-| **NRE** | ratio $p(x \mid \theta) / p(x)$ | with a fit or a sampler | high-dimensional data, since a classifier can be easier to train than a density |
+| **NPE** | posterior $p(\theta \mid x)$ | directly, for every new observation | a large number of observations, fast inference, and high-dimensional data |
+| **NLE** | likelihood $p(x \mid \theta)$ | with a fit or a sampler | many independent events with common parameters, if the data of each event are low-dimensional |
+| **NRE** | ratio $p(x \mid \theta) / p(x)$ | with a fit or a sampler | many independent events with common parameters, and high-dimensional data |
 
-No method is optimal for all problems, and the choice is discussed in a [practical guide](https://arxiv.org/abs/2508.12939). In
-this project, we use NPE, because the posterior is required for each of several thousand events.
+This comparison follows a [practical guide](https://arxiv.org/abs/2508.12939) (Section 3.2 and Appendix A1), which discusses the
+choice in detail. For independent events with common parameters, the likelihoods or ratios of the single events can be
+multiplied, while NPE has to be trained with complete datasets. In this project, we use NPE, because the posterior is required
+for each of several thousand events, and because each event is described by 128 numbers.
 
 ## Examples from physics
 
