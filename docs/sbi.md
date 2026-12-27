@@ -81,7 +81,7 @@ events it agrees closely with the standard method.
 ### Tuning a detector simulation
 
 A simulation has parameters of its own, and calibration data have to fix them. In a study for a large liquid scintillator
-detector, [two networks learned the likelihood](https://doi.org/10.1038/s42005-026-02499-6) of simulated calibration sources
+detector, [two networks learned the likelihood](https://arxiv.org/abs/2507.23297) of simulated calibration sources
 for three parameters of the energy response. A standard sampler then gives the posterior. The full simulation of one
 parameter point takes hours, while the networks answer in a fraction of a second. In tests with simulated data the bias is
 close to zero, and the uncertainties are limited by statistics.
@@ -115,7 +115,7 @@ The positions of galaxies tell how much matter the universe has and how strongly
 on large scales. Simulations also describe the small ones. An
 [analysis of about 110,000 galaxies](https://arxiv.org/abs/2211.00723) trained NPE on 20,000 simulated galaxy samples. Its
 result for $\sigma_8$, the amplitude of the matter fluctuations, is 27% more precise than that of standard analyses. A
-[later analysis](https://doi.org/10.1038/s41550-024-02344-2) also uses the bispectrum, which compares triplets of galaxies,
+[later analysis](https://arxiv.org/abs/2310.15246) also uses the bispectrum, which compares triplets of galaxies,
 and a network that reads the whole field. It is more precise again.
 
 <p align="center">
