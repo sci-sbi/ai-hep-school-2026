@@ -23,12 +23,76 @@ SBI trains networks on simulated data. The same idea works for neutrinos, black 
 planets, and outside of physics for neurons, epidemics and ice shelves. This project is one example of many.
 [What SBI is and where it is used](docs/sbi.md).
 
+**Seven questions for SBI.** Click on a question to see the data and the answer. The first six pictures show public data and
+published results.
+
+<details name="sbi" open>
+<summary><b>Where does this neutrino come from?</b></summary>
 <p align="center">
-  <img src="docs/img/one_idea.gif" width="794" alt="Slide show of seven questions about a neutrino, black holes, the Higgs boson, galaxies, a planet, a simulation and an event in a neutrino detector, with the data on the left and the answer on the right">
+  <img src="docs/img/sbi/sky.png" width="760" alt="Left: a map of the sky with 25 dots, one of them in a circle. Right: the region of this neutrino, which is longer to one side">
   <br>
-  <em>One idea, seven questions. Left: the data. Right: the answer of an inference. All pictures come from small toy
-  simulators. The last one is the question of this week.</em>
+  <em>Left: 25 neutrino candidates that IceCube reported to other telescopes in 2026. Right: the
+  <a href="https://roc-2.icecube.wisc.edu/public/alerts/">public map</a> of the one in the circle. NPE makes such maps
+  in seconds instead of hours.</em>
 </p>
+</details>
+<details name="sbi">
+<summary><b>How far away are these two black holes?</b></summary>
+<p align="center">
+  <img src="docs/img/sbi/gravitational_wave.png" width="760" alt="Left: the measured strain, whose frequency and amplitude grow, with a smooth waveform on top. Right: a curved region in the plane of distance and inclination">
+  <br>
+  <em>The first gravitational wave, GW150914. Left: the <a href="https://gwosc.org/events/GW150914/">measured strain</a>. Right: the
+  <a href="https://dcc.ligo.org/LIGO-P1800370/public">published posterior</a> of the distance and the inclination. NPE
+  gives nearly the same one in 20 seconds.</em>
+</p>
+</details>
+<details name="sbi">
+<summary><b>How strong is the off-shell Higgs boson signal?</b></summary>
+<p align="center">
+  <img src="docs/img/sbi/higgs.png" width="760" alt="Two scans of the signal strength, expected and with the data. In both the curve from the density ratios is narrower than the one from the histogram">
+  <br>
+  <em>The scan by ATLAS from its <a href="https://doi.org/10.17182/hepdata.156805">public tables</a>. SBI (violet) gives a narrower
+  scan than the earlier histogram.</em>
+</p>
+</details>
+<details name="sbi">
+<summary><b>How strongly does matter cluster in the universe?</b></summary>
+<p align="center">
+  <img src="docs/img/sbi/galaxies.png" width="760" alt="Left: a map of galaxies with clusters, filaments and empty regions. Right: three results for the matter density and the fluctuation amplitude, the first one has the largest error bars">
+  <br>
+  <em>Left: galaxies of the <a href="https://data.sdss.org/sas/dr12/boss/lss/">BOSS survey</a>. Right:
+  <a href="https://doi.org/10.1038/s41550-024-02344-2">published results</a> (<a href="https://arxiv.org/abs/2310.15246">arXiv</a>) for three
+  summaries of them.</em>
+</p>
+</details>
+<details name="sbi">
+<summary><b>What is the atmosphere of this exoplanet made of?</b></summary>
+<p align="center">
+  <img src="docs/img/sbi/exoplanet.png" width="760" alt="Left: a spectrum with broad bands of water and a strong peak of carbon dioxide at 4.3 micrometers. Right: two results for the carbon-to-oxygen ratio and the metallicity that overlap">
+  <br>
+  <em>Left: the <a href="https://doi.org/10.5281/zenodo.10161743">spectrum</a> of WASP-39 b from the James Webb Space Telescope. Right:
+  <a href="https://arxiv.org/abs/2611.23818">results of a preprint</a> for its composition.</em>
+</p>
+</details>
+<details name="sbi">
+<summary><b>Which parameters tune this simulation to data?</b></summary>
+<p align="center">
+  <img src="docs/img/sbi/tuning_posterior.png" width="760" alt="Two corner plots with the posterior of three parameters, one for each network, around the green lines of the true values">
+  <br>
+  <em>The posterior of three parameters of a detector simulation, a figure of
+  <a href="https://doi.org/10.1038/s42005-026-02499-6">this paper</a> (<a href="https://arxiv.org/abs/2507.23297">arXiv</a>,
+  <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>).</em>
+</p>
+</details>
+<details name="sbi">
+<summary><b>Where in the detector did this event happen?</b></summary>
+<p align="center">
+  <img src="docs/img/sbi/event.png" width="760" alt="Left: the detector with a few green PMTs at the upper right. Right: the region of the vertex, close to the edge of the scintillator, with the true vertex inside">
+  <br>
+  <em>The question of this project. Left: the charges of a simulated event near the edge. Right: the posterior of its
+  vertex.</em>
+</p>
+</details>
 
 ## The project
 
