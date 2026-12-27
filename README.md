@@ -10,10 +10,10 @@ posterior estimation (NPE), you find out whether its posteriors can be trusted, 
 oscillation of reactor antineutrinos.
 
 <p align="center">
-  <img src="docs/img/flash.gif" width="794" alt="Animation: the photons of two events fly to the PMTs, one vertex is in the center of the detector and one near the edge, where a part of the light is trapped by total reflection">
+  <img src="docs/img/photons.gif" width="660" alt="Animation: 300 photons fly out from a vertex near the edge of a round detector. Some are scattered, some are absorbed, and some are reflected again and again along the edge. The photomultiplier tubes that detect photons turn from black to green">
   <br>
-  <em>The same energy deposited in the center (left) and near the edge (right). Near the edge a part of the light is trapped
-  by total reflection at the water (red) and arrives late. From the charges and the first hit times of the photomultiplier
+  <em>An event near the edge of the detector. Every line is the path of one photon. A part of the light is trapped by total
+  reflection at the water (green squares) and arrives late. From the charges and the first hit times of the photomultiplier
   tubes (PMTs) you reconstruct the vertex and the energy of the event.</em>
 </p>
 

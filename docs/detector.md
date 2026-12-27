@@ -45,7 +45,7 @@ teaching, not the simulation of an experiment. We leave out:
 
 ## How the light propagates
 
-<p align="center"><img src="img/flash.gif" width="760" alt="Animation: photons fly out from a vertex in the center and from a vertex near the edge. Near the edge a part of the light is totally reflected again and again and stays close to the edge"><br><em>The same energy deposited in the center (left) and at a radius of 16.8 m (right). Each dot is one photon. The PMTs turn from black to green when they detect light.</em></p>
+<p align="center"><img src="img/detector/center_edge.gif" width="760" alt="Animation: photons fly out from a vertex in the center and from a vertex near the edge. Near the edge a part of the light is totally reflected again and again and stays close to the edge"><br><em>200 photons from a vertex in the center (left) and from one at a radius of 16.8 m (right). Every line is the path of one photon. The PMTs turn from black to green with the number of detected photons.</em></p>
 
 From the center the light needs 96 ns to the PMTs. Four things can happen to a photon on its path:
 
