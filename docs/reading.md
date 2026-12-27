@@ -41,15 +41,15 @@ The [page about simulation-based inference](sbi.md) has more examples from physi
 - J. Hermans et al., [A Trust Crisis In Simulation-Based Inference?](https://arxiv.org/abs/2110.06581), 2022. It shows that all common
   methods can give posteriors that are too narrow, which is why the second block of the project exists.
 
-## JUNO
+## Reactor neutrino experiments
 
-**Main:** JUNO Collaboration, [First measurement of reactor neutrino oscillations at JUNO](https://arxiv.org/abs/2511.14593), 2025. This
-is the analysis that the third block imitates, with 59.1 days of data.
+**Main:** JUNO Collaboration, [First measurement of reactor neutrino oscillations at JUNO](https://arxiv.org/abs/2511.14593), 2025. A
+measurement of the same two parameters with real data. The third block is a much simpler exercise of this type.
 
-- JUNO Collaboration, [JUNO Physics and Detector](https://arxiv.org/abs/2104.02565), 2021. Look here for the design of the detector
-  and for everything else that it can measure.
+- JUNO Collaboration, [JUNO Physics and Detector](https://arxiv.org/abs/2104.02565), 2021. Look here for the design of a large
+  liquid scintillator detector and for everything else that it can measure.
 
-## Reconstruction in JUNO
+## Reconstruction in liquid scintillator detectors
 
 **Main:** Z. Qian et al., [Vertex and Energy Reconstruction in JUNO with Machine Learning Methods](https://arxiv.org/abs/2101.04839), 2021. It
 compares several types of networks for a task like the one of the first block. They answer with one value for the energy and the vertex, not with a posterior.

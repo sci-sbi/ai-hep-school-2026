@@ -24,7 +24,7 @@ __all__ = [
 ]
 
 ENERGY_RANGE = (0.8, 9.0)  #: deposited energies in this project [MeV]
-BASELINE = 52.5  #: distance between the reactors and the detector, as for JUNO [km]
+BASELINE = 52.5  #: distance between the reactors and the detector [km]
 SIN2_THETA13, DM2_31 = 0.022, 253.0  #: the other oscillation parameters, fixed; DM2_31 in 1e-5 eV^2, normal ordering
 DEPTH = 0.6  #: the background falls by a factor e in this distance from the edge [m]
 ENERGY_SHIFT = 0.782  #: energy of the antineutrino minus the prompt energy [MeV]

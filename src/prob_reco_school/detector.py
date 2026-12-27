@@ -15,8 +15,8 @@ SPEED_OF_LIGHT = 0.299792458  #: in vacuum [m/ns]
 class Detector:
     """The detector and its light. Lengths are in m, times in ns, energies in MeV.
 
-    The detector is two-dimensional. Its sizes are close to those of JUNO. An event deposits its energy at one point, the
-    vertex. The scintillation light flies to the PMTs through the scintillator and the water.
+    It is a two-dimensional model of a large, JUNO-like liquid scintillator detector. An event deposits its energy at
+    one point, the vertex. The scintillation light flies to the PMTs through the scintillator and the water.
 
     Examples
     --------

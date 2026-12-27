@@ -80,8 +80,8 @@ events it agrees closely with the standard method.
 
 ### Tuning a detector simulation
 
-A simulation has parameters of its own, and calibration data have to fix them. For the neutrino detector JUNO,
-[two networks learned the likelihood](https://doi.org/10.1038/s42005-026-02499-6) of simulated calibration sources
+A simulation has parameters of its own, and calibration data have to fix them. In a study for a large liquid scintillator
+detector, [two networks learned the likelihood](https://doi.org/10.1038/s42005-026-02499-6) of simulated calibration sources
 for three parameters of the energy response. A standard sampler then gives the posterior. The full simulation of one
 parameter point takes hours, while the networks answer in a fraction of a second. In tests with simulated data the bias is
 close to zero, and the uncertainties are limited by statistics.
@@ -151,7 +151,7 @@ snow collects on it, from radar pictures of its layers.
 
 ## NPE in a real experiment
 
-The detector of this project is a toy. A real one adds much that makes the likelihood hard to write. In
+The detector of this project is a toy. A real one adds much that makes the likelihood hard to write. In a detector such as
 [JUNO](https://arxiv.org/abs/2511.14593) every PMT has its own efficiency, and different types of PMTs measure the time with
 different precision. On average a large PMT also gives more than 20,000 pulses per second without any light, the **dark
 noise**. Bad PMTs are left out of the analysis. The type of the particle changes the light as well. A classical
@@ -163,19 +163,19 @@ times of all PMTs and learn the rest from the simulation.
 - **An uncertainty for every event**, with its true shape, as in [IceCube](https://arxiv.org/abs/2604.19846).
 - **More than energy and vertex.** The type of the particle, or a second event at the same time, are further parameters.
 - **Speed.** The effort is in the simulation and the training. Afterwards the same posteriors can serve many analyses.
-- **Events near the edge.** The first [JUNO result](https://arxiv.org/abs/2511.14593) uses events within 16.5 m of the center,
-  away from the external background and from the complicated light near the edge. This cut keeps 80.6% of the reactor
-  antineutrinos. With all of them the statistical uncertainty could fall by at most about 10%, and the background near the
-  edge makes the gain smaller.
+- **Events near the edge.** Analyses often use only the events in a fiducial volume, away from the external background and
+  from the complicated light near the edge. In a large detector [about 80%](https://arxiv.org/abs/2511.14593) of the reactor
+  antineutrinos remain after such a cut. With all of them the statistical uncertainty could fall by at most about 10%, and the
+  background near the edge makes the gain smaller.
 - **Rare signals**, where every event counts.
 
 A better reconstruction can pay off without any network. [Super-Kamiokande](https://arxiv.org/abs/1901.03230) replaced its
 reconstruction by a maximum likelihood fit that uses more of the light. The analysis could then use a volume that is 32%
 larger, and the sensitivity to the neutrino mass ordering increased.
 
-**Where to expect little.** No method can find information that the light does not carry. In the
-[design of JUNO](https://arxiv.org/abs/2104.02565) the number of photons alone gives an energy resolution of 2.7% at 1 MeV, out
-of 3.0% in total. A network can only improve the small rest.
+**Where to expect little.** No method can find information that the light does not carry. In a detector
+[designed](https://arxiv.org/abs/2104.02565) for an energy resolution of 3.0% at 1 MeV, the statistics of the detected photons
+alone gives 2.7%. A network can only improve the small rest.
 
 **The risks.** NPE believes its simulation. If the real detector is different, the posterior can be
 [wrong and still look precise](https://arxiv.org/abs/2508.12939). Small errors of the network matter too. An error that is

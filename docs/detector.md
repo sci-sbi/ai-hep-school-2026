@@ -33,9 +33,10 @@ These 128 numbers are all you get from one event. From them you reconstruct $E$,
 
 <p align="center"><img src="img/detector/moving.gif" width="760" alt="Animation: the vertex of an event moves from the center to the edge of the detector. The charges of the PMTs close to it grow, and the first hit times spread between 10 and 180 ns"><br><em>The vertex of a 4 MeV event moves from the center to the edge. Left: the charges of the PMTs. Right: their first hit times. Every point is the typical value of 200 events.</em></p>
 
-**Our detector is a two-dimensional JUNO.** JUNO is a sphere with 20 000 tons of liquid scintillator in China. We take a
-disc with nearly the same radius, a water buffer around it, and 64 PMTs. The disc is much easier to draw and to simulate, and
-it shows the same effects at the edge. We leave out:
+**Our detector is a two-dimensional, JUNO-like detector.** The real [JUNO](https://arxiv.org/abs/2104.02565) is a sphere with
+20 000 tons of liquid scintillator in China. We take a disc with nearly the same radius, a water buffer around it, and 64
+PMTs. The disc is much easier to draw and to simulate, and it shows the same effects at the edge. It is a model for
+teaching, not the simulation of an experiment. We leave out:
 
 - the third dimension and the acrylic vessel between the scintillator and the water
 - the delayed signal of the neutron, about 0.2 ms after the positron, which helps experiments to reject background
@@ -68,8 +69,8 @@ scattering can set it free, and about one in four is absorbed before.
 
 **The response of the detector is not uniform.** The same energy gives a different number of detected photons at every
 radius. From the center to 15.5 m it grows by 10%, because the mean path through the scintillator becomes shorter and fewer
-photons are absorbed. Beyond 15.8 m it drops again, because the path of the trapped photons is long. JUNO expects the
-same drop close to 15.5 m ([2104.02565](https://arxiv.org/abs/2104.02565), Fig. 30).
+photons are absorbed. Beyond 15.8 m it drops again, because the path of the trapped photons is long. A similar drop is
+expected in large detectors such as JUNO ([2104.02565](https://arxiv.org/abs/2104.02565), Fig. 30).
 
 The edge is therefore hard for a reconstruction. Some PMTs get no direct light at all, their first hit comes late, and the
 charges change quickly with the radius. A simple formula for the light does not describe this well. A simulation does. The
@@ -90,7 +91,7 @@ of the events are left, and how many are left depends on the energy.
 is. The mass splitting $\Delta m^2_{21}$, which is the difference of two squared masses, sets at which energy it is. These are
 the solar oscillation parameters, and you measure them in this project.
 
-<p align="center"><img src="img/detector/oscillation.gif" width="760" alt="Animation: when sin squared theta 12 grows the minimum becomes deeper, and when delta m squared 21 grows the minimum moves to higher energies"><br><em>First the mixing changes, and then the mass splitting. The changes are much larger than the uncertainties of the first JUNO result, 0.0087 and 0.12 × 10⁻⁵ eV².</em></p>
+<p align="center"><img src="img/detector/oscillation.gif" width="760" alt="Animation: when sin squared theta 12 grows the minimum becomes deeper, and when delta m squared 21 grows the minimum moves to higher energies"><br><em>First the mixing changes, and then the mass splitting. The changes are much larger than the uncertainties of a recent measurement, 0.0087 and 0.12 × 10⁻⁵ eV² (<a href="https://arxiv.org/abs/2511.14593">2511.14593</a>).</em></p>
 
 The **survival probability** is the probability that an electron antineutrino still has its flavor after the distance $L$,
 the **baseline**:
@@ -110,7 +111,7 @@ P = 1 - \cos^4\theta_{13} \, \sin^2 2\theta_{12} \, \sin^2\Delta_{21} - \sin^2 2
   The mass splitting $\Delta m^2_{31}$ is about 34 times larger than $\Delta m^2_{21}$, so this oscillation is much faster. We
   keep $\theta_{13}$ and $\Delta m^2_{31}$ fixed.
 
-The formula holds in vacuum. The analysis of JUNO also includes the effect of the matter of the Earth.
+The formula holds in vacuum. Experiments with such a baseline also include the small effect of the matter of the Earth.
 
 ## External background
 
@@ -121,10 +122,10 @@ Both lie below 3 MeV, where the minimum of the slow oscillation is.
 
 <p align="center"><img src="img/detector/background.png" width="760" alt="Left: energies of the background with two lines, and of the antineutrinos. Right: radii of the background, which is concentrated at the edge, and of the antineutrinos, with a line at 16.5 m"><br><em>Background and antineutrinos in our project. Left: deposited energies. Right: radii of the vertices. Each curve has the area 1.</em></p>
 
-**Experiments therefore remove the edge with a fiducial volume cut.** The first oscillation result of JUNO uses events within
-16.5 m of the center, out of 17.7 m. One reason is the external background. The other one is the complicated light near the
-edge. The cut keeps 80.6% of the reactor antineutrinos ([JUNO 2025](https://arxiv.org/abs/2511.14593), Table 1). Almost one in
-five is lost.
+**Analyses often remove the edge with a fiducial volume cut.** A JUNO-like fiducial volume cut keeps the events within 16.5 m
+of the center, out of 17.7 m. One reason is the external background. The other one is the complicated light near the edge.
+In a sphere of this size about 80% of the reactor antineutrinos pass such a cut
+([2511.14593](https://arxiv.org/abs/2511.14593), Table 1). One in five is lost.
 
 In our detector 87% of the background lies beyond 16.5 m, and 13% of the antineutrinos. In block 3 you find out what you gain
 when you keep the edge and use the vertex of every event.
@@ -133,22 +134,22 @@ when you keep the edge and use the vertex of every event.
 
 | quantity | value | origin |
 |---|---|---|
-| radius of the scintillator | 17.7 m | as in JUNO ([2511.14593](https://arxiv.org/abs/2511.14593), [2104.02565](https://arxiv.org/abs/2104.02565)) |
-| radius of the ring of PMTs | 19.4 m | our choice, a water buffer of 1.7 m. JUNO has at least 1.5 m ([2511.14593](https://arxiv.org/abs/2511.14593)) |
-| PMTs | 64, with a coverage of 75% | the number is our choice. The 20-inch PMTs of JUNO have a coverage of 75.2% ([2104.02565](https://arxiv.org/abs/2104.02565)) |
+| radius of the scintillator | 17.7 m | JUNO-like ([2511.14593](https://arxiv.org/abs/2511.14593), [2104.02565](https://arxiv.org/abs/2104.02565)) |
+| radius of the ring of PMTs | 19.4 m | our choice, a water buffer of 1.7 m |
+| PMTs | 64, with a coverage of 75% | the number is our choice, the coverage is JUNO-like ([2104.02565](https://arxiv.org/abs/2104.02565)) |
 | refractive index of the scintillator | 1.49 | close to 1.498, measured for its main component LAB at 430 nm ([1504.00987](https://arxiv.org/abs/1504.00987)) |
 | refractive index of the water | 1.33 | textbook value |
 | Rayleigh scattering length | 27 m | LAB at 430 nm, 27.0 ± 2.3 m ([1504.00987](https://arxiv.org/abs/1504.00987)) |
-| absorption length | 77 m | gives with the scattering an attenuation length of 20 m. In JUNO it is more than 20 m ([2104.02565](https://arxiv.org/abs/2104.02565)) |
+| absorption length | 77 m | gives with the scattering a JUNO-like attenuation length of 20 m ([2104.02565](https://arxiv.org/abs/2104.02565)) |
 | light yield | 500 photons per MeV | our choice. The PMTs detect about 280 of them |
 | decay time of the scintillator | 5 ns | our choice |
 | transit time spread of a PMT | 1.5 ns | our choice |
-| baseline | 52.5 km | as in JUNO ([2511.14593](https://arxiv.org/abs/2511.14593)) |
+| baseline | 52.5 km | JUNO-like ([2511.14593](https://arxiv.org/abs/2511.14593)) |
 | antineutrino flux of the reactors | formula with four isotopes | [0807.3203](https://arxiv.org/abs/0807.3203), Eq. 2 |
 | cross section of the inverse beta decay | $\propto p_e E_e$ of the positron | [0807.3203](https://arxiv.org/abs/0807.3203), Eq. 3 |
 | $\sin^2\theta_{13}$, $\Delta m^2_{31}$ | 0.022, 2.53 × 10⁻³ eV² | close to the global fit [2410.05380](https://arxiv.org/abs/2410.05380) |
 | gamma lines of the background | 1.46 and 2.61 MeV | [2107.03669](https://arxiv.org/abs/2107.03669) |
-| depth of the background | falls by a factor e in 0.6 m | our choice, deeper than in JUNO |
+| depth of the background | falls by a factor e in 0.6 m | our choice. In a real detector it falls faster ([2107.03669](https://arxiv.org/abs/2107.03669), Sec. 4) |
 | spectrum and amount of the background | falling continuum and the two lines | our choice |
 
 The numbers are the defaults of `Detector` and of `prob_reco_school.neutrinos`. Change them and see what happens.
