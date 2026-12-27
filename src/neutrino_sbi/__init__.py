@@ -23,11 +23,15 @@ from .neutrinos import (
     ENERGY_RANGE,
     background_profile,
     background_spectrum,
+    cosmogenic_spectrum,
     draw_background,
     draw_neutrinos,
+    draw_uniform_background,
+    geoneutrino_spectrum,
     neutrino_spectrum,
     reactor_spectrum,
     survival_probability,
+    uniform_background_spectrum,
 )
 from .npe import NPE, History
 from .priors import Box, EventPrior
@@ -52,6 +56,7 @@ __all__ = [
     "Reconstruction",
     "background_profile",
     "background_spectrum",
+    "cosmogenic_spectrum",
     "draw_background",
     "draw_detector",
     "draw_edge",
@@ -60,7 +65,9 @@ __all__ = [
     "draw_region",
     "draw_truth",
     "draw_uniform",
+    "draw_uniform_background",
     "follow",
+    "geoneutrino_spectrum",
     "load_events",
     "network_input",
     "neutrino_spectrum",
@@ -70,6 +77,7 @@ __all__ = [
     "simulate",
     "simulate_paths",
     "survival_probability",
+    "uniform_background_spectrum",
 ]
 
 

@@ -1,4 +1,4 @@
-"""Reactor antineutrinos, their oscillation, and the external background.
+"""Reactor antineutrinos, their oscillation, and the backgrounds.
 
 All functions depend on the energy that an event deposits in the scintillator and not on the energy of the antineutrino.
 In an inverse beta decay (IBD), the positron deposits the energy of the antineutrino minus 0.782 MeV, where the small
@@ -18,11 +18,15 @@ __all__ = [
     "ENERGY_RANGE",
     "background_profile",
     "background_spectrum",
+    "cosmogenic_spectrum",
     "draw_background",
     "draw_neutrinos",
+    "draw_uniform_background",
+    "geoneutrino_spectrum",
     "neutrino_spectrum",
     "reactor_spectrum",
     "survival_probability",
+    "uniform_background_spectrum",
 ]
 
 ENERGY_RANGE = (0.8, 9.0)  #: deposited energies in this project [MeV]
@@ -41,6 +45,12 @@ FUEL = (
 #: Gamma lines of the background: energy [MeV] and fraction of the events (40K and 208Tl).
 LINES = ((1.46, 0.15), (2.61, 0.25))
 LINE_WIDTH = 0.03  #: width given to the lines [MeV], smaller than the resolution and wide enough for a grid of 0.04 MeV
+#: End point of the beta spectrum of 9Li [MeV]: decay energy of 13.6 MeV minus the level of 9Be at 2.4 MeV (ENSDF).
+COSMOGENIC_END_POINT = 11.2
+#: Beta decays of the 238U and 232Th chains: end point [MeV] and fraction of the geoneutrino events (Tables III and V of
+#: arXiv:0707.3203).
+GEONEUTRINOS = ((3.272, 0.458), (2.269, 0.312), (2.254, 0.200), (2.663, 0.016), (2.069, 0.012))
+COSMOGENIC_FRACTION = 0.78  #: 4.3 and 1.2 events per day of cosmogenic isotopes and geoneutrinos (arXiv:2511.14593)
 
 _GRID = np.linspace(*ENERGY_RANGE, 4101)
 
@@ -58,6 +68,16 @@ def _cross_section(energy: np.ndarray) -> np.ndarray:
     """Return the cross section of the inverse beta decay in arbitrary units: momentum times energy of the positron."""
     positron = energy - ELECTRON_MASS
     return positron * np.sqrt(np.maximum(positron**2 - ELECTRON_MASS**2, 0))
+
+
+def _beta_spectrum(kinetic: np.ndarray, end_point: float) -> np.ndarray:
+    """Return an allowed beta spectrum without Coulomb correction, in arbitrary units.
+
+    The factors are the momentum and the energy of the electron and the squared energy of the antineutrino.
+    """
+    inside = np.clip(kinetic, 0, end_point)
+    electron = inside + ELECTRON_MASS
+    return electron * np.sqrt(electron**2 - ELECTRON_MASS**2) * (end_point - inside) ** 2
 
 
 def reactor_spectrum(energy: np.ndarray) -> np.ndarray:
@@ -131,6 +151,37 @@ def background_profile(radius: np.ndarray, detector: Detector | None = None) -> 
     return np.exp((np.asarray(radius) - edge) / DEPTH) / norm
 
 
+def cosmogenic_spectrum(energy: np.ndarray) -> np.ndarray:
+    """Return the probability density of the prompt energy of the cosmogenic isotopes 9Li and 8He [1/MeV].
+
+    Their decays with a beta particle and a neutron are approximated by one allowed beta spectrum.
+    """
+    return _density(lambda e: _beta_spectrum(e, COSMOGENIC_END_POINT), energy)
+
+
+def geoneutrino_spectrum(energy: np.ndarray) -> np.ndarray:
+    """Return the probability density of the prompt energy of the geoneutrinos [1/MeV].
+
+    The antineutrinos of five beta decays in the 238U and 232Th chains have enough energy for the inverse beta decay.
+    """
+
+    def decay(end_point: float) -> Callable[[np.ndarray], np.ndarray]:
+        return lambda e: _beta_spectrum(end_point - ENERGY_SHIFT - e, end_point) * _cross_section(e)
+
+    total = sum(fraction for _, fraction in GEONEUTRINOS)
+    parts = [fraction / total * _density(decay(end_point), energy) for end_point, fraction in GEONEUTRINOS]
+    return np.sum(parts, axis=0)
+
+
+def uniform_background_spectrum(energy: np.ndarray) -> np.ndarray:
+    """Return the probability density of the prompt energy of the uniform background [1/MeV].
+
+    It consists of the cosmogenic isotopes and the geoneutrinos, which are uniform in the scintillator.
+    """
+    cosmogenic, geoneutrinos = cosmogenic_spectrum(energy), geoneutrino_spectrum(energy)
+    return COSMOGENIC_FRACTION * cosmogenic + (1 - COSMOGENIC_FRACTION) * geoneutrinos
+
+
 def _draw(density: np.ndarray, grid: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
     """Draw values from a density on a grid."""
     total = np.cumsum(density)
@@ -155,6 +206,11 @@ def draw_neutrinos(
 ) -> np.ndarray:
     """Draw prompt energies and vertices ``(E, x, y)`` of IBD events, uniform in the scintillator, shape ``[n, 3]``."""
     return _uniform_events(neutrino_spectrum(_GRID, sin2_theta12, dm2_21), n, detector, seed)
+
+
+def draw_uniform_background(n: int, detector: Detector | None = None, *, seed: int = 0) -> np.ndarray:
+    """Draw prompt energies and vertices ``(E, x, y)`` of cosmogenic isotopes and geoneutrinos, shape ``[n, 3]``."""
+    return _uniform_events(uniform_background_spectrum(_GRID), n, detector, seed)
 
 
 def draw_background(n: int, detector: Detector | None = None, *, seed: int = 0) -> np.ndarray:
