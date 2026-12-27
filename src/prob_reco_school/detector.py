@@ -28,14 +28,14 @@ class Detector:
     radius: float = 17.7  #: radius of the scintillator
     pmt_radius: float = 19.4  #: radius of the ring of PMTs
     n_pmts: int = 64  #: number of PMTs
-    coverage: float = 0.75  #: fraction of the ring that is covered by PMTs
-    light_yield: float = 500.0  #: photons per MeV that a PMT would detect
+    coverage: float = 0.75  #: photocathode coverage: fraction of the ring that is covered by PMTs
+    light_yield: float = 500.0  #: photons per MeV, times the detection efficiency of a PMT
     n_scintillator: float = 1.49  #: refractive index of the scintillator
     n_water: float = 1.33  #: refractive index of the water
     absorption_length: float = 77.0  #: in the scintillator
     scattering_length: float = 27.0  #: in the scintillator (Rayleigh scattering)
     decay_time: float = 5.0  #: decay time of the scintillation light
-    time_spread: float = 1.5  #: transit time spread of a PMT (standard deviation)
+    time_resolution: float = 1.5  #: of a PMT (standard deviation)
 
     def __post_init__(self) -> None:
         if not 0 < self.radius < self.pmt_radius:
@@ -64,7 +64,7 @@ class Detector:
         return self.radius * self.n_water / self.n_scintillator
 
     @property
-    def mean_free_path(self) -> float:
+    def attenuation_length(self) -> float:
         """Mean distance that a photon flies before it is scattered or absorbed [m]."""
         return 1 / (1 / self.absorption_length + 1 / self.scattering_length)
 

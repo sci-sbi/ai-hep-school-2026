@@ -152,7 +152,7 @@ def follow(x: Tensor, y: Tensor, detector: Detector, generator: torch.Generator,
     n, p = len(x), _Photons(x, y, generator)
     pmt, time = torch.full((n,), -1, device=x.device), torch.zeros_like(x)
     log = _Record(p, detector) if record else None
-    length, n1, n2 = detector.mean_free_path, detector.n_scintillator, detector.n_water
+    length, n1, n2 = detector.attenuation_length, detector.n_scintillator, detector.n_water
     absorbed = length / detector.absorption_length  # probability that an interaction is an absorption
     for _ in range(MAX_STEPS):
         if not len(p):

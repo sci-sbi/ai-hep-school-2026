@@ -42,8 +42,8 @@ def rotate(vertices: np.ndarray, steps: np.ndarray, detector: Detector) -> np.nd
 def network_input(events: Events, detector: Detector, rotated: bool = True) -> tuple[np.ndarray, np.ndarray]:
     """Prepare events for a network.
 
-    The detector looks the same after a rotation by one PMT. Every event is therefore rotated until its brightest side
-    is at PMT 0. The network then has to learn only one direction instead of all.
+    The detector looks the same after a rotation by one PMT. Every event is therefore rotated until its center of charge
+    lies in the direction of PMT 0. The network then has to learn only one direction instead of all.
 
     Parameters
     ----------
@@ -63,8 +63,8 @@ def network_input(events: Events, detector: Detector, rotated: bool = True) -> t
     n, charge = detector.n_pmts, events.charge.astype(np.float32)
     steps = np.zeros(len(events), dtype=np.int64)
     if rotated:
-        bright = np.arctan2(charge @ np.sin(detector.angles), charge @ np.cos(detector.angles))
-        steps = np.round(bright * n / (2 * np.pi)).astype(np.int64) % n
+        center = np.arctan2(charge @ np.sin(detector.angles), charge @ np.cos(detector.angles))
+        steps = np.round(center * n / (2 * np.pi)).astype(np.int64) % n
     column = (np.arange(n) + steps[:, None]) % n
     charge, hit = np.take_along_axis(charge, column, 1), np.take_along_axis(events.first_hit, column, 1)
     mean = np.nansum(charge * hit, axis=1) / np.maximum(charge.sum(axis=1), 1)

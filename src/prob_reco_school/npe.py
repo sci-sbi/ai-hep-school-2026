@@ -1,6 +1,6 @@
 """Neural posterior estimation (NPE): a network that answers an observation with the posterior of the parameters.
 
-The posterior is a chain of one-dimensional densities, one per parameter::
+The posterior is an autoregressive flow, a chain of one-dimensional densities, one per parameter::
 
     q(theta | x) = q(theta_1 | x) q(theta_2 | theta_1, x) q(theta_3 | theta_1, theta_2, x)
 

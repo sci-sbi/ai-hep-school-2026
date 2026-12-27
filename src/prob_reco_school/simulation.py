@@ -75,7 +75,7 @@ def _read_out(
     s, seen = detector.n_pmts, arrivals.pmt >= 0
     cell, k = event[seen] * s + arrivals.pmt[seen], int(seen.sum())
     emission = -detector.decay_time * torch.log1p(-torch.rand(k, device=event.device, generator=generator))
-    smearing = detector.time_spread * torch.randn(k, device=event.device, generator=generator)
+    smearing = detector.time_resolution * torch.randn(k, device=event.device, generator=generator)
     time = arrivals.time[seen] + emission + smearing
     charge = torch.bincount(cell, minlength=n * s).reshape(n, s)
     first = torch.full((n * s,), torch.inf, device=event.device).scatter_reduce_(0, cell, time, "amin").reshape(n, s)

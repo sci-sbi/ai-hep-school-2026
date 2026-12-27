@@ -22,7 +22,7 @@ def test_a_rotated_event_gives_the_same_input(detector: Detector, events: Events
     np.testing.assert_array_equal((steps_b - steps_a) % 64, 5)
 
 
-def test_the_brightest_side_is_at_pmt_zero(detector: Detector, events: Events):
+def test_the_center_of_charge_points_to_pmt_zero(detector: Detector, events: Events):
     x, _ = network_input(events[events.radius > 10], detector)
     light = np.expm1(x[:, :64])
     angle = np.arctan2(light @ np.sin(detector.angles), light @ np.cos(detector.angles))

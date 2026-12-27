@@ -136,14 +136,14 @@ when you keep the edge and use the vertex of every event.
 |---|---|---|
 | radius of the scintillator | 17.7 m | JUNO-like ([2511.14593](https://arxiv.org/abs/2511.14593), [2104.02565](https://arxiv.org/abs/2104.02565)) |
 | radius of the ring of PMTs | 19.4 m | our choice, a water buffer of 1.7 m |
-| PMTs | 64, with a coverage of 75% | the number is our choice, the coverage is JUNO-like ([2104.02565](https://arxiv.org/abs/2104.02565)) |
+| PMTs | 64, with a photocathode coverage of 75% | the number is our choice, the coverage is JUNO-like ([2104.02565](https://arxiv.org/abs/2104.02565)) |
 | refractive index of the scintillator | 1.49 | close to 1.498, measured for its main component LAB at 430 nm ([1504.00987](https://arxiv.org/abs/1504.00987)) |
 | refractive index of the water | 1.33 | textbook value |
 | Rayleigh scattering length | 27 m | LAB at 430 nm, 27.0 ± 2.3 m ([1504.00987](https://arxiv.org/abs/1504.00987)) |
 | absorption length | 77 m | gives with the scattering a JUNO-like attenuation length of 20 m ([2104.02565](https://arxiv.org/abs/2104.02565)) |
-| light yield | 500 photons per MeV | our choice. The PMTs detect about 280 of them |
+| light yield times detection efficiency of a PMT | 500 photons per MeV | our choice. About 280 of them reach a PMT and are detected |
 | decay time of the scintillator | 5 ns | our choice |
-| transit time spread of a PMT | 1.5 ns | our choice |
+| time resolution of a PMT (standard deviation) | 1.5 ns | our choice |
 | baseline | 52.5 km | JUNO-like ([2511.14593](https://arxiv.org/abs/2511.14593)) |
 | antineutrino flux of the reactors | formula with four isotopes | [0807.3203](https://arxiv.org/abs/0807.3203), Eq. 2 |
 | cross section of the inverse beta decay | $\propto p_e E_e$ of the positron | [0807.3203](https://arxiv.org/abs/0807.3203), Eq. 3 |

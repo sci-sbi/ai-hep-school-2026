@@ -120,7 +120,7 @@ class ClassicalFit:
     """The vertex and the energy with the largest likelihood.
 
     The charges are Poisson numbers whose means come from the light map. The first hit times are Gaussian around the
-    time of flight. The unknown time of the event drops out.
+    time of flight. The unknown start time of the event drops out.
 
     Parameters
     ----------
