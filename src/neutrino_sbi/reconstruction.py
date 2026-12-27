@@ -1,4 +1,4 @@
-"""NPE for the detector: from the charges and first hit times of the PMTs to the energy and the vertex."""
+"""NPE of the energy and the vertex from the charges and the first hit times of the PMTs."""
 
 from __future__ import annotations
 
@@ -42,8 +42,8 @@ def rotate(vertices: np.ndarray, steps: np.ndarray, detector: Detector) -> np.nd
 def network_input(events: Events, detector: Detector, rotated: bool = True) -> tuple[np.ndarray, np.ndarray]:
     """Prepare events for a network.
 
-    The detector looks the same after a rotation by one PMT. Every event is therefore rotated until its center of charge
-    lies in the direction of PMT 0. The network then has to learn only one direction instead of all.
+    The detector is invariant under a rotation by one PMT. Therefore, each event is rotated such that its center of
+    charge lies in the direction of PMT 0, and the network has to learn only one direction.
 
     Parameters
     ----------
@@ -52,7 +52,7 @@ def network_input(events: Events, detector: Detector, rotated: bool = True) -> t
     detector
         The detector.
     rotated
-        ``False`` leaves the events as they are.
+        ``False`` disables the rotation.
 
     Returns
     -------
@@ -73,7 +73,7 @@ def network_input(events: Events, detector: Detector, rotated: bool = True) -> t
 
 
 class Reconstruction:
-    """NPE that answers an event with the posterior of ``(E, x, y)``, as ``q(E) q(x | E) q(y | E, x)``.
+    """NPE of ``(E, x, y)`` for an event, with the posterior ``q(E) q(x | E) q(y | E, x)``.
 
     Parameters
     ----------
@@ -131,7 +131,7 @@ class Reconstruction:
     def energy_density(self, events: Events, energies: np.ndarray) -> np.ndarray:
         """Return the posterior density ``q(E | event)`` of every event at the given energies.
 
-        The energy is the first factor of the chain, so its density is known directly, without samples.
+        Since the energy is the first factor of the posterior, its density is available directly without samples.
 
         Parameters
         ----------
@@ -162,9 +162,9 @@ class Reconstruction:
     ) -> np.ndarray:
         """Average a function of the radius over the posterior of the vertex, for given energies.
 
-        This is the integral of ``function(r) q(x, y | E, event)`` over the vertex. It is computed with a fixed set of
-        Gauss points, without random numbers. The points reach 3.75 standard deviations. More of them would lie in the
-        far tails, where the network has seen no events.
+        This is the integral of ``function(r) q(x, y | E, event)`` over the vertex, which is computed by Gaussian
+        quadrature. The points extend to 3.75 standard deviations, since additional points would be located in the far
+        tails, which are not constrained by the training events.
 
         Parameters
         ----------

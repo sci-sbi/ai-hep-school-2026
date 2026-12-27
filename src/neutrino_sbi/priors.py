@@ -1,7 +1,7 @@
-"""Priors: where the parameters of the simulated events come from.
+"""Prior distributions of the parameters of the simulated events.
 
-A prior draws parameters. It also maps its range to the whole space and back, so that the network never answers with a
-value that the prior excludes.
+A prior provides random parameters. In addition, it maps its range to the whole space and back, so that the posterior of
+the network vanishes outside of this range.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ EDGE = 1e-6  #: values are kept this fraction of the range away from the borders
 
 
 class Prior(Protocol):
-    """What NPE needs to know about a prior."""
+    """Interface between a prior and NPE."""
 
     @property
     def names(self) -> tuple[str, ...]:
@@ -91,7 +91,7 @@ class Box:
 
 
 class EventPrior:
-    """The prior of energy and vertex ``(E, x, y)``: uniform in the energy and in the disc of the scintillator.
+    """The prior of energy and vertex ``(E, x, y)``: uniform in the energy and in the disk of the scintillator.
 
     Parameters
     ----------

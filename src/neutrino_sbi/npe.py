@@ -1,12 +1,13 @@
-"""Neural posterior estimation (NPE): a network that answers an observation with the posterior of the parameters.
+"""Neural posterior estimation (NPE), i.e., a network that predicts the posterior of the parameters for an observation.
 
-The posterior is an autoregressive flow, a chain of one-dimensional densities, one per parameter::
+The posterior is an autoregressive flow, a product of one-dimensional conditional densities::
 
     q(theta | x) = q(theta_1 | x) q(theta_2 | theta_1, x) q(theta_3 | theta_1, theta_2, x)
 
-Every factor is a normalizing flow: a spline that a network computes from the observation ``x`` and from the parameters
-before it. The spline maps the parameter to a number ``z`` with a standard normal density. The network is trained on
-pairs ``(theta, x)`` from the prior and the simulator. Its loss is the mean of ``-log q(theta | x)``.
+Each factor is a normalizing flow with a spline, whose parameters are computed by a network from the observation ``x``
+and the preceding parameters. The spline maps the parameter to a variable ``z`` with a standard normal density. The
+network is trained on pairs ``(theta, x)`` from the prior and the simulator. The loss is the mean of
+``-log q(theta | x)``.
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ ROWS_AT_ONCE = 1_000_000  #: rows that go through the network together outside t
 
 @dataclass(frozen=True)
 class History:
-    """What happened in a training. Entry 0 of the losses belongs to the network before the training."""
+    """Losses during a training. The first entry of the losses corresponds to the network before the training."""
 
     training: np.ndarray  #: mean loss of every epoch on the training pairs
     validation: np.ndarray  #: loss on pairs that were not used for the training
@@ -51,7 +52,7 @@ def _layers(n_in: int, hidden: Sequence[int], n_out: int) -> nn.Sequential:
 
 
 class NPE(nn.Module):
-    """A network that learns the posterior ``q(theta | x)`` from simulated pairs.
+    """Network for the posterior ``q(theta | x)``, which is trained on simulated pairs.
 
     Parameters
     ----------
@@ -60,11 +61,11 @@ class NPE(nn.Module):
     n_inputs
         Number of values of one observation.
     hidden, n_summary
-        Hidden layers of the network that reads the observation, and the number of values it hands on.
+        Hidden layers of the network that processes the observation, and the number of its output values.
     head
-        Hidden layers of the small network of every factor.
+        Hidden layers of the small network of each factor.
     bins, bound
-        Number of bins of every spline, and the half-width of its curved part.
+        Number of bins of each spline, and the half-width of its nonlinear part.
     seed
         Seed of the initial weights.
 
@@ -121,7 +122,7 @@ class NPE(nn.Module):
 
     @property
     def n_weights(self) -> int:
-        """Number of weights that the training adjusts."""
+        """Number of trainable weights."""
         return sum(p.numel() for p in self.parameters())
 
     # ------------------------------------------------------------------------------------------ densities and samples
@@ -129,7 +130,7 @@ class NPE(nn.Module):
         return torch.as_tensor(v, dtype=self.center.dtype, device=self.center.device)
 
     def summary(self, x: ArrayLike) -> Tensor:
-        """Read observations ``[N, n_inputs]`` into the values that all factors use, ``[N, n_summary]``."""
+        """Return the summary of observations ``[N, n_inputs]`` that is used by all factors, ``[N, n_summary]``."""
         return self.reader((self._tensor(x) - self.x_center) / self.x_scale)
 
     def _log_prob(self, theta: Tensor, summary: Tensor) -> Tensor:
@@ -201,13 +202,13 @@ class NPE(nn.Module):
         theta, x
             Parameters from the prior, shape ``[N, n_parameters]``, and their observations, shape ``[N, n_inputs]``.
         epochs
-            How often the network sees all training pairs.
+            Number of passes through all training pairs.
         batch_size
-            Pairs per step.
+            Number of pairs per update of the weights.
         learning_rate
-            Size of the first steps. It falls to zero during the training.
+            Initial learning rate, which decreases to zero during the training.
         validation
-            Fraction of the pairs, the last ones, that is not used for the training but to judge it.
+            Fraction of the pairs, taken from the end, that is used for the validation instead of the training.
         seed
             Seed of the order of the pairs.
         verbose

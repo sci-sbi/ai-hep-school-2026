@@ -1,13 +1,13 @@
-"""Probabilistic event reconstruction with simulation-based inference: the tools of a one-week team project.
+"""Probabilistic event reconstruction with simulation-based inference for a one-week team project.
 
-The way through the project::
+Typical usage::
 
     from neutrino_sbi import Detector, Reconstruction, draw_uniform, simulate
 
     detector = Detector()
-    events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # simulated events
+    events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # training events
     reconstruction = Reconstruction(detector)
-    reconstruction.fit(events, epochs=5)  # NPE learns the posterior of (E, x, y)
+    reconstruction.fit(events, epochs=5)  # NPE of the posterior of (E, x, y)
     samples = reconstruction.sample(events[:10], 1000)  # [1000, 10, 3]
 """
 
@@ -74,9 +74,9 @@ __all__ = [
 
 
 def _warm_up() -> None:
-    """Use the vector math of PyTorch once with one thread.
+    """Initialize the vector math of PyTorch with a single thread.
 
-    The first call with many threads can otherwise give one thread a different code path, with errors of 1e-4.
+    Otherwise, the first call with many threads can use a different code path in one thread, with errors of 1e-4.
     """
     x = torch.linspace(0.1, 0.9, 8)
     for function in (torch.sin, torch.cos, torch.sqrt, torch.log, torch.log1p, torch.exp, torch.tanh, torch.atanh):

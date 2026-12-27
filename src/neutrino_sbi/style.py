@@ -1,4 +1,4 @@
-"""The look of all figures: their sizes, the meaning of every color and the settings of matplotlib."""
+"""Style of all figures, i.e., their sizes, the meaning of the colors, and the settings of matplotlib."""
 
 from __future__ import annotations
 

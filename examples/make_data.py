@@ -4,10 +4,10 @@ Run it once from the root of the repository::
 
     python examples/make_data.py
 
-The files hold events of the detector as it was designed:
+The files contain events of the detector according to its design:
 
-- ``train.npz``: 300 000 events from the prior, for the training of NPE and for the light map
-- ``test.npz``: 20 000 more events from the prior, never used for a training
+- ``train.npz``: 300,000 events from the prior for the training of NPE and for the light map
+- ``test.npz``: 20,000 additional events from the prior, which are not used in any training
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ FILES = {"train": (300_000, 1), "test": (20_000, 2)}  # number of events, seed
 
 
 def main() -> None:
-    """Simulate every file that does not exist yet."""
+    """Simulate the files that do not exist yet."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--folder", type=Path, default=Path("data/simulation"), help="where the files go")
     parser.add_argument("--device", default="cpu", help="cpu or cuda")

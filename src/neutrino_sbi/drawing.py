@@ -1,4 +1,4 @@
-"""Pictures of the detector with its PMTs, of the paths of photons and of posterior regions."""
+"""Figures of the detector with its PMTs, of the paths of photons, and of posterior regions."""
 
 from __future__ import annotations
 
@@ -53,11 +53,12 @@ def draw_detector(
     detector
         The detector (default: ``Detector()``).
     charge
-        Charge of every PMT in one event, shape ``[n_pmts]``. It colors the PMTs.
+        Charge of each PMT in one event, shape ``[n_pmts]``, which determines the color of the PMTs.
     bar
         Add a color bar for the charges.
     brightest
-        The charge with the brightest color (default: the largest charge of the event). Set it to compare events.
+        Charge at the upper end of the color scale (default: the largest charge of the event). A common value allows the
+        comparison of several events.
     """
     detector = detector or Detector()
     ax.add_patch(Circle((0, 0), detector.pmt_radius, fc=WATER, ec="none", zorder=0))
@@ -81,7 +82,7 @@ def draw_detector(
 
 
 def draw_edge(ax: Any, detector: Detector | None = None, **line: Any) -> None:
-    """Draw the edge of the scintillator as a line, for a picture that shows only a part of the detector."""
+    """Draw the edge of the scintillator as a line, for figures that show only a part of the detector."""
     angle = np.linspace(0, 2 * np.pi, 5000)
     x, y = (detector or Detector()).radius * np.stack([np.cos(angle), np.sin(angle)])
     ax.plot(x, y, **({"color": "black", "lw": 1.4, "label": "Edge of the scintillator"} | line))
@@ -93,17 +94,17 @@ def draw_truth(ax: Any, x: float, y: float, **marker: Any) -> None:
 
 
 def draw_paths(ax: Any, paths: Sequence[Path], legend: bool = True) -> list[Any]:
-    """Draw the paths of photons, with a mark where a photon is scattered or reflected.
+    """Draw the paths of photons, with markers at the points of scattering and reflection.
 
     Parameters
     ----------
     ax
         Axes, usually with the detector.
     paths
-        The paths, for example ``simulate_paths(x, y, 200).paths``. With ``path.until(50)`` for every path the picture
-        shows the photons after 50 ns.
+        The paths, e.g., ``simulate_paths(x, y, 200).paths``. With ``path.until(50)`` for each path, the figure shows
+        the photons after 50 ns.
     legend
-        Name the lines and the marks below the picture.
+        Add a legend below the figure.
 
     Returns
     -------
@@ -148,7 +149,7 @@ def density_on_grid(samples: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.nda
 
 
 def region_levels(density: np.ndarray, probabilities: Sequence[float] = (0.68, 0.95)) -> np.ndarray:
-    """Return the densities whose contours hold the given probabilities, in increasing order."""
+    """Return the densities whose contours contain the given probabilities, in increasing order."""
     ordered = np.sort(density.ravel())[::-1]
     inside = np.cumsum(ordered) / ordered.sum()
     return np.sort([ordered[np.searchsorted(inside, p)] for p in probabilities])
@@ -161,7 +162,7 @@ def draw_region(
     probabilities: Sequence[float] = (0.68, 0.95),
     points: bool = True,
 ) -> None:
-    """Draw posterior samples ``[n, 2]`` and the contours that hold the given probabilities."""
+    """Draw posterior samples ``[n, 2]`` and the contours that contain the given probabilities."""
     if points:
         ax.plot(*samples[:2000].T, ls="none", marker=".", ms=2.5, color=color, alpha=0.3, zorder=3)
     some = samples[:4000]

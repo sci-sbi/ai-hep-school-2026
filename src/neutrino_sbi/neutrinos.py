@@ -1,8 +1,8 @@
-"""The physics: reactor antineutrinos, their oscillation, and the external background.
+"""Reactor antineutrinos, their oscillation, and the external background.
 
-All functions take the energy that an event deposits in the scintillator, not the energy of the antineutrino. In an
-inverse beta decay (IBD) the positron deposits the energy of the antineutrino minus 0.782 MeV (without the small recoil
-of the neutron). Experiments call it the prompt energy.
+All functions depend on the energy that an event deposits in the scintillator and not on the energy of the antineutrino.
+In an inverse beta decay (IBD), the positron deposits the energy of the antineutrino minus 0.782 MeV, where the small
+recoil of the neutron is neglected. This energy is called the prompt energy.
 """
 
 from __future__ import annotations
@@ -50,8 +50,8 @@ def _integral(values: np.ndarray, grid: np.ndarray) -> float:
 def reactor_spectrum(energy: np.ndarray) -> np.ndarray:
     """Return the prompt energy spectrum without oscillation, in arbitrary units.
 
-    It is the flux of the reactors times the cross section of the inverse beta decay (momentum times energy of the
-    positron).
+    The spectrum is the product of the reactor flux and the cross section of the inverse beta decay, which is
+    proportional to the product of the momentum and the energy of the positron.
     """
     antineutrino, positron = energy + ENERGY_SHIFT, energy - ELECTRON_MASS
     flux = sum(f * np.exp(a + b * antineutrino + c * antineutrino**2) for f, a, b, c in FUEL)
@@ -72,7 +72,7 @@ def survival_probability(
     dm2_21
         Mass splitting in units of 1e-5 eV^2.
     distance
-        Baseline: the distance to the reactors [km].
+        Baseline, i.e., the distance to the reactors [km].
 
     Examples
     --------
@@ -109,9 +109,9 @@ def background_spectrum(energy: np.ndarray) -> np.ndarray:
 
 
 def background_profile(radius: np.ndarray, detector: Detector | None = None) -> np.ndarray:
-    """Return how much more likely the vertex of a background event is at a radius than the one of an IBD event.
+    """Return the ratio of the vertex densities of the background and the IBD events as a function of the radius.
 
-    The IBD events are uniform in the scintillator. The external background grows toward the edge.
+    The IBD events are uniform in the scintillator, while the external background increases toward the edge.
     """
     edge = (detector or Detector()).radius
     grid = np.linspace(0, edge, 4001)

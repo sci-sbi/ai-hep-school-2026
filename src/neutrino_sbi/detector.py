@@ -1,4 +1,4 @@
-"""The detector: a disc of liquid scintillator, a water buffer and a ring of photomultiplier tubes (PMTs)."""
+"""Detector with a disk of liquid scintillator, a water buffer, and a ring of photomultiplier tubes (PMTs)."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ SPEED_OF_LIGHT = 0.299792458  #: in vacuum [m/ns]
 
 @dataclass(frozen=True)
 class Detector:
-    """The detector and its light. Lengths are in m, times in ns, energies in MeV.
+    """Geometry and optical properties of the detector. Lengths are in m, times in ns, and energies in MeV.
 
-    It is a two-dimensional model of a large, JUNO-like liquid scintillator detector. An event deposits its energy at
-    one point, the vertex. The scintillation light flies to the PMTs through the scintillator and the water.
+    This is a two-dimensional model of a large, JUNO-like liquid scintillator detector. An event deposits its energy at
+    a single point, the vertex. The scintillation light propagates through the scintillator and the water to the PMTs.
 
     Examples
     --------
@@ -55,7 +55,7 @@ class Detector:
 
     @property
     def half_width(self) -> float:
-        """Half of the angle that one PMT covers [rad]."""
+        """Half of the angle covered by one PMT [rad]."""
         return self.coverage * np.pi / self.n_pmts
 
     @property
@@ -65,7 +65,7 @@ class Detector:
 
     @property
     def attenuation_length(self) -> float:
-        """Mean distance that a photon flies before it is scattered or absorbed [m]."""
+        """Mean path of a photon before it is scattered or absorbed [m]."""
         return 1 / (1 / self.absorption_length + 1 / self.scattering_length)
 
     def with_light_yield(self, factor: float) -> Detector:

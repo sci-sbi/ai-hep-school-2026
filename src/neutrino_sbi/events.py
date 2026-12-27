@@ -1,4 +1,4 @@
-"""Events: what the PMTs have measured, and for simulated events the true energy and vertex."""
+"""Measured charges and first hit times of the PMTs, and the true energy and vertex of simulated events."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ __all__ = ["Events", "load_events"]
 class Events:
     """``N`` events of a detector with ``S`` PMTs.
 
-    ``events[i]`` with a slice or an index array gives a part of the events.
+    ``events[i]`` with a slice or an index array returns a subset of the events.
     """
 
     charge: np.ndarray  #: number of detected photons in every PMT, shape ``[N, S]``

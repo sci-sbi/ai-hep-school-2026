@@ -1,4 +1,4 @@
-"""The classical reconstruction: a maximum likelihood fit of the charges and the first hit times of the PMTs."""
+"""Classical reconstruction, i.e., a maximum likelihood fit of the charges and the first hit times of the PMTs."""
 
 from __future__ import annotations
 
@@ -14,15 +14,15 @@ __all__ = ["ClassicalFit", "LightMap"]
 
 
 class LightMap:
-    """The expected charge per MeV of every PMT for every vertex, and the typical residual time of the first hit.
+    """Expected charge per MeV of each PMT as a function of the vertex, and typical residual time of the first hit.
 
-    The map is made from simulated events. The expected charge depends on the radius of the vertex and on the angle
-    between the vertex and the PMT. It is the ratio of two histograms: detected photons over energies.
+    The map is determined from simulated events. The expected charge depends on the radius of the vertex and on the
+    angle between the vertex and the PMT. It is the ratio of two histograms, the detected photons and the energies.
 
     Parameters
     ----------
     events
-        Simulated events, spread over the whole detector (100 000 or more).
+        Simulated events in the whole detector (100,000 or more).
     detector
         The detector.
     """
@@ -106,10 +106,10 @@ class LightMap:
         return np.hypot(path[..., 0], path[..., 1]) * self.detector.n_scintillator / SPEED_OF_LIGHT
 
     def residual_time(self, charge: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Return the typical first hit time minus the time of flight, and its spread [ns].
+        """Return the typical difference between the first hit time and the time of flight, and its spread [ns].
 
-        Both depend on the charge: the more photons, the earlier the first one. A PMT without a hit has an infinite
-        spread.
+        Both depend on the charge, since the first hit is earlier for a larger number of photons. For a PMT without a
+        hit, the spread is infinite.
         """
         level, shift, spread = self._times
         x = np.log(np.maximum(charge, 1))
@@ -117,10 +117,10 @@ class LightMap:
 
 
 class ClassicalFit:
-    """The vertex and the energy with the largest likelihood.
+    """Maximum likelihood fit of the vertex and the energy.
 
-    The charges are Poisson numbers whose means come from the light map. The first hit times are Gaussian around the
-    time of flight. The unknown start time of the event drops out.
+    The charges follow Poisson distributions with the means of the light map. The first hit times follow Gaussian
+    distributions around the time of flight. The unknown start time of the event is determined analytically.
 
     Parameters
     ----------
@@ -135,7 +135,7 @@ class ClassicalFit:
         self._grid = grid[np.hypot(*grid.T) < self.detector.radius]
 
     def fit(self, events: Events, at_once: int = 250) -> np.ndarray:
-        """Return the reconstructed ``(E, x, y)`` of every event, shape ``[N, 3]``. Several threads share the events."""
+        """Return the reconstructed ``(E, x, y)`` of each event, shape ``[N, 3]``, computed with several threads."""
         parts = [events[slice(i, i + at_once)] for i in range(0, len(events), at_once)]
         with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
             return np.concatenate(list(pool.map(self._fit, parts)))

@@ -1,8 +1,8 @@
-"""The scintillation photons on their paths from the vertex to the PMTs.
+"""Propagation of the scintillation photons from the vertex to the PMTs.
 
-A photon flies straight until it is scattered, absorbed or at the edge of the scintillator. At the edge it is reflected
-or refracted into the water (Snell's law and the Fresnel formulas for unpolarized light). Behind the water it hits a
-PMT or the black gap between two PMTs.
+A photon propagates on a straight line until it is scattered, absorbed, or reaches the edge of the scintillator. At the
+edge, it is either reflected or refracted into the water (Snell's law and the Fresnel equations for unpolarized light).
+After the water, it reaches a PMT or the absorbing gap between two PMTs.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ class Path:
 
 @dataclass(frozen=True)
 class Arrivals:
-    """Where and when the photons arrive: one entry per photon."""
+    """PMT and arrival time of each photon."""
 
     pmt: Tensor  #: number of the PMT, -1 for a photon that is not detected
     time: Tensor  #: time of flight [ns]
@@ -118,7 +118,7 @@ def _scattering_angle(n: int, like: Tensor, generator: torch.Generator) -> Tenso
 
 
 def _go_around(p: _Photons, rows: Tensor, cos_in: Tensor, radius: float, length: float, g: torch.Generator) -> None:
-    """Take totally reflected photons to the place where they are scattered or absorbed.
+    """Move totally reflected photons to the point where they are scattered or absorbed.
 
     On a circle such a photon keeps its angle to the edge and is reflected again and again along equal chords. The
     number of full chords before the next interaction is geometric, and the rest of the path follows a cut exponential.
@@ -136,18 +136,18 @@ def _go_around(p: _Photons, rows: Tensor, cos_in: Tensor, radius: float, length:
 
 
 def follow(x: Tensor, y: Tensor, detector: Detector, generator: torch.Generator, *, record: bool = False) -> Arrivals:
-    """Follow one photon from every point ``(x, y)`` in a random direction until it arrives or is absorbed.
+    """Propagate one photon from each point ``(x, y)`` in a random direction until it is detected or absorbed.
 
     Parameters
     ----------
     x, y
-        Where the photons start [m], shape ``[n]``.
+        Starting points of the photons [m], shape ``[n]``.
     detector
         The detector.
     generator
         Source of the random numbers.
     record
-        Keep the path of every photon for a picture. Every reflection is then followed one by one.
+        Store the path of each photon for a figure. In this case, each reflection is simulated individually.
     """
     n, p = len(x), _Photons(x, y, generator)
     pmt, time = torch.full((n,), -1, device=x.device), torch.zeros_like(x)

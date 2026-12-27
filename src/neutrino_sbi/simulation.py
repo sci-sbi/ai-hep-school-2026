@@ -1,4 +1,4 @@
-"""The simulator: from the energy and the vertex of an event to the charges and first hit times of the PMTs."""
+"""Simulation of the charges and first hit times of the PMTs for a given energy and vertex."""
 
 from __future__ import annotations
 
@@ -34,12 +34,12 @@ def simulate(
     device
         ``"cpu"`` or ``"cuda"``.
     photons_at_once
-        Number of photons that are followed together. It limits the memory. The random numbers depend on it.
+        Number of photons that are simulated together, which limits the memory. The random numbers depend on it.
 
     Returns
     -------
     Events
-        The charge and the first hit time of every PMT, with the truth.
+        Charge and first hit time of each PMT, together with the truth.
 
     Examples
     --------
@@ -83,7 +83,7 @@ def _read_out(
 
 
 def simulate_paths(x: float, y: float, n: int, detector: Detector | None = None, *, seed: int = 0) -> Arrivals:
-    """Follow ``n`` photons from the vertex ``(x, y)`` and keep their paths, for a picture."""
+    """Simulate ``n`` photons from the vertex ``(x, y)`` and store their paths for a figure."""
     start_x, start_y = torch.full((n,), float(x)), torch.full((n,), float(y))
     generator = torch.Generator().manual_seed(seed)
     return follow(start_x, start_y, detector or Detector(), generator, record=True)
@@ -92,5 +92,5 @@ def simulate_paths(x: float, y: float, n: int, detector: Detector | None = None,
 def draw_uniform(
     n: int, detector: Detector | None = None, energy: tuple[float, float] = (0.8, 9.0), *, seed: int = 0
 ) -> np.ndarray:
-    """Draw energies and vertices ``(E, x, y)`` for the training, both uniform, shape ``[n, 3]``."""
+    """Draw uniform energies and vertices ``(E, x, y)`` for the training, shape ``[n, 3]``."""
     return EventPrior((detector or Detector()).radius, energy).sample(n, seed)
