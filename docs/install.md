@@ -1,7 +1,7 @@
 # Installation
 
-You need Python 3.10 or newer on Linux, macOS or Windows. A laptop is enough. There is no need for a graphics card. The
-environment takes about 2 GB of disk, and the simulated events 100 MB.
+The project requires Python 3.10 or newer on Linux, macOS, or Windows. A laptop without a graphics card is sufficient. The
+environment requires about 2 GB of disk space, and the simulated events require 100 MB.
 
 ## Linux and macOS
 
@@ -16,7 +16,7 @@ python examples/make_data.py          # simulates the events, about three minute
 python -m jupyter lab                 # opens the notebooks
 ```
 
-In every new terminal, activate the environment again with `source .venv/bin/activate`.
+In each new terminal, the environment has to be activated again with `source .venv/bin/activate`.
 
 ## Windows
 
@@ -31,47 +31,47 @@ python examples/make_data.py
 python -m jupyter lab
 ```
 
-If PowerShell refuses to run the activation script, allow it for this window with
+If PowerShell does not run the activation script, it can be allowed for the current window with
 `Set-ExecutionPolicy -Scope Process RemoteSigned`.
 
-## A smaller PyTorch
+## PyTorch without support for graphics cards
 
-On Linux, `pip` installs PyTorch with the libraries for graphics cards, several gigabytes. This project does not need
-them. Install the small version first:
+On Linux, `pip` installs PyTorch together with the libraries for graphics cards, which require several gigabytes. Since they are
+not needed in this project, the smaller version can be installed first:
 
 ```bash
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[notebooks]"
 ```
 
-## With a graphics card
+## Use of a graphics card
 
-The simulation and the training also run on an NVIDIA card, but nothing in the project needs it:
+The simulation and the training can also run on an NVIDIA graphics card, although this is not necessary:
 
 ```python
 events = simulate(truth, detector, device="cuda")
 network = Reconstruction(detector).to("cuda")
 ```
 
-## Without a good connection
+## Installation without internet access
 
-One member of the team can prepare everything for the others: the folder of the repository with `data/simulation/`, and in
-it all packages.
+If the internet connection is slow, one member of the team can prepare the installation for the others. For this purpose, the
+folder of the repository with `data/simulation/` and all packages is copied to the other computers:
 
 ```bash
-python -m pip download -d wheels ".[notebooks]" hatchling editables          # with internet
-python -m pip install --no-index --find-links wheels -e ".[notebooks]"       # without internet
+python -m pip download -d wheels ".[notebooks]" hatchling editables          # with internet access
+python -m pip install --no-index --find-links wheels -e ".[notebooks]"       # without internet access
 ```
 
-This works between computers with the same operating system and the same version of Python.
+This procedure requires the same operating system and the same version of Python on all computers.
 
 ## Common problems
 
-| what you see | what helps |
+| problem | solution |
 |---|---|
-| `ModuleNotFoundError: No module named 'neutrino_sbi'` in a notebook | The notebook runs in another environment. Start JupyterLab from the activated environment. |
-| `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the main folder. |
-| The computer runs out of memory | Close other programs, and use fewer training events, for example `train[slice(0, 100_000)]`. |
-| A training is very slow | A laptop on battery is slower. Use 100 000 training events. The result is nearly as good. |
+| `ModuleNotFoundError: No module named 'neutrino_sbi'` in a notebook | The notebook uses a different environment. Start JupyterLab from the activated environment. |
+| `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the main folder of the repository. |
+| The memory of the computer is not sufficient. | Close other programs, and use fewer training events, e.g., `train[slice(0, 100_000)]`. |
+| The training is very slow. | Connect the laptop to a power supply, or use 100,000 training events. The results are nearly as good. |
 
-To check the installation, run the tests: `python -m pip install -e ".[dev]"` and then `python -m pytest`.
+The installation can be tested with `python -m pip install -e ".[dev]"` followed by `python -m pytest`.
