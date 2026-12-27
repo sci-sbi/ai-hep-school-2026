@@ -89,10 +89,10 @@ published results.
 <details name="sbi">
 <summary><b>Where in the detector did this event happen?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/event.png" width="760" alt="Left: the detector with a few green PMTs at the upper right. Right: the region of the vertex, close to the edge of the scintillator, with the true vertex inside">
+  <img src="docs/img/sbi/event.gif" width="760" alt="Animation: photons spread from a vertex near the edge of the detector and are detected by the PMTs. Then samples of the posterior accumulate in an enlarged square around the vertex">
   <br>
-  <em>The question of this project. Left: the charges of a simulated event near the edge. Right: the posterior of its
-  vertex.</em>
+  <em>Subject of this project. Left: photons of a simulated event and the charges measured by the PMTs. Right: posterior of the
+  vertex, which NPE infers from the charges and the first hit times.</em>
 </p>
 </details>
 
