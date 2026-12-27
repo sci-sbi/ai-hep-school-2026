@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ["0a_detector", "0b_one_code_three_worlds", "1_reconstruction", "2_trust", "3_neutrinos"]
+NAMES = ["0a_detector", "0b_npe", "1_reconstruction", "2_reliability", "3_oscillation"]
 GAP = "# your code here"
 
 

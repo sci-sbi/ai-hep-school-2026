@@ -143,10 +143,10 @@ Then go through the notebooks in this order. Work on copies (`my_1_reconstructio
 | notebook | read before |
 |---|---|
 | [0a_detector.ipynb](notebooks/0a_detector.ipynb): look at events | [The detector and the neutrinos](docs/detector.md) |
-| [0b_one_code_three_worlds.ipynb](notebooks/0b_one_code_three_worlds.ipynb): NPE for an event, a gravitational wave and a magnet | [Simulation-based inference](docs/sbi.md) (the idea and two examples that you like), [Machine learning for this week](docs/machine_learning.md) |
+| [0b_npe.ipynb](notebooks/0b_npe.ipynb): NPE for an event, a gravitational wave and a magnet | [Simulation-based inference](docs/sbi.md) (the idea and two examples that you like), [Machine learning for this week](docs/machine_learning.md) |
 | [1_reconstruction.ipynb](notebooks/1_reconstruction.ipynb) | [Statistics on one page](docs/statistics.md) |
-| [2_trust.ipynb](notebooks/2_trust.ipynb) | |
-| [3_neutrinos.ipynb](notebooks/3_neutrinos.ipynb) | |
+| [2_reliability.ipynb](notebooks/2_reliability.ipynb) | |
+| [3_oscillation.ipynb](notebooks/3_oscillation.ipynb) | |
 
 If you want to know more: [what to read](docs/reading.md), one main text per topic.
 

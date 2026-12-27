@@ -125,5 +125,5 @@ possible vertices taken into account. Block 3 uses it.
 | prior | spectrum of the generated events |
 | NPE | a fit that learns the answer for all possible events at once |
 
-You try all of this in the notebook [One code, three worlds](../notebooks/0b_one_code_three_worlds.ipynb). Books and
+You try all of this in the notebook [One code, three worlds](../notebooks/0b_npe.ipynb). Books and
 papers for every topic are in the [reading list](reading.md).
