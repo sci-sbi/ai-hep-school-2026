@@ -1,9 +1,9 @@
 # Simulation-based inference
 
 Simulation-based inference (SBI) comprises statistical methods for problems in which the data can be simulated, but the
-likelihood cannot be evaluated. This page introduces the principle of SBI, presents examples from several fields of physics and
-beyond, and discusses what can be expected from it in a real neutrino experiment. The reconstruction of events in a neutrino
-detector, which is the subject of this project, is one example of many.
+likelihood is intractable, i.e., it cannot be computed in practice. This page introduces the principle of SBI, presents examples
+from several fields of physics and beyond, and discusses what can be expected from it in a real neutrino experiment. The
+reconstruction of events in a neutrino detector, which is the subject of this project, is one example of many.
 
 ## Principle
 
