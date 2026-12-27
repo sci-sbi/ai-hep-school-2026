@@ -144,8 +144,8 @@ oscillation parameters of these data are not disclosed, and you determine both d
 
 ## Getting started
 
-The project requires Python 3.10 or newer and runs on a laptop without a graphics card. Instructions for Windows and solutions
-to common problems are given in [docs/install.md](docs/install.md).
+The project requires Python 3.10 or newer and runs on a laptop without a graphics card. The following commands are for Linux and
+macOS. The commands for Windows and solutions to common problems are given in [docs/install.md](docs/install.md).
 
 ```bash
 git clone https://github.com/sci-sbi/neutrino-sbi-project.git
