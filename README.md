@@ -5,9 +5,9 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 **From the light of a single event to neutrino oscillation**, with simulation-based inference. This is a project for a team
-of PhD students, for one week with about two hours a day. You reconstruct events in a neutrino detector with neural
-posterior estimation (NPE), you find out whether its posteriors can be trusted, and you use them to measure the
-oscillation of reactor antineutrinos.
+of PhD students at the [AI@HEP winter school 2026](https://indico.ihep.ac.cn/event/31088/), for one week with about two hours
+a day. You reconstruct events in a neutrino detector with neural posterior estimation (NPE), you find out whether its
+posteriors can be trusted, and you use them to measure the oscillation of reactor antineutrinos.
 
 <p align="center">
   <img src="docs/img/photons.gif" width="660" alt="Animation: 300 photons fly out from a vertex near the edge of a round detector. Some are scattered, some are absorbed, and some are reflected again and again along the edge. The photomultiplier tubes that detect photons turn from black to green">
