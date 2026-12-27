@@ -1,9 +1,10 @@
 # The detector and the neutrinos
 
-In a large liquid scintillator detector, the energy of an antineutrino is converted into light. This page describes how the
-light propagates to the photomultiplier tubes, why events near the edge of the detector are difficult to reconstruct, and how
-neutrino oscillation changes the energy spectrum. No previous knowledge of neutrino physics is required. The corresponding
-exercises are given in the notebook [0a_detector.ipynb](../notebooks/0a_detector.ipynb).
+In a large liquid scintillator detector, the energy of an antineutrino is converted into light. This page describes the
+simplified, two-dimensional detector of this project. It explains how the light propagates to the photomultiplier tubes, why
+events near the edge of the detector are difficult to reconstruct, and how neutrino oscillation changes the energy spectrum. No
+previous knowledge of neutrino physics is required. The corresponding exercises are given in the notebook
+[0a_detector.ipynb](../notebooks/0a_detector.ipynb).
 
 ## From an antineutrino to an event
 
@@ -35,12 +36,13 @@ An event with 64 PMTs is therefore described by 128 numbers, from which we recon
 
 <p align="center"><img src="img/detector/moving.gif" width="760" alt="Animation: the vertex of an event moves from the center to the edge of the detector. The charges of the PMTs close to it increase, and the first hit times spread between 10 and 180 ns"><br><em>Charges (left) and first hit times (right) of the PMTs for events of 4 MeV at increasing radius, from the center to the edge. The star marks the vertex. The charges are mean values and the times are medians of 200 simulated events.</em></p>
 
-## Two-dimensional, JUNO-like detector
+## Simplified, two-dimensional detector
 
 [JUNO](https://arxiv.org/abs/2104.02565) is a spherical detector in China with 20,000 tons of liquid scintillator. In this
-project, we use a disk with the same radius, which is surrounded by a water buffer and 64 PMTs. In two dimensions, the detector
-is much easier to visualize and to simulate, while the effects at the edge remain similar. Note that it is a model for teaching
-and not the simulation of an experiment. In particular, we neglect:
+project, we use a very simplified detector, which is partly inspired by JUNO. It is a two-dimensional disk with the same radius,
+which is surrounded by a water buffer and 64 PMTs. In two dimensions, the detector is much easier to visualize and to simulate,
+while the effects at the edge remain similar. Note that it is a model for teaching and not the simulation of an experiment. In
+particular, we neglect:
 
 - the third dimension and the acrylic vessel between the scintillator and the water
 - the delayed signal of the neutron, about 0.2 ms after the positron, which experiments use to suppress the background

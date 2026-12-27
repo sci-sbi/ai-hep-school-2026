@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "neutrino-sbi-project"
 dynamic = ["version"]
-description = "From single events in a JUNO-like detector to neutrino oscillation, with simulation-based inference."
+description = "From single events in a simplified, two-dimensional detector to neutrino oscillation, with simulation-based inference."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

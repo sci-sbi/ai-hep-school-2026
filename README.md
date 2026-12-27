@@ -11,13 +11,16 @@ day.
 Reactor neutrino experiments determine the parameters of neutrino oscillation from the energy spectrum of antineutrinos, which
 is measured with large liquid scintillator detectors. For this purpose, the energy and the vertex of each event are
 reconstructed from the light that reaches the photomultiplier tubes (PMTs). Near the edge of the detector, this reconstruction
-is difficult, because a part of the light is trapped by total reflection and is not described by a simple likelihood. We address
-this problem with neural posterior estimation (NPE), a method of SBI that learns the posterior of the energy and the vertex from
-simulated events.
+is difficult, because a part of the light is trapped by total reflection and is not described by a simple likelihood. One way to
+address this problem is neural posterior estimation (NPE), a method of SBI that learns the posterior of the energy and the
+vertex from simulated events.
 
-In this project, you carry out the main steps of such an analysis in a simulated, JUNO-like detector. First, you reconstruct the
-energy and the vertex of single events with NPE. Then, you test whether the resulting posteriors are reliable. Finally, you use
-them to measure two parameters of neutrino oscillation, $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$.
+In this project, you carry out the main steps of such an analysis in a simulated, very simplified liquid scintillator detector,
+partly inspired by the JUNO detector. The detector is two-dimensional, i.e., a disk of scintillator that is surrounded by water
+and 64 PMTs. The model and its simplifications are described in [docs/detector.md](docs/detector.md).
+
+First, you reconstruct the energy and the vertex of single events with NPE. Then, you test whether the resulting posteriors are
+reliable. Finally, you use them to measure two parameters of neutrino oscillation, $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$.
 
 <p align="center">
   <img src="docs/img/photons.gif" width="660" alt="Animation: 300 photons spread from a vertex near the edge of a circular detector. Some of them are scattered or absorbed, and others are reflected repeatedly along the edge. The photomultiplier tubes that detect photons turn from black to green">
@@ -194,9 +197,6 @@ print(samples.mean(axis=0).round(2), samples.std(axis=0).round(2))
 
 The example runs in less than half a minute and yields an energy of 3.1 ± 0.2 MeV and a vertex at x = 12.3 ± 1.0 m and y = 5.1 ±
 0.6 m. With more training events, the precision improves considerably.
-
-The detector is a simplified, two-dimensional model with the dimensions of a large liquid scintillator detector. The model and
-its simplifications are described in [docs/detector.md](docs/detector.md).
 
 ## License
 
