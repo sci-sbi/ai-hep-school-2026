@@ -63,13 +63,12 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/sci-sbi/neutrino-sbi-project"
 Issues = "https://github.com/sci-sbi/neutrino-sbi-project/issues"
-Changelog = "https://github.com/sci-sbi/neutrino-sbi-project/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/neutrino_sbi/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/CITATION.cff", "/LICENSE"]
+include = ["/src", "/tests", "/README.md", "/CITATION.cff", "/LICENSE"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/neutrino_sbi"]
