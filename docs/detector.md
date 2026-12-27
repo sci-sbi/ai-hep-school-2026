@@ -127,10 +127,14 @@ This formula holds in vacuum. Experiments with such a baseline also include the 
 ## External background
 
 The rock, steel, glass, and acrylic around the scintillator contain traces of **natural radioactivity**. The emitted gamma rays
-enter the scintillator and also deposit energy. Since most of them are absorbed after a short distance, the external background
-increases toward the edge. The gamma rays have characteristic energies. In our model, the background consists of a falling
-continuum and two lines, at 1.46 MeV from potassium (⁴⁰K) and at 2.61 MeV from thallium (²⁰⁸Tl). The second line coincides with
-the oscillation dip, and the first one lies at its lower end.
+enter the scintillator and also deposit energy. Since most of them are absorbed after a short distance, this **external
+background** increases toward the edge. The gamma rays have characteristic energies. In our model, the background consists of a
+falling continuum and two lines, at 1.46 MeV from potassium (⁴⁰K) and at 2.61 MeV from thallium (²⁰⁸Tl). The second line
+coincides with the oscillation dip, and the first one lies at its lower end.
+
+In an experiment, the coincidence of the prompt and the delayed signal suppresses the external background strongly. The
+remaining background is dominated by other processes, e.g., the decays of cosmogenic ⁹Li and ⁸He, and antineutrinos from the
+Earth ([2511.14593](https://arxiv.org/abs/2511.14593), Table 1). Our model does not include these processes.
 
 <p align="center"><img src="img/detector/background.png" width="760" alt="Left: energy distribution of the background with two lines, and of the antineutrinos. Right: radial distribution of the background, which is concentrated at the edge, and of the antineutrinos, with a line at 16.5 m"><br><em>Distributions of the deposited energy (left) and of the radius of the vertex (right) for the background and the antineutrinos. Each distribution is normalized to unity.</em></p>
 

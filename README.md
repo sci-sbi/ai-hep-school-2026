@@ -132,7 +132,8 @@ The project consists of an introduction and three blocks, each of which builds o
   <img src="docs/img/contour.gif" width="794" alt="Animation: the number of events increases. The energy spectrum approaches the best-fit curve, which is far below the expectation without oscillation, and the contour of the two oscillation parameters shrinks around the true values">
   <br>
   <em>Result of the third block. Top left: energy spectrum of the events within 16 m of the center, compared with the best fit and
-  with the expectation without oscillation. About one sixth of these events are background. Bottom left: energy and radius of all
+  with the expectation without oscillation. About one sixth of these events are
+  background, i.e., gamma rays from the natural radioactivity outside of the scintillator. Bottom left: energy and radius of all
   events, where the background is concentrated close to the edge. Right: constraints on the oscillation parameters from the
   posteriors of all events. The star marks the true values of this simulated dataset.</em>
 </p>
