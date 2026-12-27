@@ -7,6 +7,8 @@ recoil of the neutron is neglected. This energy is called the prompt energy.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 
 from .detector import Detector
@@ -47,15 +49,25 @@ def _integral(values: np.ndarray, grid: np.ndarray) -> float:
     return float(np.sum(0.5 * (values[1:] + values[:-1]) * np.diff(grid)))
 
 
+def _density(shape: Callable[[np.ndarray], np.ndarray], energy: np.ndarray) -> np.ndarray:
+    """Return a spectrum as a probability density in the energy range of the project [1/MeV]."""
+    return shape(np.asarray(energy)) / _integral(shape(_GRID), _GRID)
+
+
+def _cross_section(energy: np.ndarray) -> np.ndarray:
+    """Return the cross section of the inverse beta decay in arbitrary units: momentum times energy of the positron."""
+    positron = energy - ELECTRON_MASS
+    return positron * np.sqrt(np.maximum(positron**2 - ELECTRON_MASS**2, 0))
+
+
 def reactor_spectrum(energy: np.ndarray) -> np.ndarray:
     """Return the prompt energy spectrum without oscillation, in arbitrary units.
 
-    The spectrum is the product of the reactor flux and the cross section of the inverse beta decay, which is
-    proportional to the product of the momentum and the energy of the positron.
+    The spectrum is the product of the reactor flux and the cross section of the inverse beta decay.
     """
-    antineutrino, positron = energy + ENERGY_SHIFT, energy - ELECTRON_MASS
+    antineutrino = energy + ENERGY_SHIFT
     flux = sum(f * np.exp(a + b * antineutrino + c * antineutrino**2) for f, a, b, c in FUEL)
-    return flux * positron * np.sqrt(np.maximum(positron**2 - ELECTRON_MASS**2, 0))
+    return flux * _cross_section(energy)
 
 
 def survival_probability(
@@ -92,7 +104,7 @@ def neutrino_spectrum(energy: np.ndarray, sin2_theta12: float, dm2_21: float, di
     def shape(e: np.ndarray) -> np.ndarray:
         return reactor_spectrum(e) * survival_probability(e, sin2_theta12, dm2_21, distance)
 
-    return shape(np.asarray(energy)) / _integral(shape(_GRID), _GRID)
+    return _density(shape, energy)
 
 
 def background_spectrum(energy: np.ndarray) -> np.ndarray:
@@ -102,7 +114,7 @@ def background_spectrum(energy: np.ndarray) -> np.ndarray:
         return np.exp(-(e - ENERGY_RANGE[0]) / 0.8) * (e < LINES[-1][0])
 
     e = np.asarray(energy)
-    density = (1 - sum(f for _, f in LINES)) * continuum(e) / _integral(continuum(_GRID), _GRID)
+    density = (1 - sum(f for _, f in LINES)) * _density(continuum, e)
     for line, fraction in LINES:
         density += fraction * np.exp(-0.5 * ((e - line) / LINE_WIDTH) ** 2) / (LINE_WIDTH * np.sqrt(2 * np.pi))
     return density
@@ -131,13 +143,18 @@ def _around(energy: np.ndarray, r: np.ndarray, rng: np.random.Generator) -> np.n
     return np.stack([energy, r * np.cos(phi), r * np.sin(phi)], axis=-1)
 
 
+def _uniform_events(density: np.ndarray, n: int, detector: Detector | None, seed: int) -> np.ndarray:
+    """Draw energies from a density on ``_GRID`` and vertices that are uniform in the scintillator, shape ``[n, 3]``."""
+    rng = np.random.default_rng(seed)
+    r = (detector or Detector()).radius * np.sqrt(rng.random(n))
+    return _around(_draw(density, _GRID, n, rng), r, rng)
+
+
 def draw_neutrinos(
     n: int, sin2_theta12: float, dm2_21: float, detector: Detector | None = None, *, seed: int = 0
 ) -> np.ndarray:
     """Draw prompt energies and vertices ``(E, x, y)`` of IBD events, uniform in the scintillator, shape ``[n, 3]``."""
-    rng = np.random.default_rng(seed)
-    r = (detector or Detector()).radius * np.sqrt(rng.random(n))
-    return _around(_draw(neutrino_spectrum(_GRID, sin2_theta12, dm2_21), _GRID, n, rng), r, rng)
+    return _uniform_events(neutrino_spectrum(_GRID, sin2_theta12, dm2_21), n, detector, seed)
 
 
 def draw_background(n: int, detector: Detector | None = None, *, seed: int = 0) -> np.ndarray:
