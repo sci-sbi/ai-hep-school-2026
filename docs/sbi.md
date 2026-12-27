@@ -27,8 +27,8 @@ observables at once. The procedure consists of three steps:
 <p align="center">
   <img src="img/sbi/forward_backward.gif" width="760" alt="Animation: the simulator maps points in the plane of two parameters to noisy oscillations. The inference then maps the observed oscillation to a small region of the parameters">
   <br>
-  <em>Principle of SBI. The simulator maps the parameters to the data, and the inference proceeds in the opposite direction, from
-  the observed data to the posterior of the parameters. The star marks the true values, and the contours contain 68% and 95% of
+  <em>Principle of SBI. The simulator maps the parameters to the data, where the gray points are the parameters of 14 simulations. The
+  inference proceeds in the opposite direction, from the observed data to the posterior of the parameters. The star marks the true values, and the contours contain 68% and 95% of
   the posterior. The noise of this example is Gaussian, and thus the posterior could also be computed directly.</em>
 </p>
 
