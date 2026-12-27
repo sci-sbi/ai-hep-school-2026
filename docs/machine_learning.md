@@ -1,129 +1,135 @@
-# Machine learning for this week
+# Machine learning for this project
 
-This week you need one idea from machine learning: **a network can answer with a probability distribution, and its
-training is a maximum likelihood fit**. This page starts with the words and ends with neural posterior estimation (NPE).
+This page introduces the concepts of machine learning that are needed for the project. It starts with neural networks and their
+training and leads to neural posterior estimation (NPE). Its central point is that a network can predict a probability
+distribution, and that the training is then equivalent to a maximum likelihood fit.
 
-## A network is a function with many parameters
+## Neural networks
 
-A network takes numbers and returns numbers. In between it alternates two simple steps: it adds up its inputs with
-adjustable factors, and it bends each sum with a fixed curve. The adjustable numbers are called **weights**. The small
-network of the first notebooks has about 29 000 of them.
+A neural network is a function with a large number of adjustable parameters, the so-called **weights**. It consists of a
+sequence of layers, each of which computes weighted sums of its inputs and applies a fixed nonlinear function to them. With a
+sufficient number of weights, a network can approximate almost any smooth function. For example, the network of the notebook
+[0b_npe.ipynb](../notebooks/0b_npe.ipynb) has about 29,000 weights.
 
-With enough weights a network can follow almost any smooth function. You need no formula, only training examples: pairs of
-an input and the true answer. Ours are simulated events, so the truth is always known.
+We determine the weights from training examples, i.e., pairs of an input and the corresponding true output. In this project, the
+training examples are simulated events, for which the true energy and vertex are known.
 
-## Training is a fit
+## Training
 
-The **loss** is one number that says how bad the answers are, averaged over the examples. The training changes the
-weights until the loss is small.
+The agreement between the predictions of the network and the true values is quantified by the **loss**, which is averaged over
+the training examples. The training minimizes the loss with respect to the weights. Since the number of weights is far too large
+for a minimizer such as Minuit, the minimum is approached iteratively with stochastic gradient descent:
 
-There are too many weights for a fitter like Minuit. The training goes in small steps instead:
+1. A small group of examples, a **batch**, is selected.
+2. The gradient of the loss of this batch with respect to all weights is computed.
+3. The weights are changed by a small step in the direction of decreasing loss, where the **learning rate** sets the step size.
 
-- take a small group of examples, a **batch**
-- compute how the loss of this group changes with every weight
-- move all weights a small step downhill. The **learning rate** sets the size of the step.
+One pass through all training examples is called an **epoch**. If the learning rate is too large, the loss fluctuates or
+increases, while a value that is too small leads to a slow training. In our code, the learning rate starts at a moderate value
+and decreases to zero during the training.
 
-One pass through all examples is an **epoch**. A learning rate that is too large makes the loss jump, and one that is
-too small wastes time. Our code starts with a moderate value and lowers it to zero during the training.
+## Overfitting
 
-## Is the fit good, or are the examples only memorized?
+A polynomial with ten parameters can pass exactly through ten data points without having any predictive power. Similarly, a
+network that is trained with too few examples can memorize them instead of learning the underlying relation, which is called
+**overfitting**.
 
-A polynomial with ten parameters goes through ten points and predicts nothing. The same happens to a network with too
-few examples. It is called **overfitting**.
+To detect overfitting, we exclude a part of the examples from the training and monitor the loss on these examples, the
+**validation loss**. If both losses decrease together, the network learns a relation that also holds for new examples. If the
+training loss decreases while the validation loss increases, the network overfits.
 
-So keep some examples apart and never train on them. The loss on them is the **validation loss**.
+<p align="center"><img src="img/machine_learning/overfitting.png" width="760" alt="Training and validation loss for 100 and for 50,000 examples. With 100 examples, the validation loss remains far above the training loss"><br><em>Training of the same network with 100 examples (left) and with 50,000 examples (right). With 100 examples, the training loss decreases below the loss of the exact posterior (dashed line), which is possible only because the network memorizes the examples. With 50,000 examples, both losses approach the loss of the exact posterior.</em></p>
 
-- Both losses fall together: the network learns something general.
-- The training loss falls and the validation loss rises: the network memorizes its examples.
+In this project, we use two measures against overfitting. First, our code keeps the weights with the lowest validation loss.
+Second, we can increase the number of training examples, since they are simulated.
 
-<p align="center"><img src="img/machine_learning/overfitting.png" width="760" alt="Training and validation loss for 100 and for 50 000 examples. With 100 examples the validation loss stays far above the training loss."><br><em>The same network with few and with many examples. With 100 examples the training loss falls even below the loss of the exact answer, the dashed line. That is only possible because it memorizes them. With 50 000 examples both losses reach the exact answer.</em></p>
+## Predicting a probability distribution
 
-Two cures are enough for this week. Keep the weights with the lowest validation loss, which our code does for you. And
-simulate more examples.
+For the energy of an event, a single predicted value is not sufficient, since a measurement also requires an uncertainty. Near
+the edge of the detector, even the shape of the distribution can be important. Therefore, we train the network to predict a
+probability density $q(E \mid x)$, where $x$ denotes the charges and the first hit times of the PMTs.
 
-## The step that matters: answer with a distribution
-
-A single number is a poor answer to "what is the energy of this event?". You also want the uncertainty, and near the
-edge of the detector even the shape. Let the network answer with a density $q(E \mid x)$, where $x$ are the charges and
-times of the PMTs.
-
-The simplest case is a Gaussian. The network returns two numbers, a mean $\mu(x)$ and a width $\sigma(x)$. What is the
-loss? Take the density at the true energy. A good answer has a high density there, so its negative logarithm is small:
+The simplest example is a Gaussian density, for which the network predicts the mean $\mu(x)$ and the width $\sigma(x)$. The loss
+is the negative logarithm of the predicted density at the true energy, averaged over the training examples:
 
 ```math
-\mathrm{loss} = \text{mean of} \; -\log q(E_{\rm true} \mid x),
+\mathrm{loss} = \left\langle -\log q(E_{\rm true} \mid x) \right\rangle ,
 \qquad
--\log q = \frac{(E_{\rm true} - \mu)^2}{2 \sigma^2} + \log \sigma + \text{const}
+-\log q = \frac{(E_{\rm true} - \mu)^2}{2 \sigma^2} + \log \sigma + \text{const} .
 ```
 
-You know both terms. The first one is a $\chi^2$. It punishes answers that are too narrow. The second one punishes
-answers that are too wide. So the network finds the right width by itself.
+The first term corresponds to a $\chi^2$ and is large if the predicted width is too small. The second term is large if the
+predicted width is too large. As a result, the network learns the correct width, although no true uncertainty is given.
 
-**This loss is $-\ln L$ per event.** The training is a maximum likelihood fit, and the weights are the fit parameters.
+This loss is equal to $-\ln L$ per event. Thus, the training is a maximum likelihood fit, in which the weights are the free
+parameters.
 
-## Why the best answer is the posterior
+## Neural posterior estimation
 
-Think of all simulated events that gave the same data $x$. Their true energies are not equal. They are spread, and
-this spread is the posterior $p(E \mid x)$ by definition. Now fit a density to these energies with maximum likelihood.
-With many examples the best density is the one that they were drawn from. So the loss is lowest for
-$q(E \mid x) = p(E \mid x)$.
+The minimum of this loss has an important property. Consider all simulated events with the same data $x$. Their true energies
+differ, and by definition, they are distributed according to the posterior $p(E \mid x)$. A maximum likelihood fit of a density
+to these energies yields the distribution from which they are drawn, provided that the number of examples is large and the
+density is sufficiently flexible. Therefore, the loss is minimal for $q(E \mid x) = p(E \mid x)$.
 
-The network does this for all $x$ at the same time. This is **neural posterior estimation**, NPE. It needs no formula
-for the likelihood, only simulated pairs.
+The network performs this fit simultaneously for all possible data $x$. This method is called **neural posterior estimation
+(NPE)**. It requires only simulated pairs of parameters and data, and the likelihood does not have to be known.
 
-<p align="center"><img src="img/machine_learning/learning.gif" width="760" alt="Animation: the loss falls while the density of the network changes from flat to the exact posterior."><br><em>One event in the center of the detector. Before the training the network knows nothing, and its answer is almost flat. While the loss falls, the answer becomes the exact posterior, which is known from a formula in this simple case. The network has never seen the formula.</em></p>
+<p align="center"><img src="img/machine_learning/learning.gif" width="760" alt="Animation: the loss decreases while the predicted density changes from an almost flat distribution to the exact posterior"><br><em>Training of NPE for an event in the center of the detector. Before the training, the predicted density is almost flat. As the loss decreases, it approaches the exact posterior, which can be computed analytically in this simple case and is not used in the training.</em></p>
 
-The examples also carry the **prior**. Their energies are drawn from a spectrum that you choose, and the posterior holds
-for this spectrum. We use a flat one. Block 3 replaces it by the spectrum of the antineutrinos.
+The posterior also depends on the **prior**, which is given by the distribution of the parameters in the training examples. We
+use a uniform distribution of the energy. In the third block, we replace it by the energy spectrum of the antineutrinos.
 
-## Flows: answers of any shape
+## Normalizing flows
 
-A posterior is not always a Gaussian. It can lean to one side or have two peaks. **Normalizing flows** can take such
-shapes.
-
-The idea is a change of variables. Start with a number $z$ that always follows the same Gaussian. Connect it to the
-energy by a rising curve $z = f(E)$. The density of $E$ is then the Gaussian at $f(E)$ times the slope of the curve:
+In general, a posterior is not Gaussian. For example, it can be asymmetric or have several maxima. **Normalizing flows**
+describe such distributions by a change of variables. A variable $z$ with a standard normal distribution is related to the
+energy by an increasing function $z = f(E)$, and the density of the energy is given by
 
 ```math
-q(E) = \mathcal{N}(f(E)) \, f'(E)
+q(E) = \mathcal{N}(f(E)) \, f'(E) ,
 ```
 
-Where the curve is steep, the density is high. Where it is flat, the density is low. The network looks at the data $x$
-and returns the curve. The loss stays the same.
+where $\mathcal{N}$ is the standard normal density. Except in the tails of the normal distribution, the density is high where
+$f$ is steep and low where it is flat. In NPE, the network predicts the parameters of the function $f$ from the data $x$, and
+the loss remains the same as before.
 
-<p align="center"><img src="img/machine_learning/flow.gif" width="760" alt="Animation: a straight line bends into a curve, and the Gaussian above it changes into a density with two peaks."><br><em>A flow. The Gaussian on the right never changes. The curve connects it to the energy. While the curve bends, the density at the top gets two peaks. The dashed lines follow five fixed values of z.</em></p>
+<p align="center"><img src="img/machine_learning/flow.gif" width="760" alt="Animation: a straight line is deformed into a curve, and the density of the energy changes from a Gaussian to a distribution with two maxima"><br><em>Normalizing flows in one dimension. The normal distribution of z (right) is fixed, and the function f relates it to the energy. When this function is deformed, the density of the energy (top) develops two maxima. The dashed lines indicate five fixed values of z.</em></p>
 
-To draw a sample, draw $z$ from the Gaussian and go back along the curve to $E$.
+To draw a sample from the density, $z$ is drawn from the normal distribution and transformed with the inverse function
+$E = f^{-1}(z)$.
 
-## Several parameters: a chain
+## Several parameters
 
-An event has an energy and a vertex. Any density of three numbers is a product of three simpler ones:
+An event is described by its energy and its vertex. The joint density of the three parameters can always be written as a product
+of three conditional densities:
 
 ```math
-q(E, x, y \mid \text{data}) = q(E \mid \text{data}) \; q(x \mid E, \text{data}) \; q(y \mid E, x, \text{data})
+q(E, x, y \mid \text{data}) = q(E \mid \text{data}) \; q(x \mid E, \text{data}) \; q(y \mid E, x, \text{data}) .
 ```
 
-Every factor is made by flows in one dimension. They see the data and the parameters before, so the answer holds all
-correlations. Such a chain is called an **autoregressive** flow. To draw a sample, draw $E$ first, then $x$ for this $E$, then $y$ for both.
+Each factor is described by a one-dimensional flow, which depends on the data and on the preceding parameters. In this way, the
+correlations between the parameters are included. This structure is called an **autoregressive** flow. To draw a sample, $E$ is
+drawn first, followed by $x$ for this value of $E$, and by $y$ for these values of $E$ and $x$.
 
-The energy stands first for a reason. The factor $q(E \mid \text{data})$ is the posterior of the energy alone, with all
-possible vertices taken into account. Block 3 uses it.
+We choose this order of the parameters for a practical reason. Since the energy is the first parameter, the factor
+$q(E \mid \text{data})$ is the posterior of the energy alone, marginalized over all vertices. We use this density in the third
+block.
 
-## A small dictionary
+## Correspondence between machine learning and physics
 
-| Machine learning | Physics |
+| machine learning | data analysis in physics |
 |:---|:---|
-| network | fit function with very many parameters |
+| network | fit function with a very large number of parameters |
 | weights | fit parameters |
 | loss $-\log q$ | $-\ln L$ per event |
 | training | maximum likelihood fit |
-| learning rate | step size of the fit |
+| learning rate | step size of the minimization |
 | epoch | one pass through all simulated events |
-| training examples | simulated events with known truth |
-| validation loss | $-\ln L$ on events that the fit has not used |
-| overfitting | a polynomial of too high degree |
-| prior | spectrum of the generated events |
-| NPE | a fit that learns the answer for all possible events at once |
+| training examples | simulated events with known true parameters |
+| validation loss | $-\ln L$ for events that are not used in the fit |
+| overfitting | fit with too many parameters for the available data |
+| prior | distribution of the generated parameters |
+| NPE | fit of the posterior for all possible events simultaneously |
 
-You try all of this in the notebook [One code, three worlds](../notebooks/0b_npe.ipynb). Books and
-papers for every topic are in the [reading list](reading.md).
+These concepts are applied in the notebook [0b_npe.ipynb](../notebooks/0b_npe.ipynb). Books and papers on each topic are given
+in the [reading list](reading.md).
