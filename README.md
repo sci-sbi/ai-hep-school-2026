@@ -4,46 +4,63 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-**From the light of a single event to neutrino oscillation**, with simulation-based inference. This is a project for a
-team at the [AI@HEP winter school 2026](https://indico.ihep.ac.cn/event/31088/), for one week with about two hours a day.
-You reconstruct events in a neutrino detector with neural posterior estimation (NPE), you find out whether its posteriors
-can be trusted, and you use them to measure the oscillation of reactor antineutrinos.
+**From the light of a single event to neutrino oscillation**, with simulation-based inference (SBI). This is a project for a
+team at the [AI@HEP winter school 2026](https://indico.ihep.ac.cn/event/31088/), planned for one week with about two hours a
+day.
+
+Reactor neutrino experiments determine the parameters of neutrino oscillation from the energy spectrum of antineutrinos, which
+is measured with large liquid scintillator detectors. For this purpose, the energy and the vertex of each event are
+reconstructed from the light that reaches the photomultiplier tubes (PMTs). Near the edge of the detector, this reconstruction
+is difficult, because a part of the light is trapped by total reflection and is not described by a simple likelihood. We address
+this problem with neural posterior estimation (NPE), a method of SBI that learns the posterior of the energy and the vertex from
+simulated events.
+
+In this project, you carry out the main steps of such an analysis in a simulated, JUNO-like detector. First, you reconstruct the
+energy and the vertex of single events with NPE. Then, you test whether the resulting posteriors are reliable. Finally, you use
+them to measure two parameters of neutrino oscillation, $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$.
 
 <p align="center">
-  <img src="docs/img/photons.gif" width="660" alt="Animation: 300 photons fly out from a vertex near the edge of a round detector. Some are scattered, some are absorbed, and some are reflected again and again along the edge. The photomultiplier tubes that detect photons turn from black to green">
+  <img src="docs/img/photons.gif" width="660" alt="Animation: 300 photons spread from a vertex near the edge of a circular detector. Some of them are scattered or absorbed, and others are reflected repeatedly along the edge. The photomultiplier tubes that detect photons turn from black to green">
   <br>
-  <em>An event near the edge of the detector. Every line is the path of one photon. A part of the light is trapped by total
-  reflection at the water (green squares) and arrives late. From the charges and the first hit times of the photomultiplier
-  tubes (PMTs) you reconstruct the vertex and the energy of the event.</em>
+  <em>Photons of an event near the edge of the detector, where each line is the path of one photon. A part of the light is
+  trapped by total reflection at the water (green squares) and arrives late. The energy and the vertex of the event are
+  reconstructed from the charges and the first hit times of the PMTs.</em>
 </p>
 
-**Simulation-based inference (SBI)** answers a question that every field of physics knows. You can simulate what your
-instrument measures, but you cannot write down the likelihood. How do you get from the data back to the parameters? Today
-SBI trains networks on simulated data. The same idea works for neutrinos, black holes, the Higgs boson, galaxies and
-planets, and outside of physics for neurons, epidemics and ice shelves. This project is one example of many.
-[What SBI is and where it is used](docs/sbi.md).
+## Simulation-based inference
 
-**Seven questions for SBI.** Click on a question to see the data and the answer. The first six pictures show public data and
-published results.
+The parameters of a model are usually inferred with the likelihood, i.e., the probability of the observed data for given
+parameters. In many experiments, however, the data result from a long chain of random processes. Such a chain can be simulated
+in detail, but its likelihood cannot be computed. **Simulation-based inference (SBI)** addresses this problem by learning the
+likelihood or the posterior directly from simulations. For this purpose, a neural network is trained on simulated data with
+known parameters. The trained network is then applied to the measured data and provides the parameters together with their
+uncertainties. A detailed introduction is given in [docs/sbi.md](docs/sbi.md).
+
+Since SBI requires only a simulator, it is used in many scientific domains, from neutrino physics, gravitational waves, collider
+physics, and cosmology to neuroscience, epidemiology, and climate science. This project is one example of many. The following
+examples from physics are based on public data and published results, except for the last one, which is the subject of this
+project. Click on a question to switch between them.
 
 <details name="sbi" open>
-<summary><b>Where does this neutrino come from?</b></summary>
+<summary><b>From which direction did this neutrino come?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/sky.png" width="760" alt="Left: a map of the sky with 25 dots, one of them in a circle. Right: the region of this neutrino, which is longer to one side">
+  <img src="docs/img/sbi/sky.png" width="760" alt="Left: map of the sky with 25 dots, one of them marked by a circle. Right: elongated probability region of this event">
   <br>
-  <em>Left: 25 neutrino candidates that IceCube reported to other telescopes in 2026. Right: the
-  <a href="https://roc-2.icecube.wisc.edu/public/alerts/">public map</a> of the one in the circle. NPE makes such maps
-  in seconds instead of hours.</em>
+  <em>Left: directions of 25 neutrino candidates for which IceCube issued alerts in 2026. Right:
+  <a href="https://roc-2.icecube.wisc.edu/public/alerts/">public probability map</a> of the event marked by the circle. With
+  <a href="https://arxiv.org/abs/2604.19846">NPE</a>, such maps are obtained within seconds instead of hours.</em>
 </p>
 </details>
 <details name="sbi">
-<summary><b>How far away are these two black holes?</b></summary>
+<summary><b>At which distance did these two black holes merge?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/gravitational_wave.png" width="760" alt="Left: the measured strain, whose frequency and amplitude grow, with a smooth waveform on top. Right: a curved region in the plane of distance and inclination">
+  <img src="docs/img/sbi/gravitational_wave.png" width="760" alt="Left: measured strain with increasing frequency and amplitude, together with a smooth waveform. Right: curved region in the plane of distance and inclination">
   <br>
-  <em>The first gravitational wave, GW150914. Left: the <a href="https://gwosc.org/events/GW150914/">measured strain</a>. Right: the
-  <a href="https://dcc.ligo.org/LIGO-P1800370/public">published posterior</a> of the distance and the inclination. NPE
-  gives nearly the same one in 20 seconds.</em>
+  <em>GW150914, the first observed gravitational wave. Left: <a href="https://gwosc.org/events/GW150914/">measured strain</a>.
+  Right: <a href="https://dcc.ligo.org/LIGO-P1800370/public">published posterior</a> of the distance and the inclination of the
+  binary. For this event, <a href="https://doi.org/10.1103/PhysRevLett.127.241103">NPE</a>
+  (<a href="https://arxiv.org/abs/2106.12594">arXiv</a>) agrees closely with the standard method and requires only about 20
+  seconds.</em>
 </p>
 </details>
 <details name="sbi">
@@ -60,24 +77,25 @@ published results.
 <details name="sbi">
 <summary><b>How strongly does matter cluster in the universe?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/galaxies.png" width="760" alt="Left: a map of galaxies with clusters, filaments and empty regions. Right: three results for the matter density and the fluctuation amplitude, the first one has the largest error bars">
+  <img src="docs/img/sbi/galaxies.png" width="760" alt="Left: map of galaxies with clusters, filaments, and empty regions. Right: three measurements of the matter density and the fluctuation amplitude, where the first one has the largest uncertainties">
   <br>
-  <em>Left: galaxies of the <a href="https://data.sdss.org/sas/dr12/boss/lss/">BOSS survey</a>. Right:
-  <a href="https://doi.org/10.1038/s41550-024-02344-2">published results</a> (<a href="https://arxiv.org/abs/2310.15246">arXiv</a>) for three
-  summaries of them.</em>
+  <em>Left: galaxies of the <a href="https://data.sdss.org/sas/dr12/boss/lss/">BOSS survey</a>. Right: constraints on two
+  cosmological parameters, <a href="https://doi.org/10.1038/s41550-024-02344-2">obtained with NPE</a>
+  (<a href="https://arxiv.org/abs/2310.15246">arXiv</a>) from three different summaries of the galaxy distribution.</em>
 </p>
 </details>
 <details name="sbi">
-<summary><b>What is the atmosphere of this exoplanet made of?</b></summary>
+<summary><b>What is the composition of the atmosphere of this exoplanet?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/exoplanet.png" width="760" alt="Left: a spectrum with broad bands of water and a strong peak of carbon dioxide at 4.3 micrometers. Right: two results for the carbon-to-oxygen ratio and the metallicity that overlap">
+  <img src="docs/img/sbi/exoplanet.png" width="760" alt="Left: transmission spectrum with broad water bands and a pronounced carbon dioxide feature at 4.3 micrometers. Right: two compatible results for the carbon-to-oxygen ratio and the metallicity">
   <br>
-  <em>Left: the <a href="https://doi.org/10.5281/zenodo.10161743">spectrum</a> of WASP-39 b from the James Webb Space Telescope. Right:
-  <a href="https://arxiv.org/abs/2611.23818">results of a preprint</a> for its composition.</em>
+  <em>Left: <a href="https://doi.org/10.5281/zenodo.10161743">spectrum</a> of the planet WASP-39 b, measured with the James Webb
+  Space Telescope. Right: composition of its atmosphere, inferred in a <a href="https://arxiv.org/abs/2611.23818">recent
+  preprint</a> with NPE and with nested sampling.</em>
 </p>
 </details>
 <details name="sbi">
-<summary><b>Which parameters tune this simulation to data?</b></summary>
+<summary><b>Which simulation parameters reproduce the calibration data?</b></summary>
 <p align="center">
   <img src="docs/img/sbi/tuning.png" width="760" alt="Left: spectrum of calibration data, which agrees with the simulation after the tuning but not before it. Right: narrow, tilted posterior region of two parameters around the true values">
   <br>
@@ -87,7 +105,7 @@ published results.
 </p>
 </details>
 <details name="sbi">
-<summary><b>Where in the detector did this event happen?</b></summary>
+<summary><b>Where in the detector did this event occur?</b></summary>
 <p align="center">
   <img src="docs/img/sbi/event.gif" width="760" alt="Animation: photons spread from a vertex near the edge of the detector and are detected by the PMTs. Then samples of the posterior accumulate in an enlarged square around the vertex">
   <br>
@@ -98,12 +116,14 @@ published results.
 
 ## The project
 
-| part | question | what you have at the end |
+The project consists of an introduction and three blocks, each of which builds on the previous one.
+
+| part | question | result |
 |---|---|---|
-| Introduction | What does the detector measure, and how does a network learn? | a feeling for the light and for NPE, with three small simulators from different fields of physics |
-| 1. Reconstruction | Where was the event, and what was its energy? | the vertex error of a classical fit and of NPE from the center to the edge |
-| 2. Trust | Can you believe the posteriors? | the coverage, and a network that is trained for the real detector |
-| 3. Physics | What do the neutrinos say? | $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$ in three ways, and an answer to the question what NPE is good for |
+| Introduction | What does the detector measure, and how does a network learn a posterior? | an understanding of the light propagation and of NPE, with three small simulators from different areas of physics |
+| 1. Reconstruction | Where did an event occur, and how much energy was deposited? | the precision of a classical fit and of NPE from the center to the edge of the detector |
+| 2. Reliability | Are the posteriors correct? | the coverage of the posteriors, and a network that is trained for the detector of the experiment |
+| 3. Oscillation | What are the values of the oscillation parameters? | $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$ from three different analyses, and a comparison of their precision and bias |
 
 <p align="center">
   <img src="docs/img/contour.gif" width="794" alt="Animation: the number of events increases. The energy spectrum approaches the best-fit curve, which is far below the expectation without oscillation, and the contour of the two oscillation parameters shrinks around the true values">
@@ -114,21 +134,28 @@ published results.
   posteriors of all events. The star marks the true values of this simulated dataset.</em>
 </p>
 
-**The data of the experiment are simulated too.** They come from a detector that differs a little from its design, which the
-notebooks call the real detector, and from oscillation parameters that nobody tells you. You find out both during the week.
+All data of this project are simulated, including the data of the experiment that you analyze. The latter correspond to a
+detector that differs slightly from its design and to oscillation parameters that are not disclosed. The notebooks refer to this
+detector as the real detector. During the project, you determine both the difference and the oscillation parameters.
 
-**How to work.** The project is not a list of tasks for every day. The team decides who does what and when. Many steps can
-run in parallel. In the introduction one half of the team can study the detector while the other half learns about NPE, and
-then you tell each other. In the first block everybody trains with a different number of events. In the notebooks the tools
-and the pictures are given, and you write the physics, a few lines at a time.
+### Organization
 
-**The talk.** On the eighth day every team tells its story in 15 minutes: one event, its posterior, why you believe it, and
-what the neutrinos say. The last slide belongs to you: where would SBI help in your own work? What is simulated, which
-parameters do you look for, and what are the data?
+Many steps can be carried out in parallel, and the team decides how to divide the work. For example, one half of the team can
+study the detector while the other half becomes familiar with NPE. In the first block, each member can train the network with a
+different number of events. The notebooks provide the tools and the figures, and you implement the physics in a few lines of
+code at a time.
 
-## Start
+### Presentation
 
-Python 3.10 or newer and a laptop are enough. For Windows and for common problems see [docs/install.md](docs/install.md).
+At the end of the week, each team presents its results in a talk of 15 minutes. The talk should show one reconstructed event
+with its posterior, the tests of the posteriors with simulated events and calibration data, and the measured oscillation
+parameters. We suggest closing with an outlook on your own research, i.e., a problem that could be addressed with SBI, the data
+that would have to be simulated, and the parameters of interest.
+
+## Getting started
+
+The project requires Python 3.10 or newer and runs on a laptop without a graphics card. Instructions for Windows and solutions
+to common problems are given in [docs/install.md](docs/install.md).
 
 ```bash
 git clone https://github.com/sci-sbi/neutrino-sbi-project.git
@@ -141,38 +168,42 @@ python examples/make_data.py          # simulates the events, about three minute
 python -m jupyter lab                 # opens the notebooks
 ```
 
-Then go through the notebooks in this order. Work on copies (`my_1_reconstruction.ipynb`).
+We recommend working through the notebooks in the following order, using copies (e.g., `my_1_reconstruction.ipynb`), so that the
+originals remain unchanged.
 
-| notebook | read before |
-|---|---|
-| [0a_detector.ipynb](notebooks/0a_detector.ipynb): look at events | [The detector and the neutrinos](docs/detector.md) |
-| [0b_npe.ipynb](notebooks/0b_npe.ipynb): NPE for an event, a gravitational wave and a magnet | [Simulation-based inference](docs/sbi.md) (the idea and two examples that you like), [Machine learning for this week](docs/machine_learning.md) |
-| [1_reconstruction.ipynb](notebooks/1_reconstruction.ipynb) | [Statistics on one page](docs/statistics.md) |
-| [2_reliability.ipynb](notebooks/2_reliability.ipynb) | |
-| [3_oscillation.ipynb](notebooks/3_oscillation.ipynb) | |
+| notebook | content | recommended reading |
+|---|---|---|
+| [0a_detector.ipynb](notebooks/0a_detector.ipynb) | response of the detector and energy spectrum of the antineutrinos | [The detector and the neutrinos](docs/detector.md) |
+| [0b_npe.ipynb](notebooks/0b_npe.ipynb) | NPE for a detector event, a gravitational wave, and a magnet | [Simulation-based inference](docs/sbi.md), [Machine learning for this project](docs/machine_learning.md) |
+| [1_reconstruction.ipynb](notebooks/1_reconstruction.ipynb) | classical fit and NPE for the energy and the vertex | [Statistical methods](docs/statistics.md) |
+| [2_reliability.ipynb](notebooks/2_reliability.ipynb) | coverage, calibration data, and tuning of the simulation | |
+| [3_oscillation.ipynb](notebooks/3_oscillation.ipynb) | three measurements of the oscillation parameters | |
 
-If you want to know more: [what to read](docs/reading.md), one main text per topic.
+Further literature on each topic is listed in [docs/reading.md](docs/reading.md).
 
-## The package in one example
+## The package
+
+The notebooks are based on the package `neutrino_sbi`, which contains the simulation of the detector, NPE, and a classical
+reconstruction. The following example simulates events, trains a network, and reconstructs a single event:
 
 ```python
 from neutrino_sbi import Detector, Reconstruction, draw_uniform, simulate
 
 detector = Detector()
-events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # training events with a known truth
+events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # training events with known truth
 network = Reconstruction(detector)
-network.fit(events, epochs=10)  # a very short training: NPE learns the posterior of the energy and the vertex
+network.fit(events, epochs=10)  # a short training on the energy and the vertex
 
 event = simulate([[3.0, 12.0, 5.0]], detector, seed=2)  # 3 MeV at x = 12 m, y = 5 m
-samples = network.sample(event, 1000)  # 1000 samples of (E, x, y) from its posterior
+samples = network.sample(event, 1000)  # 1000 samples of (E, x, y) from the posterior
 print(samples.mean(axis=0).round(2), samples.std(axis=0).round(2))
 ```
 
-The program runs for a few seconds and answers 3.1 ± 0.2 MeV at x = 12.3 ± 1.0 m and y = 5.1 ± 0.6 m. More training events
-make the answer much more precise.
+The example runs in less than half a minute and yields an energy of 3.1 ± 0.2 MeV and a vertex at x = 12.3 ± 1.0 m and y = 5.1 ±
+0.6 m. With more training events, the precision improves considerably.
 
-The detector is a simple two-dimensional model with the size of a large liquid scintillator detector. It leaves out many
-things that a real detector has. [What is in it and what is not](docs/detector.md).
+The detector is a simplified, two-dimensional model with the dimensions of a large liquid scintillator detector. The model and
+its simplifications are described in [docs/detector.md](docs/detector.md).
 
 ## License
 
