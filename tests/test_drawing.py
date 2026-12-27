@@ -55,6 +55,13 @@ def test_every_path_is_drawn_and_every_corner_is_marked(ax: Any):
     assert names == ["Photon detected", "Photon absorbed", "Rayleigh scattering", "Reflection at the water"]
 
 
+def test_photons_in_flight_are_drawn_with_a_dot(ax: Any):
+    paths = [path.until(50) for path in simulate_paths(0.0, 0.0, 100, seed=1).paths]
+    absorbed, others, _, _, flying = draw_paths(ax, paths, legend=False)
+    assert len(absorbed.get_segments()) + len(others.get_segments()) == 100
+    assert len(flying.get_xdata()) == [path.corners[-1] for path in paths].count("flying") > 50
+
+
 def test_a_posterior_is_drawn_with_its_truth_and_the_edge(ax: Any, rng: np.random.Generator):
     draw_region(ax, rng.normal([10, 5], 0.1, (3000, 2)))
     draw_edge(ax)
