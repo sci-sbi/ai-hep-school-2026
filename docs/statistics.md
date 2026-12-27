@@ -65,7 +65,7 @@ vertex than an antineutrino event, averaged over the posterior of the vertex.
 This is the bridge from the reconstruction to the physics. A network gives the posterior of every event once. After that
 you can ask any question about the spectrum $p_s(E)$, without a new training. Astronomers use the same step to learn
 about all black holes from the posteriors of single gravitational waves
-([arXiv:1809.02293](https://arxiv.org/abs/1809.02293), Section 5).
+([PASA 36, e010](https://doi.org/10.1017/pasa.2019.2), [arXiv:1809.02293](https://arxiv.org/abs/1809.02293), Section 5).
 
 ## Coverage
 

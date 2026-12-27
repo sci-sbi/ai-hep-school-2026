@@ -8,14 +8,16 @@ expect in a real experiment.
 ## The idea
 
 A **simulator** is a program that takes parameters and returns data. The parameters can be the masses of two black holes or
-the energy of a neutrino event. The data can be a waveform or the charges of all photomultiplier tubes (PMTs). Random processes happen in
-between, and the program draws each of them. You can run it as often as you like. But to compute the **likelihood** of one
-observation, you would have to integrate over all random histories that lead to it. For most simulators nobody can do this.
+the energy of a neutrino event. The data can be a waveform or the charges of all photomultiplier tubes (PMTs). Random
+processes happen in between, and the program draws each of them. You can run it as often as you like. But to compute the
+**likelihood** of one observation, you would have to integrate over all random histories that lead to it. For most
+simulators nobody can do this.
 
-SBI learns from simulated data instead. Particle physicists have [done this for decades](https://arxiv.org/abs/1911.01429): they
-fill histograms with simulated events and read the likelihood from them. This works for one or two numbers per event. Today networks do it for many numbers at
-once. You draw parameters from a **prior**, simulate data for each of them, and train a network on the pairs. Then you give
-it the data of the experiment, and you get back the parameters with their uncertainty.
+SBI learns from simulated data instead. Particle physicists have [done this for
+decades](https://doi.org/10.1073/pnas.1912789117) ([arXiv](https://arxiv.org/abs/1911.01429)): they fill histograms with
+simulated events and read the likelihood from them. This works for one or two numbers per event. Today networks do it for
+many numbers at once. You draw parameters from a **prior**, simulate data for each of them, and train a network on the
+pairs. Then you give it the data of the experiment, and you get back the parameters with their uncertainty.
 
 <p align="center">
   <img src="img/sbi/forward_backward.gif" width="760" alt="Animation: the simulator turns points in the plane of two parameters into noisy oscillations, then the inference turns the oscillation of an experiment into a small region of parameters">
@@ -153,40 +155,45 @@ WASP-39 b with the James Webb Space Telescope, and its results are close to thos
 
 ## Beyond physics
 
-The same tools work wherever people have a simulator. In neuroscience, NPE finds the
-[parameters of models of neurons](https://doi.org/10.7554/eLife.56261) that agree with measured activity. In epidemiology, a
-network learned from simulated outbreaks and then estimated the
-[fraction of undetected infections](https://doi.org/10.1371/journal.pcbi.1009472) in the first months of COVID-19 in Germany. In
-climate science, SBI inferred how fast an [Antarctic ice shelf](https://doi.org/10.1017/jog.2025.13) melts from below and how much
-snow collects on it, from radar pictures of its layers.
+The same tools work wherever people have a simulator. In neuroscience, NPE finds the [parameters of models of
+neurons](https://doi.org/10.7554/eLife.56261) ([bioRxiv](https://www.biorxiv.org/content/10.1101/838383)) that agree with
+measured activity. In epidemiology, a network learned from simulated outbreaks and then estimated the [fraction of
+undetected infections](https://doi.org/10.1371/journal.pcbi.1009472) ([arXiv](https://arxiv.org/abs/2010.00300)) in the
+first months of COVID-19 in Germany. In climate science, SBI inferred how fast an [Antarctic ice
+shelf](https://doi.org/10.1017/jog.2025.13) ([arXiv](https://arxiv.org/abs/2312.02997)) melts from below and how much snow
+collects on it, from radar pictures of its layers.
 
 ## NPE in a real experiment
 
 The detector of this project is a toy. A real one adds much that makes the likelihood hard to write. In a detector such as
-[JUNO](https://arxiv.org/abs/2511.14593) every PMT has its own efficiency, and different types of PMTs measure the time with
-different precision. On average a large PMT also gives more than 20,000 pulses per second without any light, the **dark
-noise**. PMTs that do not work well are excluded from the analysis. The type of the particle changes the light as well. A
-classical reconstruction parameterizes the most important of these effects and averages over the rest. NPE can take the
-charges and times of all PMTs and learn the rest from the simulation.
+[JUNO](https://doi.org/10.1038/s41586-026-10538-z) ([arXiv](https://arxiv.org/abs/2511.14593)) every PMT has its own
+efficiency, and different types of PMTs measure the time with different precision. On average a large PMT also gives more
+than 20,000 pulses per second without any light, the **dark noise**. PMTs that do not work well are excluded from the
+analysis. The type of the particle changes the light as well. A classical reconstruction parameterizes the most important
+of these effects and averages over the rest. NPE can take the charges and times of all PMTs and learn the rest from the
+simulation.
 
 **What one may expect.** These are expectations, not results, unless a link is given.
 
 - **An uncertainty for every event**, with its true shape, as in [IceCube](https://arxiv.org/abs/2604.19846).
-- **More than energy and vertex.** The type of the particle, or a second event at the same time (**pile-up**), are further parameters.
+- **More than energy and vertex.** The type of the particle, or a second event at the same time (**pile-up**), are further
+  parameters.
 - **Speed.** The effort is in the simulation and the training. Afterwards the same posteriors can serve many analyses.
 - **Events near the edge.** Analyses often use only the events in a fiducial volume, away from the external background and
-  from the complicated light near the edge. In a large detector [about 80%](https://arxiv.org/abs/2511.14593) of the reactor
-  antineutrinos remain after such a cut. With all of them the statistical uncertainty could fall by at most about 10%, and the
-  background near the edge makes the gain smaller.
+  from the complicated light near the edge. In a large detector [about 80%](https://doi.org/10.1038/s41586-026-10538-z)
+  ([arXiv](https://arxiv.org/abs/2511.14593)) of the reactor antineutrinos remain after such a cut. With all of them the
+  statistical uncertainty could fall by at most about 10%, and the background near the edge makes the gain smaller.
 - **Rare signals**, where every event counts.
 
-A better reconstruction can pay off without any network. [Super-Kamiokande](https://arxiv.org/abs/1901.03230) replaced its
-reconstruction by a maximum likelihood fit that uses more of the light. The analysis could then use a fiducial volume that is
-32% larger, and the sensitivity to the neutrino mass ordering increased.
+A better reconstruction can pay off without any network. [Super-Kamiokande](https://doi.org/10.1093/ptep/ptz015)
+([arXiv](https://arxiv.org/abs/1901.03230)) replaced its reconstruction by a maximum likelihood fit that uses more of the
+light. The analysis could then use a fiducial volume that is 32% larger, and the sensitivity to the neutrino mass ordering
+increased.
 
 **Where to expect little.** No method can find information that the light does not carry. In a detector
-[designed](https://arxiv.org/abs/2104.02565) for an energy resolution of 3.0% at 1 MeV, the statistics of the detected photons
-alone gives 2.7%. A network can only improve the small rest.
+[designed](https://doi.org/10.1016/j.ppnp.2021.103927) ([arXiv](https://arxiv.org/abs/2104.02565)) for an energy
+resolution of 3.0% at 1 MeV, the statistics of the detected photons alone gives 2.7%. A network can only improve the small
+rest.
 
 **The risks.** NPE believes its simulation. If the real detector is different, the posterior can be
 [wrong and still look precise](https://arxiv.org/abs/2508.12939). This is called **model misspecification**. Small errors of
@@ -197,7 +204,8 @@ checks.
 ## Software
 
 - [sbi](https://github.com/sbi-dev/sbi) has NPE, NLE, NRE and checks of the results, in PyTorch.
-- [BayesFlow](https://github.com/bayesflow-org/bayesflow) trains networks for posteriors, likelihoods and ratios, with PyTorch, JAX or TensorFlow.
+- [BayesFlow](https://github.com/bayesflow-org/bayesflow) trains networks for posteriors, likelihoods and ratios, with
+  PyTorch, JAX or TensorFlow.
 - [Zuko](https://github.com/probabilists/zuko) has normalizing flows in PyTorch, the building blocks of NPE and NLE.
 
 More to read: [the reading list](reading.md).

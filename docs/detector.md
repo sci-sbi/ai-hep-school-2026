@@ -153,3 +153,14 @@ when you keep the edge and use the vertex of every event.
 | spectrum and amount of the background | falling continuum and the two lines | our choice |
 
 The numbers are the defaults of `Detector` and of `neutrino_sbi.neutrinos`. Change them and see what happens.
+
+## The papers of this page
+
+| arXiv | journal | what we took from it |
+|---|---|---|
+| [2511.14593](https://arxiv.org/abs/2511.14593) | [Nature 654, 343 (2026)](https://doi.org/10.1038/s41586-026-10538-z) | a large detector and its first oscillation analysis |
+| [2104.02565](https://arxiv.org/abs/2104.02565) | [Prog. Part. Nucl. Phys. 123, 103927 (2022)](https://doi.org/10.1016/j.ppnp.2021.103927) | the design of this detector |
+| [1504.00987](https://arxiv.org/abs/1504.00987) | [Rev. Sci. Instrum. 86, 073310 (2015)](https://doi.org/10.1063/1.4927458) | refraction and scattering in the scintillator |
+| [0807.3203](https://arxiv.org/abs/0807.3203) | [Phys. Rev. D 78, 111103 (2008)](https://doi.org/10.1103/PhysRevD.78.111103) | flux of the reactors and cross section |
+| [2410.05380](https://arxiv.org/abs/2410.05380) | [JHEP 12 (2024) 216](https://doi.org/10.1007/JHEP12(2024)216) | oscillation parameters |
+| [2107.03669](https://arxiv.org/abs/2107.03669) | [JHEP 11 (2021) 102](https://doi.org/10.1007/JHEP11(2021)102) | natural radioactivity |
