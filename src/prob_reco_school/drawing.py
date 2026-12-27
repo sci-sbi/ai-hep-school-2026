@@ -7,6 +7,7 @@ from typing import Any
 
 import numpy as np
 from matplotlib.cm import ScalarMappable
+from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Wedge
@@ -26,7 +27,13 @@ __all__ = [
 ]
 
 WATER, SCINTILLATOR, OUTLINE = "#dfeaf5", "#f7fbff", "royalblue"  #: fill of the two liquids and the line between them
-PATH_COLORS = {"direct": "royalblue", "reflected": "firebrick", "scattered": "gray", "absorbed": "lightgray"}
+PHOTON, ABSORBED = "#eb6834", "#52514e"  #: the path of a photon, and of one that is absorbed at its end
+#: Marker, color, size and name of what can happen on a path.
+CORNERS = {
+    "scattered": ("o", "#4a3aa7", 3.5, "Rayleigh scattering"),
+    "reflected": ("s", "#1baf7a", 4.3, "Reflection at the water"),
+    "flying": ("o", PHOTON, 4.0, ""),
+}
 CHARGE_MAP = LinearSegmentedColormap.from_list("charge", ["black", "#8a8a8a", "#1bb07a"])
 
 
@@ -85,21 +92,47 @@ def draw_truth(ax: Any, x: float, y: float, **marker: Any) -> None:
     ax.plot(x, y, **({"marker": "*", "ms": 15, "color": TRUTH, "mec": "black", "ls": "none", "zorder": 6} | marker))
 
 
-def draw_paths(ax: Any, paths: Sequence[Path], legend: bool = True) -> None:
-    """Draw the paths of photons, colored by what happened to them."""
-    for path in paths:
-        ax.plot(*path.points.T, color=PATH_COLORS[path.fate], lw=0.8, alpha=0.8, zorder=3)
+def draw_paths(ax: Any, paths: Sequence[Path], legend: bool = True) -> list[Any]:
+    """Draw the paths of photons, with a mark where a photon is scattered or reflected.
+
+    Parameters
+    ----------
+    ax
+        Axes, usually with the detector.
+    paths
+        The paths, for example ``simulate_paths(x, y, 200).paths``. With ``path.until(50)`` for every path the picture
+        shows the photons after 50 ns.
+    legend
+        Name the lines and the marks below the picture.
+
+    Returns
+    -------
+    list
+        The new artists.
+    """
+    absorbed = [path.points for path in paths if path.corners[-1] == "absorbed"]
+    others = [path.points for path in paths if path.corners[-1] != "absorbed"]
+    lines = [
+        LineCollection(absorbed, colors=ABSORBED, linewidths=0.7, alpha=0.35, zorder=2),
+        LineCollection(others, colors=PHOTON, linewidths=1.2, alpha=0.9, zorder=3),
+    ]
+    for line in lines:
+        ax.add_collection(line, autolim=False)
+    corners = [corner for path in paths for corner in zip(path.points, path.corners, strict=True)]
+    marks = []
+    for what, (marker, color, size, _) in CORNERS.items():
+        points = np.reshape([point for point, corner in corners if corner == what], (-1, 2))
+        marks += ax.plot(*points.T, marker, color=color, ms=size, mew=0, zorder=4)
     if legend:
-        names = {
-            "direct": "Direct",
-            "reflected": "Totally reflected",
-            "scattered": "Scattered",
-            "absorbed": "Absorbed",
-        }
-        lines = [Line2D([], [], color=PATH_COLORS[k], lw=2, label=v) for k, v in names.items()]
-        ax.legend(
-            handles=lines, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=4, frameon=False, handlelength=1.2
-        )
+        handles = [Line2D([], [], color=PHOTON, lw=1.8, label="Photon detected")]
+        handles += [Line2D([], [], color=ABSORBED, lw=1.2, alpha=0.6, label="Photon absorbed")]
+        handles += [
+            Line2D([], [], ls="none", marker=marker, ms=6, mew=0, color=color, label=name)
+            for marker, color, _, name in CORNERS.values()
+            if name
+        ]
+        ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=2, frameon=False)
+    return lines + marks
 
 
 def density_on_grid(samples: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:

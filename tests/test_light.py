@@ -104,12 +104,35 @@ def test_paths_and_the_fast_way_give_the_same_light():
 
 
 def test_paths_start_at_the_vertex_and_end_at_the_pmts():
-    detector = Detector()
-    for path in simulate_paths(10, -5, 50, detector, seed=5).paths:
+    arrivals = simulate_paths(10, -5, 50, seed=5)
+    for path, pmt in zip(arrivals.paths, arrivals.pmt.tolist(), strict=True):
         assert path.points[0] == pytest.approx([10, -5])
+        assert len(path.points) == len(path.times) == len(path.corners)
         assert np.all(np.diff(path.times) >= 0)
-        if path.fate != "absorbed":
-            assert np.hypot(*path.points[-1]) == pytest.approx(detector.pmt_radius, rel=1e-4)
+        assert (path.corners[-1] == "detected") == (pmt >= 0)
+
+
+def test_every_corner_of_a_path_lies_where_it_belongs():
+    """Reflections and refractions happen at the edge of the scintillator, and scattering happens inside."""
+    radius: dict[str, list[float]] = {}
+    for path in simulate_paths(16.8, 0, 500, seed=8).paths:
+        for point, corner in zip(path.points, path.corners, strict=True):
+            radius.setdefault(corner, []).append(float(np.hypot(*point)))
+    assert set(radius) == {"emitted", "scattered", "reflected", "refracted", "absorbed", "detected"}
+    assert np.allclose(radius["reflected"] + radius["refracted"], 17.7, rtol=1e-4)
+    assert np.allclose(radius["detected"], 19.4, rtol=1e-4)
+    assert max(radius["scattered"]) < 17.7
+    absorbed = np.array(radius["absorbed"])  # in the scintillator, or between two PMTs
+    assert np.all((absorbed < 17.7) | (np.abs(absorbed - 19.4) < 2e-3))
+
+
+def test_a_path_can_be_cut_at_any_time():
+    """A photon in flight is where the speed of light in the scintillator brings it."""
+    path = simulate_paths(0, 0, 1, seed=1).paths[0]
+    early = path.until(10)
+    assert early.corners == ("emitted", "flying")
+    assert np.hypot(*early.points[-1]) == pytest.approx(10 * SPEED_OF_LIGHT / 1.49)
+    assert path.until(path.times[-1]) is path
 
 
 def test_the_light_yield_falls_where_total_reflection_starts():
@@ -120,11 +143,12 @@ def test_the_light_yield_falls_where_total_reflection_starts():
     assert light[1] > 1.05 * light[2]
 
 
-def test_only_light_from_the_edge_is_totally_reflected():
-    """At the center every photon hits the edge straight on. At 16.8 m 22 % of the light is beyond the critical angle.
-
-    A part of it is scattered or absorbed before it comes to the edge, so fewer paths carry the name.
+def test_light_is_trapped_only_near_the_edge():
+    """From the center the photons meet the water head on, where 0.3 % are reflected. At 16.8 m 22 % of the light is
+    beyond the critical angle. A part of it is scattered or absorbed before it comes to the edge.
     """
-    fates = [[path.fate for path in simulate_paths(r, 0, 1500, seed=8).paths] for r in (0.0, 16.8)]
-    assert "reflected" not in fates[0]
-    assert 0.05 < fates[1].count("reflected") / 1500 < 0.22
+    center, edge = (
+        np.mean(["reflected" in path.corners for path in simulate_paths(r, 0, 1500, seed=8).paths]) for r in (0.0, 16.8)
+    )
+    assert center < 0.02
+    assert 0.1 < edge < 0.3

@@ -42,11 +42,17 @@ def test_the_pmt_with_the_largest_charge_is_the_brightest(ax: Any):
     assert np.all(np.diff(green) <= 0)
 
 
-def test_every_path_is_drawn_and_every_type_has_a_name(ax: Any):
-    draw_paths(ax, simulate_paths(16.8, 0.0, 200, seed=1).paths)
-    assert len(ax.lines) == 200
+def test_every_path_is_drawn_and_every_corner_is_marked(ax: Any):
+    paths = simulate_paths(16.8, 0.0, 200, seed=1).paths
+    absorbed, detected, scattered, reflected, flying = draw_paths(ax, paths)
+    corners = [corner for path in paths for corner in path.corners]
+    assert len(absorbed.get_segments()) == corners.count("absorbed") > 0
+    assert len(detected.get_segments()) == corners.count("detected") > 0
+    assert len(scattered.get_xdata()) == corners.count("scattered") > 0
+    assert len(reflected.get_xdata()) == corners.count("reflected") > 0
+    assert len(flying.get_xdata()) == 0
     names = [text.get_text() for text in ax.get_legend().get_texts()]
-    assert names == ["Direct", "Totally reflected", "Scattered", "Absorbed"]
+    assert names == ["Photon detected", "Photon absorbed", "Rayleigh scattering", "Reflection at the water"]
 
 
 def test_a_posterior_is_drawn_with_its_truth_and_the_edge(ax: Any, rng: np.random.Generator):

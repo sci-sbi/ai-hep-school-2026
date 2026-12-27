@@ -26,7 +26,17 @@ class Path:
 
     points: np.ndarray  #: corners of the path [m], shape ``[n, 2]``
     times: np.ndarray  #: time at every corner after the emission [ns]
-    fate: str  #: ``"absorbed"``, or what happened first: ``"direct"`` (nothing), ``"reflected"`` or ``"scattered"``
+    #: What happens at every corner: ``"emitted"``, ``"scattered"``, ``"reflected"`` or ``"refracted"``. The last one is
+    #: ``"detected"`` or ``"absorbed"``, in the scintillator or in the black gap between two PMTs.
+    corners: tuple[str, ...]
+
+    def until(self, time: float) -> Path:
+        """Return the path up to a time [ns]. If the photon is still in flight, the last corner is ``"flying"``."""
+        if time >= self.times[-1]:
+            return self
+        n = int(np.searchsorted(self.times, time, side="right"))
+        here = [np.interp(time, self.times, axis) for axis in self.points.T]
+        return Path(np.vstack([self.points[:n], here]), np.append(self.times[:n], time), (*self.corners[:n], "flying"))
 
 
 @dataclass(frozen=True)
@@ -179,11 +189,12 @@ def follow(x: Tensor, y: Tensor, detector: Detector, generator: torch.Generator,
         angle = _scattering_angle(len(scattered), p.x, generator)
         p.ux[scattered], p.uy[scattered] = _rotate(p.ux[scattered], p.uy[scattered], angle)
         if log is not None:
-            log.step(p, mirrored=at_edge[total], scattered=scattered, lost=lost, out=out, end=(water * ux, water * uy))
+            log.step(p, {"reflected": mirrored, "scattered": scattered, "absorbed": lost, "refracted": out})
+            log.arrive(p.index[out], p.x[out] + water * ux, p.y[out] + water * uy)
         alive = ~lost
         alive[out] = False
         p.keep(alive)
-    return Arrivals(pmt, time, log.paths(time) if log is not None else [])
+    return Arrivals(pmt, time, log.paths(pmt, time) if log is not None else [])
 
 
 class _Record:
@@ -192,29 +203,27 @@ class _Record:
     def __init__(self, p: _Photons, detector: Detector) -> None:
         self.delay = detector.n_scintillator / SPEED_OF_LIGHT
         self.points = [[(float(a), float(b))] for a, b in zip(p.x, p.y, strict=True)]
-        self.times, self.fate = [[0.0] for _ in range(len(p))], ["direct"] * len(p)
-        self.ends: dict[int, tuple[float, float]] = {}
+        self.times, self.corners = [[0.0] for _ in range(len(p))], [["emitted"] for _ in range(len(p))]
 
-    def step(
-        self, p: _Photons, mirrored: Tensor, scattered: Tensor, lost: Tensor, out: Tensor, end: tuple[Tensor, Tensor]
-    ) -> None:
-        """Add the point that every photon has reached, and what happened there."""
+    def step(self, p: _Photons, what: dict[str, Tensor]) -> None:
+        """Add the point that every photon has reached, and what happens there to the given rows of ``p``."""
         for i, a, b, path in zip(p.index.tolist(), p.x.tolist(), p.y.tolist(), p.path.tolist(), strict=True):
             self.points[i].append((a, b))
             self.times[i].append(path * self.delay)
-        for rows, fate in ((scattered, "scattered"), (mirrored, "reflected")):  # what happened first gives the name
+        for name, rows in what.items():
             for i in p.index[rows].tolist():
-                self.fate[i] = fate if self.fate[i] == "direct" else self.fate[i]
-        for i in p.index[lost].tolist():
-            self.fate[i] = "absorbed"
-        for i, a, b, dx, dy in zip(*(v.tolist() for v in (p.index[out], p.x[out], p.y[out], *end)), strict=True):
-            self.ends[i] = (a + dx, b + dy)
+                self.corners[i].append(name)
 
-    def paths(self, time: Tensor) -> list[Path]:
+    def arrive(self, index: Tensor, x: Tensor, y: Tensor) -> None:
+        """Add the point behind the water where some photons hit the ring of PMTs."""
+        for i, a, b in zip(index.tolist(), x.tolist(), y.tolist(), strict=True):
+            self.points[i].append((a, b))
+
+    def paths(self, pmt: Tensor, time: Tensor) -> list[Path]:
         """Return the finished paths."""
-        for i, point in self.ends.items():
-            self.points[i].append(point)
-            self.times[i].append(float(time[i]))
-        return [
-            Path(np.array(a), np.array(b), fate) for a, b, fate in zip(self.points, self.times, self.fate, strict=True)
-        ]
+        for i, corners in enumerate(self.corners):
+            if corners[-1] == "refracted":
+                corners.append("detected" if pmt[i] >= 0 else "absorbed")
+                self.times[i].append(float(time[i]))
+        parts = zip(self.points, self.times, self.corners, strict=True)
+        return [Path(np.array(points), np.array(times), tuple(corners)) for points, times, corners in parts]
