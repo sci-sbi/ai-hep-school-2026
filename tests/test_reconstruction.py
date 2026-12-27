@@ -14,7 +14,7 @@ def reconstruction(detector: Detector, events: Events) -> Reconstruction:
     return out
 
 
-def test_a_turned_event_gives_the_same_input(detector: Detector, events: Events):
+def test_a_rotated_event_gives_the_same_input(detector: Detector, events: Events):
     some = events[slice(0, 200)]
     rolled = Events(np.roll(some.charge, 5, axis=1), np.roll(some.first_hit, 5, axis=1))
     (a, steps_a), (b, steps_b) = network_input(some, detector), network_input(rolled, detector)
@@ -69,7 +69,7 @@ def test_real_events_cannot_train(detector: Detector, events: Events):
         LightMap(real, detector)
 
 
-def test_a_turned_event_has_the_same_density_at_its_truth(
+def test_a_rotated_event_has_the_same_density_at_its_truth(
     reconstruction: Reconstruction, detector: Detector, events: Events
 ):
     """The detector looks the same in every direction, so an event and its truth may be rotated by five PMTs."""
@@ -84,7 +84,7 @@ def light_map(detector: Detector, events: Events) -> LightMap:
     return LightMap(events, detector)
 
 
-def test_the_light_map_gives_the_mean_light(detector: Detector, light_map: LightMap):
+def test_the_light_map_gives_the_expected_charge(detector: Detector, light_map: LightMap):
     vertex = np.array([8.0, 3.0])
     many = simulate(np.repeat([[4.0, *vertex]], 2000, axis=0), detector, seed=21)
     expected = 4 * light_map.light(vertex)
@@ -92,7 +92,7 @@ def test_the_light_map_gives_the_mean_light(detector: Detector, light_map: Light
     assert many.charge.sum() / 2000 == pytest.approx(expected.sum(), rel=0.01)
 
 
-def test_the_flight_time_is_the_distance_over_the_speed(detector: Detector, light_map: LightMap):
+def test_the_time_of_flight_is_the_distance_over_the_speed(detector: Detector, light_map: LightMap):
     time = light_map.time_of_flight(np.array([0.0, 0.0]))
     assert time == pytest.approx(19.4 * 1.49 / 0.299792458)
 

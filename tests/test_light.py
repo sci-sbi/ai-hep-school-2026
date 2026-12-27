@@ -32,7 +32,7 @@ def test_the_reflection_follows_the_fresnel_formulas():
     assert cos_out.numpy() == pytest.approx(np.cos(b), rel=1e-6)
 
 
-def test_a_photon_is_bent_at_the_water():
+def test_a_photon_is_refracted_at_the_water():
     """Snell's law at the edge, for the photons that cross it at once: n1 sin(a) = n2 sin(b)."""
     clear = Detector(absorption_length=1e9, scattering_length=1e9)
     direct = [path.points for path in simulate_paths(12.0, 3.0, 300, clear, seed=9).paths if len(path.points) == 3]
@@ -65,7 +65,7 @@ def test_no_light_is_reflected_between_equal_media():
     torch.testing.assert_close(cos_out, torch.linspace(0.1, 1, 10))
 
 
-def test_light_from_the_center_arrives_after_the_straight_flight():
+def test_light_from_the_center_arrives_after_the_time_of_flight():
     """Without scattering every photon from the center flies along the radius."""
     clear = Detector(absorption_length=1e9, scattering_length=1e9, coverage=1.0)
     x = torch.zeros(20_000)
@@ -92,7 +92,7 @@ def test_the_trapped_fraction_of_the_light_is_the_geometric_one():
     assert (arrivals.pmt < 0).float().mean().item() == pytest.approx(trapped, abs=0.005)
 
 
-def test_paths_and_the_fast_way_give_the_same_light():
+def test_recorded_paths_and_the_fast_code_give_the_same_light():
     """The pictures follow every reflection, the simulation jumps over them. Both must see the same."""
     detector, n = Detector(), 40_000
     x = torch.full((n,), 16.8)
