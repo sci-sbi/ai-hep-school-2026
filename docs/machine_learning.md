@@ -104,7 +104,7 @@ q(E, x, y \mid \text{data}) = q(E \mid \text{data}) \; q(x \mid E, \text{data}) 
 ```
 
 Every factor is made by flows in one dimension. They see the data and the parameters before, so the answer holds all
-correlations. To draw a sample, draw $E$ first, then $x$ for this $E$, then $y$ for both.
+correlations. Such a chain is called an **autoregressive** flow. To draw a sample, draw $E$ first, then $x$ for this $E$, then $y$ for both.
 
 The energy stands first for a reason. The factor $q(E \mid \text{data})$ is the posterior of the energy alone, with all
 possible vertices taken into account. Block 3 uses it.

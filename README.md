@@ -35,7 +35,7 @@ planets, and outside of physics for neurons, epidemics and ice shelves. This pro
 | part | question | what you have at the end |
 |---|---|---|
 | Introduction | What does the detector measure, and how does a network learn? | a feeling for the light and for NPE, with three small simulators from different fields of physics |
-| 1. Reconstruction | Where was the event, and what was its energy? | the resolution of a classical fit and of NPE from the center to the edge |
+| 1. Reconstruction | Where was the event, and what was its energy? | the vertex error of a classical fit and of NPE from the center to the edge |
 | 2. Trust | Can you believe the posteriors? | the coverage, and a network that is trained for the real detector |
 | 3. Physics | What do the neutrinos say? | $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$ in three ways, and an answer to the question what NPE is good for |
 

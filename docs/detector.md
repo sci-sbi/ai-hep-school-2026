@@ -26,14 +26,14 @@ reaction needs an antineutrino with at least 1.8 MeV, so the prompt energies sta
 The light flies in all directions to the **photomultiplier tubes (PMTs)** around the detector. A PMT turns a photon into an
 electric pulse. Every PMT gives two numbers:
 
-- the **charge**, which is here simply the number of detected photons
+- the **charge**, which is here simply the number of detected photons (**photoelectrons**)
 - the **first hit time**, which is the time of the first detected photon
 
 These 128 numbers are all you get from one event. From them you reconstruct $E$, $x$ and $y$.
 
 <p align="center"><img src="img/detector/moving.gif" width="760" alt="Animation: the vertex of an event moves from the center to the edge of the detector. The charges of the PMTs close to it grow, and the first hit times spread between 10 and 180 ns"><br><em>The vertex of a 4 MeV event moves from the center to the edge. Left: the charges of the PMTs. Right: their first hit times. Every point is the typical value of 200 events.</em></p>
 
-**Our detector is a two-dimensional, JUNO-like detector.** The real [JUNO](https://arxiv.org/abs/2104.02565) is a sphere with
+**Our detector is a two-dimensional, JUNO-like detector.** [JUNO](https://arxiv.org/abs/2104.02565) is a sphere with
 20 000 tons of liquid scintillator in China. We take a disc with nearly the same radius, a water buffer around it, and 64
 PMTs. The disc is much easier to draw and to simulate, and it shows the same effects at the edge. It is a model for
 teaching, not the simulation of an experiment. We leave out:
@@ -72,26 +72,26 @@ radius. From the center to 15.5 m it grows by 10%, because the mean path through
 photons are absorbed. Beyond 15.8 m it drops again, because the path of the trapped photons is long. A similar drop is
 expected in large detectors such as JUNO ([2104.02565](https://arxiv.org/abs/2104.02565), Fig. 30).
 
-The edge is therefore hard for a reconstruction. Some PMTs get no direct light at all, their first hit comes late, and the
-charges change quickly with the radius. A simple formula for the light does not describe this well. A simulation does. The
-edge also matters: 20% of our detector lies beyond 15.8 m.
+The edge is therefore hard for a reconstruction. Some PMTs get no direct light at all, because the vertex lies in their
+**dark zone**. Their first hit comes late, and the charges change quickly with the radius. A simple formula for the light
+does not describe this well. A simulation does. The edge also matters: 20% of our detector lies beyond 15.8 m.
 
 ## Reactor antineutrinos and their oscillation
 
 The reactors emit fewer antineutrinos at higher energies, but the cross section of the inverse beta decay grows with the
-energy. The product of both is a broad spectrum with its maximum at 2.9 MeV.
+energy. The product of both is a broad spectrum. Its maximum is at a prompt energy of 2.9 MeV.
 
 A neutrino can change its **flavor** while it propagates. This is **neutrino oscillation**. An electron antineutrino may
 arrive as a muon or tau antineutrino, which cannot make a positron, and our detector does not see it. After 52.5 km only 31%
 of the events are left, and how many are left depends on the energy.
 
-<p align="center"><img src="img/detector/spectrum.png" width="760" alt="Two energy spectra: a broad peak without oscillation, and a much lower one with a broad minimum near 2.4 MeV and small fast oscillations"><br><em>Spectra of the prompt energy with sin²θ₁₂ = 0.307 and Δm²₂₁ = 7.53 × 10⁻⁵ eV², before the energy resolution. Both curves are divided by the maximum of the gray one.</em></p>
+<p align="center"><img src="img/detector/spectrum.png" width="760" alt="Two energy spectra: a broad peak without oscillation, and a much lower one with a broad dip near 2.4 MeV and small fast oscillations"><br><em>Spectra of the prompt energy with sin²θ₁₂ = 0.307 and Δm²₂₁ = 7.53 × 10⁻⁵ eV², before the energy resolution. Both curves are divided by the maximum of the gray one.</em></p>
 
-**Two parameters shape the broad minimum near 2.4 MeV.** The mixing angle, written as $\sin^2\theta_{12}$, sets how deep it
+**Two parameters shape the broad dip near 2.4 MeV.** The mixing angle, written as $\sin^2\theta_{12}$, sets how deep it
 is. The mass splitting $\Delta m^2_{21}$, which is the difference of two squared masses, sets at which energy it is. These are
 the solar oscillation parameters, and you measure them in this project.
 
-<p align="center"><img src="img/detector/oscillation.gif" width="760" alt="Animation: when sin squared theta 12 grows the minimum becomes deeper, and when delta m squared 21 grows the minimum moves to higher energies"><br><em>First the mixing changes, and then the mass splitting. The changes are much larger than the uncertainties of a recent measurement, 0.0087 and 0.12 × 10⁻⁵ eV² (<a href="https://arxiv.org/abs/2511.14593">2511.14593</a>).</em></p>
+<p align="center"><img src="img/detector/oscillation.gif" width="760" alt="Animation: when sin squared theta 12 grows the dip becomes deeper, and when delta m squared 21 grows the dip moves to higher energies"><br><em>First the mixing changes, and then the mass splitting. The changes are much larger than the uncertainties of a recent measurement, 0.0087 and 0.12 × 10⁻⁵ eV² (<a href="https://arxiv.org/abs/2511.14593">2511.14593</a>).</em></p>
 
 The **survival probability** is the probability that an electron antineutrino still has its flavor after the distance $L$,
 the **baseline**:
@@ -105,8 +105,8 @@ P = 1 - \cos^4\theta_{13} \, \sin^2 2\theta_{12} \, \sin^2\Delta_{21} - \sin^2 2
 ```
 
 - The first term after the 1 is the **slow oscillation**, driven by $\Delta m^2_{21}$. Its amplitude is $\sin^2 2\theta_{12}$, up
-  to a factor close to one. The minimum is where $\Delta_{21} = \pi/2$. With 52.5 km this happens at $E = 2.4$ MeV, where the
-  reactors give many events.
+  to a factor close to one. The survival probability is lowest where $\Delta_{21} = \pi/2$, which is the first **oscillation
+  maximum**. With 52.5 km this happens at $E = 2.4$ MeV, where the reactors give many events.
 - The second term is the **fast oscillation**, driven by $\Delta m^2_{31}$. Its amplitude is small because $\theta_{13}$ is small.
   The mass splitting $\Delta m^2_{31}$ is about 34 times larger than $\Delta m^2_{21}$, so this oscillation is much faster. We
   keep $\theta_{13}$ and $\Delta m^2_{31}$ fixed.
@@ -118,7 +118,7 @@ The formula holds in vacuum. Experiments with such a baseline also include the s
 Rock, steel, glass and the vessel contain small amounts of **natural radioactivity**. The gamma rays enter the scintillator
 and deposit energy too. Most of them stop soon, so **the external background grows toward the edge**. The gamma rays have
 fixed energies. Our background has two strong lines, at 1.46 MeV from potassium (⁴⁰K) and at 2.61 MeV from thallium (²⁰⁸Tl).
-Both lie below 3 MeV, where the minimum of the slow oscillation is.
+Both lie below 3 MeV, where the dip is.
 
 <p align="center"><img src="img/detector/background.png" width="760" alt="Left: energies of the background with two lines, and of the antineutrinos. Right: radii of the background, which is concentrated at the edge, and of the antineutrinos, with a line at 16.5 m"><br><em>Background and antineutrinos in our project. Left: deposited energies. Right: radii of the vertices. Each curve has the area 1.</em></p>
 

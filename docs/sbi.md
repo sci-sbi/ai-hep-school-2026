@@ -8,7 +8,7 @@ expect in a real experiment.
 ## The idea
 
 A **simulator** is a program that takes parameters and returns data. The parameters can be the masses of two black holes or
-the energy of a neutrino event. The data can be a waveform or the charges of all photosensors. Random processes happen in
+the energy of a neutrino event. The data can be a waveform or the charges of all photomultiplier tubes (PMTs). Random processes happen in
 between, and the program draws each of them. You can run it as often as you like. But to compute the **likelihood** of one
 observation, you would have to integrate over all random histories that lead to it. For most simulators nobody can do this.
 
@@ -52,15 +52,15 @@ directly. The color shows which kind of SBI the real analysis uses: blue for NPE
 
 ### Neutrinos in the ice
 
-IceCube looks for the places in the sky from which neutrinos come. The simulated data are the light in thousands of optical
-sensors deep in the ice. The parameters are the two angles of the direction. In a
+IceCube looks for the places in the sky from which neutrinos come. The simulated data are the Cherenkov light in thousands
+of optical modules deep in the ice. The parameters are the two angles of the direction. In a
 [recent analysis](https://arxiv.org/abs/2604.19846) NPE answers with a region on the sky of any shape. A scan of the whole
 sky takes seconds instead of hours. The direction is also more precise than with the likelihood methods used before.
 
 <p align="center">
-  <img src="img/sbi/sky.png" width="760" alt="Left: strings of optical sensors with the light of a neutrino, colored by the arrival time. Right: a curved region on a map of the sky with the true direction inside">
+  <img src="img/sbi/sky.png" width="760" alt="Left: strings of optical modules with the light of a neutrino event, colored by the arrival time. Right: a curved region on a map of the sky with the true direction inside">
   <br>
-  <em>Toy example. Left: three strings of optical sensors. A larger circle means more light. Right: the direction of the neutrino, with a
+  <em>Toy example. Left: three strings of optical modules. A larger circle means more light. Right: the direction of the neutrino, with a
   curved region that no single error bar can describe.</em>
 </p>
 
@@ -72,7 +72,7 @@ months for one event. A [network trained with NPE](https://arxiv.org/abs/2106.12
 events it agrees closely with the standard method.
 
 <p align="center">
-  <img src="img/sbi/gravitational_wave.png" width="760" alt="Left: a wave that becomes faster and stronger, in noise. Right: a curved region in the plane of distance and inclination">
+  <img src="img/sbi/gravitational_wave.png" width="760" alt="Left: a signal whose frequency and amplitude grow, in noise. Right: a curved region in the plane of distance and inclination">
   <br>
   <em>Toy example. Left: the signal in one of two detectors. Right: a distant source that is seen face-on looks similar to a
   closer one that is inclined, so the two parameters are correlated.</em>
@@ -154,14 +154,14 @@ snow collects on it, from radar pictures of its layers.
 The detector of this project is a toy. A real one adds much that makes the likelihood hard to write. In a detector such as
 [JUNO](https://arxiv.org/abs/2511.14593) every PMT has its own efficiency, and different types of PMTs measure the time with
 different precision. On average a large PMT also gives more than 20,000 pulses per second without any light, the **dark
-noise**. Bad PMTs are left out of the analysis. The type of the particle changes the light as well. A classical
-reconstruction parameterizes the most important of these effects and averages over the rest. NPE can take the charges and
-times of all PMTs and learn the rest from the simulation.
+noise**. PMTs that do not work well are excluded from the analysis. The type of the particle changes the light as well. A
+classical reconstruction parameterizes the most important of these effects and averages over the rest. NPE can take the
+charges and times of all PMTs and learn the rest from the simulation.
 
 **What one may expect.** These are expectations, not results, unless a link is given.
 
 - **An uncertainty for every event**, with its true shape, as in [IceCube](https://arxiv.org/abs/2604.19846).
-- **More than energy and vertex.** The type of the particle, or a second event at the same time, are further parameters.
+- **More than energy and vertex.** The type of the particle, or a second event at the same time (**pile-up**), are further parameters.
 - **Speed.** The effort is in the simulation and the training. Afterwards the same posteriors can serve many analyses.
 - **Events near the edge.** Analyses often use only the events in a fiducial volume, away from the external background and
   from the complicated light near the edge. In a large detector [about 80%](https://arxiv.org/abs/2511.14593) of the reactor
@@ -170,17 +170,18 @@ times of all PMTs and learn the rest from the simulation.
 - **Rare signals**, where every event counts.
 
 A better reconstruction can pay off without any network. [Super-Kamiokande](https://arxiv.org/abs/1901.03230) replaced its
-reconstruction by a maximum likelihood fit that uses more of the light. The analysis could then use a volume that is 32%
-larger, and the sensitivity to the neutrino mass ordering increased.
+reconstruction by a maximum likelihood fit that uses more of the light. The analysis could then use a fiducial volume that is
+32% larger, and the sensitivity to the neutrino mass ordering increased.
 
 **Where to expect little.** No method can find information that the light does not carry. In a detector
 [designed](https://arxiv.org/abs/2104.02565) for an energy resolution of 3.0% at 1 MeV, the statistics of the detected photons
 alone gives 2.7%. A network can only improve the small rest.
 
 **The risks.** NPE believes its simulation. If the real detector is different, the posterior can be
-[wrong and still look precise](https://arxiv.org/abs/2508.12939). Small errors of the network matter too. An error that is
-invisible in one event adds up when an analysis combines thousands. Calibration data and checks of the coverage are therefore a
-part of the method, not an extra. The second block of the project is about these checks.
+[wrong and still look precise](https://arxiv.org/abs/2508.12939). This is called **model misspecification**. Small errors of
+the network matter too. An error that is invisible in one event adds up when an analysis combines thousands. Calibration data
+and checks of the coverage are therefore a part of the method, not an extra. The second block of the project is about these
+checks.
 
 ## Software
 
