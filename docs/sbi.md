@@ -91,14 +91,11 @@ in a fraction of a second. In tests with simulated data the bias is close to zer
 statistics.
 
 <p align="center">
-  <img src="img/sbi/tuning_spectra.png" width="760" alt="Spectra of five calibration sources on a logarithmic scale, with the dashed curves of two networks on top">
+  <img src="img/sbi/tuning.png" width="760" alt="Left: spectrum of calibration data, which agrees with the simulation after the tuning but not before it. Right: narrow, tilted posterior region of two parameters around the true values">
   <br>
-  <img src="img/sbi/tuning_posterior.png" width="760" alt="Two corner plots with the posterior of three parameters, one for each network, around the green lines of the true values">
-  <br>
-  <em>Two figures of <a href="https://doi.org/10.1038/s42005-026-02499-6">this paper</a>
-  (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>). Top: the simulated spectra of five
-  sources, and the densities that the networks learned (dashed). Bottom: the posterior of the three parameters for both
-  networks. The green lines are the true values.</em>
+  <em>Tuning with one of the <a href="https://github.com/sci-sbi/NeuroMCT">public networks</a> of this study. Left: simulated
+  calibration data of an <sup>241</sup>Am-<sup>13</sup>C neutron source, compared with the simulation before and after the tuning.
+  Right: posterior of two of the three parameters, obtained from all five sources. The star marks the true values.</em>
 </p>
 
 ### The off-shell Higgs boson

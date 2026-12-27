@@ -79,11 +79,11 @@ published results.
 <details name="sbi">
 <summary><b>Which parameters tune this simulation to data?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/tuning_posterior.png" width="760" alt="Two corner plots with the posterior of three parameters, one for each network, around the green lines of the true values">
+  <img src="docs/img/sbi/tuning.png" width="760" alt="Left: spectrum of calibration data, which agrees with the simulation after the tuning but not before it. Right: narrow, tilted posterior region of two parameters around the true values">
   <br>
-  <em>The posterior of three parameters of a detector simulation, a figure of
-  <a href="https://doi.org/10.1038/s42005-026-02499-6">this paper</a> (<a href="https://arxiv.org/abs/2507.23297">arXiv</a>,
-  <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>).</em>
+  <em>Tuning of a detector simulation with the public network of <a href="https://doi.org/10.1038/s42005-026-02499-6">this
+  publication</a> (<a href="https://arxiv.org/abs/2507.23297">arXiv</a>). Left: simulated calibration data of a neutron source,
+  compared with the simulation before and after the tuning. Right: posterior of Birks' coefficient and the light yield.</em>
 </p>
 </details>
 <details name="sbi">
@@ -175,6 +175,5 @@ things that a real detector has. [What is in it and what is not](docs/detector.m
 
 ## License
 
-[MIT](LICENSE). If you use this material, please cite it as described in [CITATION.cff](CITATION.cff). Pictures with data or
-results of other groups name their sources. The two figures of the tuning example are under
-[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+The code and the texts are released under the [MIT license](LICENSE). If you use this material, please cite it as described in
+[CITATION.cff](CITATION.cff). The sources of the figures that show data or results of other groups are given in the captions.
