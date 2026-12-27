@@ -49,10 +49,12 @@ published results.
 <details name="sbi">
 <summary><b>How strong is the off-shell Higgs boson signal?</b></summary>
 <p align="center">
-  <img src="docs/img/sbi/higgs.png" width="760" alt="Two scans of the signal strength, expected and with the data. In both the curve from the density ratios is narrower than the one from the histogram">
+  <img src="docs/img/sbi/higgs.png" width="760" alt="Two likelihood scans of the signal strength, expected and observed. In both panels, the curve of the density ratios is narrower than that of the histogram">
   <br>
-  <em>The scan by ATLAS from its <a href="https://doi.org/10.17182/hepdata.156805">public tables</a>. SBI (violet) gives a narrower
-  scan than the earlier histogram.</em>
+  <em>Likelihood scan of the off-shell signal strength, based on the
+  <a href="https://doi.org/10.17182/hepdata.156805">public tables</a> of ATLAS. Left: result expected in the Standard Model, i.e.,
+  for a dataset that is equal to its prediction. Right: result observed with the measured data. In both cases, SBI constrains the
+  signal strength more precisely than the previous analysis with a histogram.</em>
 </p>
 </details>
 <details name="sbi">

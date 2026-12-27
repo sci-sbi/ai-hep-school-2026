@@ -111,11 +111,14 @@ histogram. With the same collision data, the [expected significance](https://doi
 ([arXiv](https://arxiv.org/abs/2412.01548)) in this channel grew from 0.5σ to 1.3σ.
 
 <p align="center">
-  <img src="img/sbi/higgs.png" width="760" alt="Two scans of the signal strength, expected and with the data. In both the curve from the density ratios is narrower than the one from the histogram">
+  <img src="img/sbi/higgs.png" width="760" alt="Two likelihood scans of the signal strength, expected and observed. In both panels, the curve of the density ratios is narrower than that of the histogram">
   <br>
-  <em>The scan of the signal strength from the <a href="https://doi.org/10.17182/hepdata.156805">public tables</a> of ATLAS. Left:
-  expected. Right: with the data. The scan from the density ratios is narrower than the earlier one from a histogram. ATLAS
-  takes the limits at 68% and 95% from simulated experiments (Neyman construction).</em>
+  <em>Likelihood scan of the signal strength, based on the <a href="https://doi.org/10.17182/hepdata.156805">public tables</a> of
+  ATLAS, where a narrower curve corresponds to a more precise measurement. Left: result expected in the Standard Model, i.e., for
+  a dataset that is equal to its prediction. This result shows the sensitivity of the analysis. Right: result observed with the
+  measured data. In both cases, the analysis with density ratios is more
+  precise than the previous one with a histogram. Note that ATLAS does not derive the confidence intervals from the usual thresholds
+  of these curves, but from simulated experiments (Neyman construction).</em>
 </p>
 
 ### Galaxies
