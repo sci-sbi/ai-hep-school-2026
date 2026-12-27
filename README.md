@@ -145,13 +145,6 @@ study the detector while the other half becomes familiar with NPE. In the first 
 different number of events. The notebooks provide the tools and the figures, and you implement the physics in a few lines of
 code at a time.
 
-### Presentation
-
-At the end of the week, each team presents its results in a talk of 15 minutes. The talk should show one reconstructed event
-with its posterior, the tests of the posteriors with simulated events and calibration data, and the measured oscillation
-parameters. We suggest closing with an outlook on your own research, i.e., a problem that could be addressed with SBI, the data
-that would have to be simulated, and the parameters of interest.
-
 ## Getting started
 
 The project requires Python 3.10 or newer and runs on a laptop without a graphics card. Instructions for Windows and solutions
