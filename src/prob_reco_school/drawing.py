@@ -1,4 +1,4 @@
-"""Pictures of the detector with its sensors, of the ways of photons and of posterior regions."""
+"""Pictures of the detector with its PMTs, of the paths of photons and of posterior regions."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def draw_detector(
     bar: bool = True,
     brightest: float | None = None,
 ) -> None:
-    """Draw the scintillator, the water and the ring of sensors.
+    """Draw the scintillator, the water and the ring of PMTs.
 
     Parameters
     ----------
@@ -46,30 +46,30 @@ def draw_detector(
     detector
         The detector (default: ``Detector()``).
     charge
-        Photons in every sensor of one event, shape ``[n_sensors]``. They color the sensors.
+        Charge of every PMT in one event, shape ``[n_pmts]``. It colors the PMTs.
     bar
         Add a color bar for the charges.
     brightest
         The charge with the brightest color (default: the largest charge of the event). Set it to compare events.
     """
     detector = detector or Detector()
-    ax.add_patch(Circle((0, 0), detector.wall, fc=WATER, ec="none", zorder=0))
+    ax.add_patch(Circle((0, 0), detector.pmt_radius, fc=WATER, ec="none", zorder=0))
     ax.add_patch(Circle((0, 0), detector.radius, fc=SCINTILLATOR, ec=OUTLINE, lw=1.6, zorder=1))
     if brightest is None:
         brightest = 1 if charge is None else max(1, charge.max())
     scale = Normalize(0, brightest)
-    thick, half = 0.055 * detector.wall, np.degrees(detector.half_width)
+    thick, half = 0.055 * detector.pmt_radius, np.degrees(detector.half_width)
     for i, angle in enumerate(np.degrees(detector.angles)):
         color = CHARGE_MAP(scale(charge[i])) if charge is not None else "dimgray"
-        sensor = Wedge(
-            (0, 0), detector.wall + thick, angle - half, angle + half, width=thick, fc=color, ec="white", lw=0.4
+        pmt = Wedge(
+            (0, 0), detector.pmt_radius + thick, angle - half, angle + half, width=thick, fc=color, ec="white", lw=0.4
         )
-        ax.add_patch(sensor)
+        ax.add_patch(pmt)
     if charge is not None and bar:
         ax.figure.colorbar(
-            ScalarMappable(scale, CHARGE_MAP), ax=ax, label="Photons in the sensor", fraction=0.046, pad=0.03
+            ScalarMappable(scale, CHARGE_MAP), ax=ax, label="Charge [detected photons]", fraction=0.046, pad=0.03
         )
-    side = 1.1 * detector.wall
+    side = 1.1 * detector.pmt_radius
     ax.set(xlim=(-side, side), ylim=(-side, side), xlabel="$x$ [m]", ylabel="$y$ [m]", aspect="equal")
 
 
@@ -86,12 +86,12 @@ def draw_truth(ax: Any, x: float, y: float, **marker: Any) -> None:
 
 
 def draw_paths(ax: Any, paths: Sequence[Path], legend: bool = True) -> None:
-    """Draw the ways of photons, colored by what happened to them."""
+    """Draw the paths of photons, colored by what happened to them."""
     for path in paths:
         ax.plot(*path.points.T, color=PATH_COLORS[path.fate], lw=0.8, alpha=0.8, zorder=3)
     if legend:
         names = {
-            "direct": "Straight",
+            "direct": "Direct",
             "reflected": "Totally reflected",
             "scattered": "Scattered",
             "absorbed": "Absorbed",

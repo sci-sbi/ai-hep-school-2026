@@ -12,7 +12,7 @@ the book explains every idea with pictures before the formulas. For this week:
 | 2 Supervised learning, 3 Shallow neural networks | what a network is |
 | 5 Loss functions | why a loss is a negative log likelihood, and how a network answers with a distribution |
 | 6 Fitting models | how the training works |
-| 8 Measuring performance | overfitting, and what more examples change |
+| 8 Measuring performance | overfitting, and what more training data change |
 | 16 Normalizing flows, sections 16.1 to 16.3 | how a network describes a density of any shape |
 
 - Particle Data Group, [Machine Learning](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-machine-learning.pdf), Review of Particle
@@ -52,12 +52,12 @@ is the analysis that the third block imitates, with 59.1 days of data.
 ## Reconstruction in JUNO
 
 **Main:** Z. Qian et al., [Vertex and Energy Reconstruction in JUNO with Machine Learning Methods](https://arxiv.org/abs/2101.04839), 2021. It
-compares several kinds of networks for the same task as in the first block. They answer with one value for the energy and the place, not with a posterior.
+compares several types of networks for a task like the one of the first block. They answer with one value for the energy and the vertex, not with a posterior.
 
 - Q. Liu et al., [A vertex reconstruction algorithm in the central detector of JUNO](https://arxiv.org/abs/1803.09394), 2018. The classical
-  way: a maximum likelihood fit of the times, with the optics of the scintillator, refraction and total reflection included.
+  approach: a maximum likelihood fit of the hit times, with the optics of the scintillator, refraction and total reflection.
 - A. Gavrikov, Y. Malyshkin and F. Ratnikov, [Energy reconstruction for large liquid scintillator detectors with machine learning
-  techniques](https://arxiv.org/abs/2206.09040), 2022. It shows which summaries of the light carry the energy.
+  techniques](https://arxiv.org/abs/2206.09040), 2022. It shows which summaries of the charges and times carry the energy.
 
 ## Oscillations and statistics
 

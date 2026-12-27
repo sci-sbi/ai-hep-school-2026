@@ -15,21 +15,21 @@ p(\theta \mid x) = \frac{p(x \mid \theta)\, \pi(\theta)}{p(x)}
 ```
 
 The **prior** $\pi(\theta)$ is what you know before the measurement. In simulation-based inference it is also the
-distribution from which you draw the parameters of the simulated examples.
+distribution from which you draw the parameters of the simulated events.
 
-If the prior is flat, the posterior has the shape of the likelihood. This is the case for our flashes. Their simulated
-energies are uniform between 0.8 and 9 MeV, and their places are uniform in the scintillator.
+If the prior is flat, the posterior has the shape of the likelihood. This is the case for our training events. Their
+energies are uniform between 0.8 and 9 MeV, and their vertices are uniform in the scintillator.
 
 ## From one event to many
 
-An analysis has thousands of events. Every event $i$ is antineutrino or background, and nobody knows which. With $N_s$
-antineutrinos and $N_b$ background events the likelihood of all events is
+An analysis has thousands of events. Every event $i$ is signal or background, and nobody knows which. With $N_s$ signal events
+and $N_b$ background events the likelihood of all events is
 
 ```math
 -2 \ln L = 2 (N_s + N_b) - 2 \sum_i \ln \left[ N_s\, p_s(x_i) + N_b\, p_b(x_i) \right]
 ```
 
-Here $p_s$ and $p_b$ are the densities of one event for both kinds. The first term comes from the Poisson fluctuation of
+Here $p_s$ and $p_b$ are the probability densities of a signal and of a background event. The first term comes from the Poisson fluctuation of
 the total number. This is called the **extended unbinned likelihood**. A histogram does the same with counts in bins. A
 histogram with very small bins and no cut gives the same result.
 
@@ -40,19 +40,19 @@ density of every event.
 
 ## The density of one event
 
-What is $p_s(x_i)$ for the light $x_i$ of one flash? The light does not tell the energy exactly, so all true energies
+What is $p_s(x_i)$ for the charges and times $x_i$ of one event? They do not tell the energy exactly, so all true energies
 contribute:
 
 ```math
 p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int q_i(E)\, \frac{p_s(E)}{\pi(E)}\, dE
 ```
 
-The second form uses Bayes' theorem. The posterior $q_i(E)$ of the event stands where the likelihood of its light was. The
-constant in front is the same for antineutrinos and background, so it drops out of the fit.
+The second form uses Bayes' theorem. The posterior $q_i(E)$ of the event stands where the likelihood of the event was. The
+constant in front is the same for signal and background, so it drops out of the fit.
 
-This is the whole formula for the antineutrinos, because their places are uniform, as in the training. The background prefers
-the edge. Its density has one more factor in the integral: how much more likely the background is at a place, averaged over
-the posterior of the place.
+This is the whole formula for the antineutrinos, because their vertices are uniform, as in the training. The background is
+concentrated at the edge. Its density has one more factor in the integral: how much more likely a background event is at a
+vertex than an antineutrino event, averaged over the posterior of the vertex.
 
 <p align="center">
   <img src="img/statistics/one_event.gif" width="760" alt="Animation: the spectrum of the antineutrinos changes with the mass difference, and the densities of two events with narrow posteriors follow it, one grows while the other one falls">
@@ -70,29 +70,29 @@ about all black holes from the posteriors of single gravitational waves
 ## Coverage
 
 <p align="center">
-  <img src="img/statistics/coverage.gif" width="760" alt="Animation: the 68% intervals of the energy appear for one simulated flash after another, blue if they hold the true energy and red if they miss it, and the fraction that holds it settles near 68%">
+  <img src="img/statistics/coverage.gif" width="760" alt="Animation: the 68% intervals of the energy appear for one simulated event after another, blue if they hold the true energy and red if they miss it, and the fraction that holds it settles near 68%">
   <br>
-  <em>Left: the 68% interval of the energy for one simulated flash after another, minus the true energy. A blue interval
+  <em>Left: the 68% interval of the energy for one simulated event after another, minus the true energy. A blue interval
   holds the truth, a red one misses it. About one third must miss it. Right: the fraction of blue intervals so far.</em>
 </p>
 
 A posterior makes a claim: "with 68% probability the energy lies in this interval". For simulated events you know the
 truth, so you can count how often the claim is right. This fraction is the **coverage**.
 
-- Coverage equal to the claim: the posterior is honest.
+- Coverage equal to the claim: the posterior is **calibrated**.
 - Coverage below the claim: the posterior is too narrow. It is **overconfident**.
-- Coverage above the claim: the posterior is too wide. It wastes information, but it does not mislead.
+- Coverage above the claim: the posterior is too wide. It is **conservative**: it wastes information, but it does not mislead.
 
 <p align="center">
-  <img src="img/statistics/widths.gif" width="760" alt="Animation: a posterior becomes narrower and wider than the right one, and the curve of the coverage against the claimed probability falls below the diagonal and rises above it">
+  <img src="img/statistics/widths.gif" width="760" alt="Animation: a posterior becomes narrower and wider than the correct one, and the curve of the coverage against the claimed probability falls below the diagonal and rises above it">
   <br>
-  <em>Left: a posterior that is too narrow, right or too wide. Right: how often its intervals hold the truth, for every
+  <em>Left: a posterior that is too narrow, correct or too wide. Right: how often its intervals hold the truth, for every
   claimed probability.</em>
 </p>
 
-With $N$ events the coverage scatters by $\sqrt{p (1 - p) / N}$. For 68% and 1000 events this is 1.5%.
+With $N$ events the statistical uncertainty of the coverage is $\sqrt{p (1 - p) / N}$. For 68% and 1000 events this is 1.5%.
 
-A good coverage on simulated events tells that the widths are honest on average. Two things it does not tell:
+A good coverage on simulated events tells that the widths are correct on average. Two things it does not tell:
 
 - **How much the network has learned.** An answer that is always the prior has a perfect coverage and says nothing about the
   event. The loss tells the difference.

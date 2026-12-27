@@ -34,13 +34,13 @@ def test_the_reflection_follows_the_fresnel_formulas():
 
 def test_a_photon_is_bent_at_the_water():
     """Snell's law at the edge, for the photons that cross it at once: n1 sin(a) = n2 sin(b)."""
-    clear = Detector(absorption=1e9, scattering=1e9)
-    ways = [path.points for path in simulate_paths(12.0, 3.0, 300, clear, seed=9).paths if len(path.points) == 3]
-    start, edge, wall = np.stack(ways, axis=1)
+    clear = Detector(absorption_length=1e9, scattering_length=1e9)
+    direct = [path.points for path in simulate_paths(12.0, 3.0, 300, clear, seed=9).paths if len(path.points) == 3]
+    start, edge, pmt = np.stack(direct, axis=1)
     normal = edge / np.hypot(*edge.T)[:, None]
-    before, behind = (way / np.hypot(*way.T)[:, None] for way in (edge - start, wall - edge))
-    sines = [way[:, 0] * normal[:, 1] - way[:, 1] * normal[:, 0] for way in (before, behind)]
-    assert len(ways) > 200
+    before, behind = (step / np.hypot(*step.T)[:, None] for step in (edge - start, pmt - edge))
+    sines = [step[:, 0] * normal[:, 1] - step[:, 1] * normal[:, 0] for step in (before, behind)]
+    assert len(direct) > 200
     np.testing.assert_allclose(1.49 * sines[0], 1.33 * sines[1], atol=1e-4)
 
 
@@ -67,27 +67,29 @@ def test_no_light_is_reflected_between_equal_media():
 
 def test_light_from_the_center_arrives_after_the_straight_flight():
     """Without scattering every photon from the center flies along the radius."""
-    clear = Detector(absorption=1e9, scattering=1e9, coverage=1.0)
+    clear = Detector(absorption_length=1e9, scattering_length=1e9, coverage=1.0)
     x = torch.zeros(20_000)
     arrivals = follow(x, x, clear, generator(1))
     direct = arrivals.time[arrivals.time < 1.01 * arrivals.time.min()]
-    expected = (clear.radius * clear.n_scintillator + (clear.wall - clear.radius) * clear.n_water) / SPEED_OF_LIGHT
+    expected = (
+        clear.radius * clear.n_scintillator + (clear.pmt_radius - clear.radius) * clear.n_water
+    ) / SPEED_OF_LIGHT
     assert direct.median().item() == pytest.approx(expected, rel=1e-5)
-    assert (arrivals.sensor >= 0).all()  # a ring without gaps and a clear scintillator lose nothing
+    assert (arrivals.pmt >= 0).all()  # a ring without gaps and a clear scintillator lose nothing
     assert len(direct) / len(x) == pytest.approx(1 - ((1.49 - 1.33) / 2.82) ** 2, abs=3e-3)
 
 
 def test_the_trapped_fraction_of_the_light_is_the_geometric_one():
-    """A flash at radius r sends light to the edge at the angle arcsin(r sin(a) / R).
+    """From a vertex at the radius r the light meets the edge at the angle arcsin(r sin(a) / R).
 
     In a clear detector the light beyond the critical angle goes around forever, so it never arrives.
     """
-    clear = Detector(absorption=1e9, scattering=1e12, coverage=1.0)
+    clear = Detector(absorption_length=1e9, scattering_length=1e12, coverage=1.0)
     r = 16.8
     x = torch.full((100_000,), r)
     arrivals = follow(x, torch.zeros_like(x), clear, generator(2))
     trapped = 1 - 2 / math.pi * math.asin(clear.reflection_radius / r)
-    assert (arrivals.sensor < 0).float().mean().item() == pytest.approx(trapped, abs=0.005)
+    assert (arrivals.pmt < 0).float().mean().item() == pytest.approx(trapped, abs=0.005)
 
 
 def test_paths_and_the_fast_way_give_the_same_light():
@@ -95,26 +97,25 @@ def test_paths_and_the_fast_way_give_the_same_light():
     detector, n = Detector(), 40_000
     x = torch.full((n,), 16.8)
     fast, slow = (follow(x, torch.zeros(n), detector, generator(s), record=r) for s, r in ((3, False), (4, True)))
-    seen = [(a.sensor >= 0).float().mean().item() for a in (fast, slow)]
-    late = [a.time[a.sensor >= 0].mean().item() for a in (fast, slow)]
+    seen = [(a.pmt >= 0).float().mean().item() for a in (fast, slow)]
+    late = [a.time[a.pmt >= 0].mean().item() for a in (fast, slow)]
     assert seen[0] == pytest.approx(seen[1], abs=4 * math.sqrt(0.5 / n))
     assert late[0] == pytest.approx(late[1], rel=0.03)
 
 
-def test_paths_start_at_the_flash_and_end_at_the_wall():
+def test_paths_start_at_the_vertex_and_end_at_the_pmts():
     detector = Detector()
     for path in simulate_paths(10, -5, 50, detector, seed=5).paths:
         assert path.points[0] == pytest.approx([10, -5])
         assert np.all(np.diff(path.times) >= 0)
         if path.fate != "absorbed":
-            assert np.hypot(*path.points[-1]) == pytest.approx(detector.wall, rel=1e-4)
+            assert np.hypot(*path.points[-1]) == pytest.approx(detector.pmt_radius, rel=1e-4)
 
 
-def test_the_light_per_mev_falls_where_total_reflection_starts():
+def test_the_light_yield_falls_where_total_reflection_starts():
     """The detector collects most light just inside the reflection radius (as in the figure of the introduction)."""
-    places = [0, 15.5, 17.5]
-    flashes = np.repeat([[2.0, r, 0.0] for r in places], 1000, axis=0)
-    light = simulate(flashes, seed=6).charge.sum(axis=1).reshape(3, 1000).mean(axis=1) / 2
+    vertices = np.repeat([[2.0, r, 0.0] for r in (0, 15.5, 17.5)], 1000, axis=0)
+    light = simulate(vertices, seed=6).charge.sum(axis=1).reshape(3, 1000).mean(axis=1) / 2
     assert light[1] > 1.05 * light[0]
     assert light[1] > 1.05 * light[2]
 

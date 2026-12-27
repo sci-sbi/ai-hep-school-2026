@@ -34,7 +34,7 @@ def test_the_contours_of_a_region_hold_their_probabilities(rng: np.random.Genera
     assert area == pytest.approx(expected, rel=0.06)
 
 
-def test_the_sensor_with_the_most_light_is_the_brightest(ax: Any):
+def test_the_pmt_with_the_largest_charge_is_the_brightest(ax: Any):
     charge = np.arange(64)[::-1]
     draw_detector(ax, charge=charge)
     green = [patch.get_facecolor()[1] for patch in ax.patches if isinstance(patch, Wedge)]
@@ -42,11 +42,11 @@ def test_the_sensor_with_the_most_light_is_the_brightest(ax: Any):
     assert np.all(np.diff(green) <= 0)
 
 
-def test_every_photon_is_drawn_and_every_kind_has_a_name(ax: Any):
+def test_every_path_is_drawn_and_every_type_has_a_name(ax: Any):
     draw_paths(ax, simulate_paths(16.8, 0.0, 200, seed=1).paths)
     assert len(ax.lines) == 200
     names = [text.get_text() for text in ax.get_legend().get_texts()]
-    assert names == ["Straight", "Totally reflected", "Scattered", "Absorbed"]
+    assert names == ["Direct", "Totally reflected", "Scattered", "Absorbed"]
 
 
 def test_a_posterior_is_drawn_with_its_truth_and_the_edge(ax: Any, rng: np.random.Generator):

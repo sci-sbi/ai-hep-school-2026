@@ -8,9 +8,9 @@ import pytest
 SOURCE = Path(__file__).resolve().parents[1] / "src" / "prob_reco_school"
 LAYERS = [
     {"detector", "events", "priors", "spline", "style"},  # sizes, records and rules that stand alone
-    {"light", "neutrinos"},  # physics: the ways of photons, and where the flashes come from
+    {"light", "neutrinos"},  # physics: the paths of the photons, and where the events come from
     {"classical", "drawing", "npe", "simulation"},  # tools: each one answers one question
-    {"reconstruction"},  # NPE for the flashes of the detector
+    {"reconstruction"},  # NPE for the events of the detector
 ]
 LAYER = {name: i for i, names in enumerate(LAYERS) for name in names}
 

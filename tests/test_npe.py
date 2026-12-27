@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import torch
 
-from prob_reco_school import NPE, Box, FlashPrior
+from prob_reco_school import NPE, Box, EventPrior
 from prob_reco_school.spline import n_spline_parameters, spline, spline_inverse
 
 
@@ -33,7 +33,7 @@ def test_the_slope_of_a_spline_is_its_derivative():
     torch.testing.assert_close(torch.log(derivative), log_slope)
 
 
-@pytest.mark.parametrize("prior", [Box(a=(-1, 2), b=(0, 10)), FlashPrior(17.7)])
+@pytest.mark.parametrize("prior", [Box(a=(-1, 2), b=(0, 10)), EventPrior(17.7)])
 def test_the_free_coordinates_of_a_prior_can_be_undone(prior):
     theta = torch.as_tensor(prior.sample(1000, seed=1))
     u, log_det = prior.to_free(theta)
@@ -80,7 +80,7 @@ def test_the_density_belongs_to_the_samples(gaussian_npe):
 
 
 def test_training_keeps_the_best_weights():
-    """With 60 noisy pairs the network learns them by heart: the best epoch lies long before the last one."""
+    """The network memorizes 60 noisy pairs: the best epoch lies long before the last one."""
     prior, rng = Box(a=(0, 1)), np.random.default_rng(4)
     theta = prior.sample(120, seed=5)
     x = theta + rng.normal(0, 0.3, theta.shape)

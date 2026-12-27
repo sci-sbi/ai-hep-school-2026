@@ -1,8 +1,8 @@
-"""The photons of a flash on their way to the sensors.
+"""The scintillation photons on their paths from the vertex to the PMTs.
 
 A photon flies straight until it is scattered, absorbed or at the edge of the scintillator. At the edge it is reflected
 or refracted into the water (Snell's law and the Fresnel formulas for unpolarized light). Behind the water it hits a
-sensor or the black wall between two sensors.
+PMT or the black gap between two PMTs.
 """
 
 from __future__ import annotations
@@ -22,9 +22,9 @@ MAX_STEPS = 1000  #: a photon needs a few steps; this limit only stops a loop th
 
 @dataclass(frozen=True)
 class Path:
-    """The way of one photon, for pictures."""
+    """The path of one photon, for pictures."""
 
-    points: np.ndarray  #: corners of the way [m], shape ``[n, 2]``
+    points: np.ndarray  #: corners of the path [m], shape ``[n, 2]``
     times: np.ndarray  #: time at every corner after the emission [ns]
     fate: str  #: ``"absorbed"``, or what happened first: ``"direct"`` (nothing), ``"reflected"`` or ``"scattered"``
 
@@ -33,13 +33,13 @@ class Path:
 class Arrivals:
     """Where and when the photons arrive: one entry per photon."""
 
-    sensor: Tensor  #: number of the sensor, -1 for a photon that no sensor sees
+    pmt: Tensor  #: number of the PMT, -1 for a photon that is not detected
     time: Tensor  #: time of flight [ns]
-    paths: list[Path]  #: the ways of the photons, if they were recorded
+    paths: list[Path]  #: the paths of the photons, if they were recorded
 
 
 class _Photons:
-    """Photons in flight: position, direction, length of the way so far and their number in the list."""
+    """Photons in flight: position, direction, length of the path so far and their number in the list."""
 
     def __init__(self, x: Tensor, y: Tensor, generator: torch.Generator) -> None:
         angle = 2 * np.pi * torch.rand(len(x), device=x.device, generator=generator)
@@ -111,7 +111,7 @@ def _go_around(p: _Photons, rows: Tensor, cos_in: Tensor, radius: float, length:
     """Take totally reflected photons to the place where they are scattered or absorbed.
 
     On a circle such a photon keeps its angle to the edge and is reflected again and again along equal chords. The
-    number of full chords before the next interaction is geometric, and the rest of the way follows a cut exponential.
+    number of full chords before the next interaction is geometric, and the rest of the path follows a cut exponential.
     """
     chord = (2 * radius * cos_in).clamp(min=1e-4)
     u, v = (torch.rand(len(rows), device=p.x.device, generator=g) for _ in range(2))
@@ -137,12 +137,13 @@ def follow(x: Tensor, y: Tensor, detector: Detector, generator: torch.Generator,
     generator
         Source of the random numbers.
     record
-        Keep the way of every photon for a picture. Every reflection is then followed one by one.
+        Keep the path of every photon for a picture. Every reflection is then followed one by one.
     """
     n, p = len(x), _Photons(x, y, generator)
-    sensor, time = torch.full((n,), -1, device=x.device), torch.zeros_like(x)
+    pmt, time = torch.full((n,), -1, device=x.device), torch.zeros_like(x)
     log = _Record(p, detector) if record else None
     length, n1, n2 = detector.mean_free_path, detector.n_scintillator, detector.n_water
+    absorbed = length / detector.absorption_length  # probability that an interaction is an absorption
     for _ in range(MAX_STEPS):
         if not len(p):
             break
@@ -165,28 +166,28 @@ def follow(x: Tensor, y: Tensor, detector: Detector, generator: torch.Generator,
         out, bend = at_edge[~back], (cos_out - n1 / n2 * cos_in)[~back]
         ux = n1 / n2 * p.ux[out] + bend * nx[~back]
         uy = n1 / n2 * p.uy[out] + bend * ny[~back]
-        water = _distance_to_circle(p.x[out], p.y[out], ux, uy, detector.wall)
+        water = _distance_to_circle(p.x[out], p.y[out], ux, uy, detector.pmt_radius)
         time[p.index[out]] = (p.path[out] * n1 + water * n2) / SPEED_OF_LIGHT
         phi = torch.atan2(p.y[out] + water * uy, p.x[out] + water * ux)
-        nearest = torch.round(phi * detector.n_sensors / (2 * np.pi))
-        seen = (phi - nearest * 2 * np.pi / detector.n_sensors).abs() <= detector.half_width
-        sensor[p.index[out[seen]]] = nearest[seen].long() % detector.n_sensors
+        nearest = torch.round(phi * detector.n_pmts / (2 * np.pi))
+        seen = (phi - nearest * 2 * np.pi / detector.n_pmts).abs() <= detector.half_width
+        pmt[p.index[out[seen]]] = nearest[seen].long() % detector.n_pmts
 
         # in the scintillator: absorbed, or scattered into a new direction
-        lost = interacts & (torch.rand(len(p), device=x.device, generator=generator) < length / detector.absorption)
-        turned = torch.nonzero(interacts & ~lost).squeeze(1)
-        angle = _scattering_angle(len(turned), p.x, generator)
-        p.ux[turned], p.uy[turned] = _rotate(p.ux[turned], p.uy[turned], angle)
+        lost = interacts & (torch.rand(len(p), device=x.device, generator=generator) < absorbed)
+        scattered = torch.nonzero(interacts & ~lost).squeeze(1)
+        angle = _scattering_angle(len(scattered), p.x, generator)
+        p.ux[scattered], p.uy[scattered] = _rotate(p.ux[scattered], p.uy[scattered], angle)
         if log is not None:
-            log.step(p, mirrored=at_edge[total], turned=turned, lost=lost, out=out, end=(water * ux, water * uy))
+            log.step(p, mirrored=at_edge[total], scattered=scattered, lost=lost, out=out, end=(water * ux, water * uy))
         alive = ~lost
         alive[out] = False
         p.keep(alive)
-    return Arrivals(sensor, time, log.paths(time) if log is not None else [])
+    return Arrivals(pmt, time, log.paths(time) if log is not None else [])
 
 
 class _Record:
-    """Writes down the corners of the way of every photon."""
+    """Writes down the corners of the path of every photon."""
 
     def __init__(self, p: _Photons, detector: Detector) -> None:
         self.delay = detector.n_scintillator / SPEED_OF_LIGHT
@@ -195,13 +196,13 @@ class _Record:
         self.ends: dict[int, tuple[float, float]] = {}
 
     def step(
-        self, p: _Photons, mirrored: Tensor, turned: Tensor, lost: Tensor, out: Tensor, end: tuple[Tensor, Tensor]
+        self, p: _Photons, mirrored: Tensor, scattered: Tensor, lost: Tensor, out: Tensor, end: tuple[Tensor, Tensor]
     ) -> None:
-        """Add the place that every photon has reached, and what happened there."""
+        """Add the point that every photon has reached, and what happened there."""
         for i, a, b, path in zip(p.index.tolist(), p.x.tolist(), p.y.tolist(), p.path.tolist(), strict=True):
             self.points[i].append((a, b))
             self.times[i].append(path * self.delay)
-        for rows, fate in ((turned, "scattered"), (mirrored, "reflected")):  # what happened first gives the name
+        for rows, fate in ((scattered, "scattered"), (mirrored, "reflected")):  # what happened first gives the name
             for i in p.index[rows].tolist():
                 self.fate[i] = fate if self.fate[i] == "direct" else self.fate[i]
         for i in p.index[lost].tolist():
@@ -210,7 +211,7 @@ class _Record:
             self.ends[i] = (a + dx, b + dy)
 
     def paths(self, time: Tensor) -> list[Path]:
-        """Return the finished ways."""
+        """Return the finished paths."""
         for i, point in self.ends.items():
             self.points[i].append(point)
             self.times[i].append(float(time[i]))

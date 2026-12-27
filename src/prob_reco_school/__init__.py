@@ -2,10 +2,10 @@
 
 The way through the project::
 
-    from prob_reco_school import Detector, Reconstruction, simulate, uniform_flashes
+    from prob_reco_school import Detector, Reconstruction, draw_uniform, simulate
 
     detector = Detector()
-    events = simulate(uniform_flashes(20_000, detector, seed=1), detector, seed=1)  # simulated examples
+    events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # simulated events
     reconstruction = Reconstruction(detector)
     reconstruction.fit(events, epochs=5)  # NPE learns the posterior of (E, x, y)
     samples = reconstruction.sample(events[:10], 1000)  # [1000, 10, 3]
@@ -30,9 +30,9 @@ from .neutrinos import (
     survival_probability,
 )
 from .npe import NPE, History
-from .priors import Box, FlashPrior
-from .reconstruction import Reconstruction, network_input, turn
-from .simulation import simulate, simulate_paths, uniform_flashes
+from .priors import Box, EventPrior
+from .reconstruction import Reconstruction, network_input, rotate
+from .simulation import draw_uniform, simulate, simulate_paths
 from .style import set_style
 
 __version__ = "0.1.0"
@@ -44,8 +44,8 @@ __all__ = [
     "Box",
     "ClassicalFit",
     "Detector",
+    "EventPrior",
     "Events",
-    "FlashPrior",
     "History",
     "LightMap",
     "Path",
@@ -59,17 +59,17 @@ __all__ = [
     "draw_paths",
     "draw_region",
     "draw_truth",
+    "draw_uniform",
     "follow",
     "load_events",
     "network_input",
     "neutrino_spectrum",
     "reactor_spectrum",
+    "rotate",
     "set_style",
     "simulate",
     "simulate_paths",
     "survival_probability",
-    "turn",
-    "uniform_flashes",
 ]
 
 

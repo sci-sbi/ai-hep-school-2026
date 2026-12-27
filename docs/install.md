@@ -1,7 +1,7 @@
 # Installation
 
 You need Python 3.10 or newer on Linux, macOS or Windows. A laptop is enough. There is no need for a graphics card. The
-environment takes about 2 GB of disk, and the simulated flashes 100 MB.
+environment takes about 2 GB of disk, and the simulated events 100 MB.
 
 ## Linux and macOS
 
@@ -12,7 +12,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[notebooks]"
-python examples/make_data.py          # simulates the examples, about three minutes on eight cores
+python examples/make_data.py          # simulates the events, about three minutes on eight cores
 python -m jupyter lab                 # opens the notebooks
 ```
 
@@ -49,7 +49,7 @@ python -m pip install -e ".[notebooks]"
 The simulation and the training also run on an NVIDIA card, but nothing in the project needs it:
 
 ```python
-events = simulate(flashes, detector, device="cuda")
+events = simulate(truth, detector, device="cuda")
 network = Reconstruction(detector).to("cuda")
 ```
 
@@ -71,7 +71,7 @@ This works between computers with the same operating system and the same version
 |---|---|
 | `ModuleNotFoundError: No module named 'prob_reco_school'` in a notebook | The notebook runs in another environment. Start JupyterLab from the activated environment. |
 | `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the main folder. |
-| The computer runs out of memory | Close other programs, and use fewer examples, for example `train[slice(0, 100_000)]`. |
-| A training is very slow | A laptop on battery is slower. Use 100 000 examples. The result is nearly as good. |
+| The computer runs out of memory | Close other programs, and use fewer training events, for example `train[slice(0, 100_000)]`. |
+| A training is very slow | A laptop on battery is slower. Use 100 000 training events. The result is nearly as good. |
 
 To check the installation, run the tests: `python -m pip install -e ".[dev]"` and then `python -m pytest`.

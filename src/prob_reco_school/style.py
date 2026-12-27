@@ -16,7 +16,7 @@ __all__ = [
     "EDGE",
     "EXACT",
     "FIT",
-    "HAND",
+    "GAUSSIAN",
     "NEUTRINOS",
     "NPE",
     "OLD",
@@ -41,17 +41,17 @@ SMALL_PANELS = (11.0, 3.4)  #: three or four panels in a row
 # one meaning per color
 NPE = "royalblue"  #: the answers of a network
 FIT = "peru"  #: the classical fit, and an analysis with its values in a histogram
-HAND = "darkgreen"  #: an analysis with a response written by hand
+GAUSSIAN = "darkgreen"  #: an analysis with a Gaussian detector response
 OLD = "gray"  #: a reference, or something before a change
 EXACT = "black"  #: an exact answer from a formula
 TRUTH = "gold"  #: the true values, a star
 DATA = "black"  #: what an experiment measures
-SIMULATION = "gray"  #: simulated examples
-NEUTRINOS = "teal"  #: antineutrinos
+SIMULATION = "gray"  #: simulated events
+NEUTRINOS = "teal"  #: IBD events of reactor antineutrinos
 BACKGROUND = "firebrick"  #: background events
-CENTER = "black"  #: flashes in the center of the detector
-EDGE = "indigo"  #: flashes near its edge
-REFLECTION = "#fbe9e7"  #: shaded: places with total reflection
+CENTER = "black"  #: events in the center of the detector
+EDGE = "indigo"  #: events near its edge
+REFLECTION = "#fbe9e7"  #: shaded: vertices with total reflection
 CHANCE = "#e4e4e4"  #: shaded: the range of statistical fluctuations
 CHANCE_NARROW = "#c6c6c6"  #: shaded: a second, narrower one inside
 

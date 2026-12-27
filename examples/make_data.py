@@ -1,13 +1,13 @@
-"""Simulate the flashes of the project: about three minutes on eight cores, 100 MB in ``data/simulation/``.
+"""Simulate the events of the project: about three minutes on eight cores, 100 MB in ``data/simulation/``.
 
 Run it once from the root of the repository::
 
     python examples/make_data.py
 
-The files hold flashes of the detector as it was designed:
+The files hold events of the detector as it was designed:
 
-- ``train.npz``: 300 000 flashes from the prior, the examples for NPE and for the light map
-- ``test.npz``: 20 000 more flashes from the prior, never used for a training
+- ``train.npz``: 300 000 events from the prior, for the training of NPE and for the light map
+- ``test.npz``: 20 000 more events from the prior, never used for a training
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ import argparse
 import time
 from pathlib import Path
 
-from prob_reco_school import Detector, simulate, uniform_flashes
+from prob_reco_school import Detector, draw_uniform, simulate
 
-FILES = {"train": (300_000, 1), "test": (20_000, 2)}  # number of flashes, seed
+FILES = {"train": (300_000, 1), "test": (20_000, 2)}  # number of events, seed
 
 
 def main() -> None:
@@ -33,11 +33,11 @@ def main() -> None:
         if path.exists():
             print(f"{path} exists already")
             continue
-        print(f"simulating {n} flashes for {path}", flush=True)
+        print(f"simulating {n} events for {path}", flush=True)
         start = time.perf_counter()
-        events = simulate(uniform_flashes(n, detector, seed=seed), detector, seed=seed, device=options.device)
+        events = simulate(draw_uniform(n, detector, seed=seed), detector, seed=seed, device=options.device)
         events.save(path)
-        print(f"{path}: {n} flashes, {time.perf_counter() - start:.0f} s", flush=True)
+        print(f"{path}: {n} events, {time.perf_counter() - start:.0f} s", flush=True)
 
 
 if __name__ == "__main__":

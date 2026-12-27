@@ -33,7 +33,7 @@ def test_the_reactor_spectrum_is_the_published_one():
     assert values[1:] / values[0] == pytest.approx([0.5870, 0.5090, 0.1318], abs=2e-4)
 
 
-def test_no_flash_below_the_threshold():
+def test_no_event_below_the_threshold():
     """The positron at rest and an electron give 1.022 MeV."""
     assert reactor_spectrum(np.array([0.9, 1.021])).tolist() == [0, 0]
     assert reactor_spectrum(np.array([1.03]))[0] > 0
@@ -67,22 +67,22 @@ def test_the_background_profile_is_relative_to_a_uniform_one():
 
 
 def test_drawn_neutrinos_follow_their_spectrum():
-    flashes = draw_neutrinos(200_000, 0.307, 7.53, seed=1)
+    events = draw_neutrinos(200_000, 0.307, 7.53, seed=1)
     edges = np.linspace(1.2, 7.2, 13)
-    counts = np.histogram(flashes[:, 0], edges)[0]
+    counts = np.histogram(events[:, 0], edges)[0]
     center = np.linspace(1.2, 7.2, 12_001)
     density = neutrino_spectrum(center, 0.307, 7.53)
     expected = np.array([density[i * 1000 : (i + 1) * 1000].mean() for i in range(12)]) * 0.5 * 200_000
     assert np.all(np.abs(counts - expected) < 5 * np.sqrt(expected))
-    assert (np.hypot(flashes[:, 1], flashes[:, 2]) ** 2).mean() == pytest.approx(17.7**2 / 2, rel=0.01)
+    assert (np.hypot(events[:, 1], events[:, 2]) ** 2).mean() == pytest.approx(17.7**2 / 2, rel=0.01)
 
 
 def test_drawn_background_is_close_to_the_edge():
     """In a depth of 0.6 m from the edge lie about 1 - 1/e of the events (a little more, the ring is widest there)."""
-    flashes = draw_background(100_000, seed=2)
-    depth = 17.7 - np.hypot(flashes[:, 1], flashes[:, 2])
+    events = draw_background(100_000, seed=2)
+    depth = 17.7 - np.hypot(events[:, 1], events[:, 2])
     assert (depth < 0.6).mean() == pytest.approx(1 - 1 / np.e, abs=0.02)
-    assert ((flashes[:, 0] > 2.5) & (flashes[:, 0] < 2.7)).mean() == pytest.approx(0.27, abs=0.02)
+    assert ((events[:, 0] > 2.5) & (events[:, 0] < 2.7)).mean() == pytest.approx(0.27, abs=0.02)
 
 
 @pytest.mark.parametrize("step", [0.01, 0.04])
