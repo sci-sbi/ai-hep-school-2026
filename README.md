@@ -16,8 +16,8 @@ address this problem is neural posterior estimation (NPE), a method of SBI that 
 vertex from simulated events.
 
 In this project, you carry out the main steps of such an analysis in a simulated, very simplified liquid scintillator detector,
-partly inspired by the JUNO detector. The detector is two-dimensional, i.e., a disk of scintillator that is surrounded by water
-and 64 PMTs. The model and its simplifications are described in [docs/detector.md](docs/detector.md).
+inspired by the JUNO detector. The detector is two-dimensional, i.e., a disk of scintillator that is surrounded by water and 64
+PMTs. The model and its simplifications are described in [docs/detector.md](docs/detector.md).
 
 First, you reconstruct the energy and the vertex of single events with NPE. Then, you test whether the resulting posteriors are
 reliable. Finally, you use them to measure two parameters of neutrino oscillation, $\sin^2 \theta_{12}$ and $\Delta m^2_{21}$.

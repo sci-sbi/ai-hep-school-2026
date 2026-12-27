@@ -15,9 +15,9 @@ SPEED_OF_LIGHT = 0.299792458  #: in vacuum [m/ns]
 class Detector:
     """Geometry and optical properties of the detector. Lengths are in m, times in ns, and energies in MeV.
 
-    This is a very simplified, two-dimensional liquid scintillator detector, partly inspired by the JUNO detector. An
-    event deposits its energy at a single point, the vertex. The scintillation light propagates through the scintillator
-    and the water to the PMTs.
+    This is a very simplified, two-dimensional liquid scintillator detector, inspired by the JUNO detector. An event
+    deposits its energy at a single point, the vertex. The scintillation light propagates through the scintillator and
+    the water to the PMTs.
 
     Examples
     --------

@@ -39,9 +39,9 @@ An event with 64 PMTs is therefore described by 128 numbers, from which we recon
 ## Simplified, two-dimensional detector
 
 [JUNO](https://arxiv.org/abs/2104.02565) is a spherical detector in China with 20,000 tons of liquid scintillator. In this
-project, we use a very simplified detector, which is partly inspired by JUNO. It is a two-dimensional disk with the same radius,
-which is surrounded by a water buffer and 64 PMTs. In two dimensions, the detector is much easier to visualize and to simulate,
-while the effects at the edge remain similar. Note that it is a model for teaching and not the simulation of an experiment. In
+project, we use a very simplified detector, which is inspired by JUNO. It is a two-dimensional disk with the same radius, which
+is surrounded by a water buffer and 64 PMTs. In two dimensions, the detector is much easier to visualize and to simulate, while
+the effects at the edge remain similar. Note that it is a model for teaching and not the simulation of an experiment. In
 particular, we neglect:
 
 - the third dimension and the acrylic vessel between the scintillator and the water
