@@ -47,6 +47,9 @@ planets, and outside of physics for neurons, epidemics and ice shelves. This pro
   set.</em>
 </p>
 
+**The data of the experiment are simulated too.** They come from a detector that differs a little from its design, which the
+notebooks call the real detector, and from oscillation parameters that nobody tells you. You find out both during the week.
+
 **How to work.** The project is not a list of tasks for every day. The team decides who does what and when. Many steps can
 run in parallel. In the introduction one half of the team can study the detector while the other half learns about NPE, and
 then you tell each other. In the first block everybody trains with a different number of events. In the notebooks the tools
