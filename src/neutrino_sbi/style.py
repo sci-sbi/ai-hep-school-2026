@@ -8,7 +8,7 @@ from typing import Any
 import matplotlib as mpl
 
 __all__ = [
-    "BACKGROUND",
+    "ACCIDENTALS",
     "CENTER",
     "CHANCE",
     "CHANCE_NARROW",
@@ -50,7 +50,7 @@ TRUTH = "gold"  #: the true values, a star
 DATA = "black"  #: what an experiment measures
 SIMULATION = "gray"  #: simulated events
 NEUTRINOS = "teal"  #: IBD events of reactor antineutrinos
-BACKGROUND = "firebrick"  #: background events
+ACCIDENTALS = "firebrick"  #: accidental coincidences
 COSMOGENIC = "olive"  #: background of the cosmogenic isotopes 9Li and 8He
 GEONEUTRINOS = "mediumpurple"  #: background of the antineutrinos from the Earth
 CENTER = "black"  #: events in the center of the detector

@@ -6,10 +6,10 @@ import pytest
 from neutrino_sbi import (
     ENERGY_RANGE,
     Detector,
-    background_profile,
-    background_spectrum,
+    accidental_profile,
+    accidental_spectrum,
     cosmogenic_spectrum,
-    draw_background,
+    draw_accidentals,
     draw_neutrinos,
     draw_uniform_background,
     geoneutrino_spectrum,
@@ -25,7 +25,7 @@ STEP = GRID[1] - GRID[0]
 
 DENSITIES = {
     "neutrinos": lambda e: neutrino_spectrum(e, 0.307, 7.53),
-    "background": background_spectrum,
+    "accidentals": accidental_spectrum,
     "cosmogenic": cosmogenic_spectrum,
     "geoneutrinos": geoneutrino_spectrum,
     "uniform background": uniform_background_spectrum,
@@ -70,13 +70,13 @@ def test_the_first_minimum_is_where_the_phase_is_a_right_angle():
     assert lowest == pytest.approx(antineutrino - 0.782, abs=0.15)
 
 
-def test_the_background_profile_is_relative_to_a_uniform_one():
+def test_the_accidental_profile_is_relative_to_a_uniform_one():
     detector = Detector()
     r = np.linspace(0, detector.radius, 200_001)
     weight = 2 * r / detector.radius**2 * (r[1] - r[0])
-    assert (weight * background_profile(r, detector)).sum() == pytest.approx(1, abs=1e-3)
-    ratio = background_profile(np.array([17.0, 17.6])) @ np.array([-1, 1]) / background_profile(np.array([17.0]))[0]
-    assert ratio == pytest.approx(np.e - 1)  # a factor e in 0.6 m
+    assert (weight * accidental_profile(r, detector)).sum() == pytest.approx(1, abs=1e-3)
+    inside, outside = accidental_profile(np.array([17.0, 17.3]))
+    assert outside / inside == pytest.approx(np.e)  # a factor e in 0.3 m
 
 
 def test_the_cosmogenic_spectrum_is_a_beta_spectrum():
@@ -108,11 +108,11 @@ def test_drawn_neutrinos_follow_their_spectrum():
     assert (np.hypot(events[:, 1], events[:, 2]) ** 2).mean() == pytest.approx(17.7**2 / 2, rel=0.01)
 
 
-def test_drawn_background_is_close_to_the_edge():
-    """In a depth of 0.6 m from the edge lie about 1 - 1/e of the events (a little more, the ring is widest there)."""
-    events = draw_background(100_000, seed=2)
+def test_drawn_accidentals_are_close_to_the_edge():
+    """In a depth of 0.3 m from the edge lie about 1 - 1/e of the events (a little more, the ring is widest there)."""
+    events = draw_accidentals(100_000, seed=2)
     depth = 17.7 - np.hypot(events[:, 1], events[:, 2])
-    assert (depth < 0.6).mean() == pytest.approx(1 - 1 / np.e, abs=0.02)
+    assert (depth < 0.3).mean() == pytest.approx(1 - 1 / np.e, abs=0.01)
     assert ((events[:, 0] > 2.5) & (events[:, 0] < 2.7)).mean() == pytest.approx(0.27, abs=0.02)
 
 
@@ -129,6 +129,6 @@ def test_the_drawn_uniform_background_is_uniform_and_follows_its_spectrum():
 
 @pytest.mark.parametrize("step", [0.01, 0.04])
 def test_a_coarse_grid_holds_the_lines(step):
-    """A sum over a grid of 0.04 MeV, as in the analysis, keeps the whole background."""
+    """A sum over a grid of 0.04 MeV, as in the analysis, keeps all accidental coincidences."""
     grid = np.arange(ENERGY_RANGE[0] + step / 2, ENERGY_RANGE[1], step)
-    assert background_spectrum(grid).sum() * step == pytest.approx(1, abs=2e-3)
+    assert accidental_spectrum(grid).sum() * step == pytest.approx(1, abs=2e-3)

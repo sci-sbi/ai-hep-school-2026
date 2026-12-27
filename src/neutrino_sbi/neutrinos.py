@@ -16,10 +16,10 @@ from .detector import Detector
 __all__ = [
     "BASELINE",
     "ENERGY_RANGE",
-    "background_profile",
-    "background_spectrum",
+    "accidental_profile",
+    "accidental_spectrum",
     "cosmogenic_spectrum",
-    "draw_background",
+    "draw_accidentals",
     "draw_neutrinos",
     "draw_uniform_background",
     "geoneutrino_spectrum",
@@ -32,7 +32,7 @@ __all__ = [
 ENERGY_RANGE = (0.8, 9.0)  #: deposited energies in this project [MeV]
 BASELINE = 52.5  #: distance between the reactors and the detector [km]
 SIN2_THETA13, DM2_31 = 0.022, 253.0  #: the other oscillation parameters, fixed; DM2_31 in 1e-5 eV^2, normal ordering
-DEPTH = 0.6  #: the background falls by a factor e in this distance from the edge [m]
+DEPTH = 0.3  #: the accidental coincidences decrease by a factor e within this distance from the edge [m]
 ENERGY_SHIFT = 0.782  #: energy of the antineutrino minus the prompt energy [MeV]
 ELECTRON_MASS = 0.511  #: [MeV]
 #: Fission fraction and flux ``exp(a + b E + c E^2)`` of 235U, 239Pu, 238U and 241Pu (Eq. 2 of arXiv:0807.3203).
@@ -42,7 +42,7 @@ FUEL = (
     (0.07, 0.976, -0.162, -0.0790),
     (0.05, 0.793, -0.080, -0.1085),
 )
-#: Gamma lines of the background: energy [MeV] and fraction of the events (40K and 208Tl).
+#: Gamma lines of the accidental coincidences: energy [MeV] and fraction of the events (40K and 208Tl).
 LINES = ((1.46, 0.15), (2.61, 0.25))
 LINE_WIDTH = 0.03  #: width given to the lines [MeV], smaller than the resolution and wide enough for a grid of 0.04 MeV
 #: End point of the beta spectrum of 9Li [MeV]: decay energy of 13.6 MeV minus the level of 9Be at 2.4 MeV (ENSDF).
@@ -127,8 +127,11 @@ def neutrino_spectrum(energy: np.ndarray, sin2_theta12: float, dm2_21: float, di
     return _density(shape, energy)
 
 
-def background_spectrum(energy: np.ndarray) -> np.ndarray:
-    """Return the probability density of the energy of the background [1/MeV]: a continuum and two gamma lines."""
+def accidental_spectrum(energy: np.ndarray) -> np.ndarray:
+    """Return the probability density of the prompt energy of the accidental coincidences [1/MeV].
+
+    The spectrum of the gamma rays from natural radioactivity consists of a falling continuum and two lines.
+    """
 
     def continuum(e: np.ndarray) -> np.ndarray:
         return np.exp(-(e - ENERGY_RANGE[0]) / 0.8) * (e < LINES[-1][0])
@@ -140,10 +143,10 @@ def background_spectrum(energy: np.ndarray) -> np.ndarray:
     return density
 
 
-def background_profile(radius: np.ndarray, detector: Detector | None = None) -> np.ndarray:
-    """Return the ratio of the vertex densities of the background and the IBD events as a function of the radius.
+def accidental_profile(radius: np.ndarray, detector: Detector | None = None) -> np.ndarray:
+    """Return the ratio of the vertex densities of accidental coincidences and IBD events as a function of the radius.
 
-    The IBD events are uniform in the scintillator, while the external background increases toward the edge.
+    The IBD events are uniform in the scintillator, while the accidental coincidences increase toward the edge.
     """
     edge = (detector or Detector()).radius
     grid = np.linspace(0, edge, 4001)
@@ -213,9 +216,9 @@ def draw_uniform_background(n: int, detector: Detector | None = None, *, seed: i
     return _uniform_events(uniform_background_spectrum(_GRID), n, detector, seed)
 
 
-def draw_background(n: int, detector: Detector | None = None, *, seed: int = 0) -> np.ndarray:
-    """Draw energies and vertices ``(E, x, y)`` of the external background, close to the edge, shape ``[n, 3]``."""
+def draw_accidentals(n: int, detector: Detector | None = None, *, seed: int = 0) -> np.ndarray:
+    """Draw prompt energies and vertices ``(E, x, y)`` of accidental coincidences near the edge, shape ``[n, 3]``."""
     rng, detector = np.random.default_rng(seed), detector or Detector()
     grid = np.linspace(0, detector.radius, 4001)
-    r = _draw(grid * background_profile(grid, detector), grid, n, rng)
-    return _around(_draw(background_spectrum(_GRID), _GRID, n, rng), r, rng)
+    r = _draw(grid * accidental_profile(grid, detector), grid, n, rng)
+    return _around(_draw(accidental_spectrum(_GRID), _GRID, n, rng), r, rng)
