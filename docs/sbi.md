@@ -128,7 +128,8 @@ from 0.5σ to 1.3σ.
   <em>Likelihood scan of the signal strength, based on the <a href="https://doi.org/10.17182/hepdata.156805">public tables</a> of
   ATLAS, where a narrower curve corresponds to a more precise measurement. Left: result expected in the Standard Model, i.e., for
   a dataset that is equal to its prediction. This result shows the sensitivity of the analysis. Right: result observed with the
-  measured data. In both cases, the analysis with density ratios is more
+  measured data. It is more precise than expected, which is compatible with a statistical fluctuation (p-value of 0.11 for the
+  Standard Model, i.e., 1.2σ). In both cases, the analysis with density ratios is more
   precise than the previous one with a histogram. Note that ATLAS does not derive the confidence intervals from the usual thresholds
   of these curves, but from simulated experiments (Neyman construction).</em>
 </p>

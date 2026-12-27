@@ -73,8 +73,8 @@ project. Click on a question to switch between them.
   <br>
   <em>Likelihood scan of the off-shell signal strength, based on the
   <a href="https://doi.org/10.17182/hepdata.156805">public tables</a> of ATLAS. Left: result expected in the Standard Model, i.e.,
-  for a dataset that is equal to its prediction. Right: result observed with the measured data. In both cases, SBI constrains the
-  signal strength more precisely than the previous analysis with a histogram.</em>
+  for a dataset that is equal to its prediction. Right: result observed with the measured data, which is more precise than expected. This difference is compatible with a statistical
+  fluctuation (1.2σ). In both cases, SBI constrains the signal strength more precisely than the previous analysis with a histogram.</em>
 </p>
 </details>
 <details name="sbi">
