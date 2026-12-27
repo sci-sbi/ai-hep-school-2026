@@ -55,11 +55,11 @@ concentrated at the edge. Its density has one more factor in the integral: how m
 vertex than an antineutrino event, averaged over the posterior of the vertex.
 
 <p align="center">
-  <img src="img/statistics/one_event.gif" width="760" alt="Animation: the spectrum of the antineutrinos changes with the mass difference, and the densities of two events with narrow posteriors follow it, one grows while the other one falls">
+  <img src="img/statistics/one_event.gif" width="760" alt="Animation: the spectrum of the antineutrinos changes with the mass splitting, and the densities of two events with narrow posteriors follow it, one grows while the other one falls">
   <br>
-  <em>Left: the spectrum for a changing mass difference, and the posteriors of two events (their height is not to scale).
+  <em>Left: the spectrum for a changing mass splitting, and the posteriors of two events (their height is not to scale).
   Right: the density of both events, which is the spectrum averaged over their posteriors. Event A prefers a large mass
-  difference, event B a small one.</em>
+  splitting, event B a small one.</em>
 </p>
 
 This is the bridge from the reconstruction to the physics. A network gives the posterior of every event once. After that
