@@ -2,7 +2,7 @@
 
 The way through the project::
 
-    from prob_reco_school import Detector, Reconstruction, draw_uniform, simulate
+    from neutrino_sbi import Detector, Reconstruction, draw_uniform, simulate
 
     detector = Detector()
     events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # simulated events

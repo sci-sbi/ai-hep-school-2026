@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 import torch
 
-from prob_reco_school import Detector, follow, simulate, simulate_paths
-from prob_reco_school.detector import SPEED_OF_LIGHT
-from prob_reco_school.light import _scattering_angle, reflection_probability
+from neutrino_sbi import Detector, follow, simulate, simulate_paths
+from neutrino_sbi.detector import SPEED_OF_LIGHT
+from neutrino_sbi.light import _scattering_angle, reflection_probability
 
 
 def generator(seed: int) -> torch.Generator:

@@ -84,7 +84,7 @@ class Reconstruction:
     rotated
         Use the symmetry of the detector (see :func:`network_input`).
     **network
-        Settings of :class:`~prob_reco_school.NPE`, for example ``hidden=(256, 256)`` or ``seed=2``.
+        Settings of :class:`~neutrino_sbi.NPE`, for example ``hidden=(256, 256)`` or ``seed=2``.
     """
 
     def __init__(
@@ -113,7 +113,7 @@ class Reconstruction:
         return truth.astype(np.float32), x
 
     def fit(self, events: Events, **training: Any) -> History:
-        """Train on simulated events. ``training`` holds the options of :meth:`NPE.fit <prob_reco_school.NPE.fit>`."""
+        """Train on simulated events. ``training`` holds the options of :meth:`NPE.fit <neutrino_sbi.NPE.fit>`."""
         return self.npe.fit(*self._pairs(events), **training)
 
     def log_prob(self, events: Events) -> np.ndarray:

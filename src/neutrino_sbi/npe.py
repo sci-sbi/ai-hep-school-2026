@@ -70,7 +70,7 @@ class NPE(nn.Module):
 
     Examples
     --------
-    >>> from prob_reco_school import Box
+    >>> from neutrino_sbi import Box
     >>> prior = Box(mean=(-3, 3))
     >>> theta = prior.sample(2000, seed=1)
     >>> x = theta + np.random.default_rng(2).normal(size=(2000, 4))  # the simulator: four noisy measurements

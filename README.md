@@ -1,4 +1,4 @@
-# prob-reco-sbi-school
+# neutrino-sbi-project
 
 [![Python 3.10 to 3.14](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -64,8 +64,8 @@ parameters do you look for, and what are the data?
 Python 3.10 or newer and a laptop are enough. For Windows and for common problems see [docs/install.md](docs/install.md).
 
 ```bash
-git clone https://github.com/ArseniiGav/prob-reco-sbi-school.git
-cd prob-reco-sbi-school
+git clone https://github.com/ArseniiGav/neutrino-sbi-project.git
+cd neutrino-sbi-project
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -89,7 +89,7 @@ If you want to know more: [what to read](docs/reading.md), one main text per top
 ## The package in one example
 
 ```python
-from prob_reco_school import Detector, Reconstruction, draw_uniform, simulate
+from neutrino_sbi import Detector, Reconstruction, draw_uniform, simulate
 
 detector = Detector()
 events = simulate(draw_uniform(20_000, detector, seed=1), detector, seed=1)  # training events with a known truth

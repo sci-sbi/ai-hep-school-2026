@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "prob-reco-sbi-school"
+name = "neutrino-sbi-project"
 dynamic = ["version"]
-description = "Probabilistic event reconstruction with simulation-based inference: a one-week team project."
+description = "From single events in a JUNO-like detector to neutrino oscillation, with simulation-based inference."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -14,8 +14,10 @@ requires-python = ">=3.10"
 keywords = [
     "simulation-based inference",
     "neural posterior estimation",
+    "normalizing flows",
     "event reconstruction",
     "neutrino oscillations",
+    "reactor neutrinos",
     "particle physics",
     "teaching",
 ]
@@ -59,18 +61,18 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ArseniiGav/prob-reco-sbi-school"
-Issues = "https://github.com/ArseniiGav/prob-reco-sbi-school/issues"
-Changelog = "https://github.com/ArseniiGav/prob-reco-sbi-school/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/ArseniiGav/neutrino-sbi-project"
+Issues = "https://github.com/ArseniiGav/neutrino-sbi-project/issues"
+Changelog = "https://github.com/ArseniiGav/neutrino-sbi-project/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
-path = "src/prob_reco_school/__init__.py"
+path = "src/neutrino_sbi/__init__.py"
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/CITATION.cff", "/LICENSE"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/prob_reco_school"]
+packages = ["src/neutrino_sbi"]
 
 # ---------------------------------------------------------------------------------------------------------------- ruff
 [tool.ruff]
@@ -110,7 +112,7 @@ xfail_strict = true
 
 # ------------------------------------------------------------------------------------------------------------ coverage
 [tool.coverage.run]
-source = ["prob_reco_school"]
+source = ["neutrino_sbi"]
 branch = true
 
 [tool.coverage.report]

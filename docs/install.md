@@ -6,8 +6,8 @@ environment takes about 2 GB of disk, and the simulated events 100 MB.
 ## Linux and macOS
 
 ```bash
-git clone https://github.com/ArseniiGav/prob-reco-sbi-school.git
-cd prob-reco-sbi-school
+git clone https://github.com/ArseniiGav/neutrino-sbi-project.git
+cd neutrino-sbi-project
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -21,8 +21,8 @@ In every new terminal, activate the environment again with `source .venv/bin/act
 ## Windows
 
 ```powershell
-git clone https://github.com/ArseniiGav/prob-reco-sbi-school.git
-cd prob-reco-sbi-school
+git clone https://github.com/ArseniiGav/neutrino-sbi-project.git
+cd neutrino-sbi-project
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -69,7 +69,7 @@ This works between computers with the same operating system and the same version
 
 | what you see | what helps |
 |---|---|
-| `ModuleNotFoundError: No module named 'prob_reco_school'` in a notebook | The notebook runs in another environment. Start JupyterLab from the activated environment. |
+| `ModuleNotFoundError: No module named 'neutrino_sbi'` in a notebook | The notebook runs in another environment. Start JupyterLab from the activated environment. |
 | `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the main folder. |
 | The computer runs out of memory | Close other programs, and use fewer training events, for example `train[slice(0, 100_000)]`. |
 | A training is very slow | A laptop on battery is slower. Use 100 000 training events. The result is nearly as good. |

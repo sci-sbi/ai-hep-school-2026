@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 from matplotlib.patches import Wedge
 
-from prob_reco_school import draw_detector, draw_edge, draw_paths, draw_region, draw_truth, set_style, simulate_paths
-from prob_reco_school.drawing import density_on_grid, region_levels
+from neutrino_sbi import draw_detector, draw_edge, draw_paths, draw_region, draw_truth, set_style, simulate_paths
+from neutrino_sbi.drawing import density_on_grid, region_levels
 
 
 @pytest.fixture

@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from prob_reco_school import Detector, Events, draw_uniform, simulate
+from neutrino_sbi import Detector, Events, draw_uniform, simulate
 
 
 @pytest.fixture(scope="session")

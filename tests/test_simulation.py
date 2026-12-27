@@ -5,7 +5,7 @@ from collections.abc import Callable
 import numpy as np
 import pytest
 
-from prob_reco_school import Detector, Events, draw_uniform, load_events, simulate
+from neutrino_sbi import Detector, Events, draw_uniform, load_events, simulate
 
 
 def test_the_same_seed_gives_the_same_events():

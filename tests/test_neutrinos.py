@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from prob_reco_school import (
+from neutrino_sbi import (
     ENERGY_RANGE,
     Detector,
     background_profile,

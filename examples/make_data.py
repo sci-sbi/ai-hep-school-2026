@@ -16,7 +16,7 @@ import argparse
 import time
 from pathlib import Path
 
-from prob_reco_school import Detector, draw_uniform, simulate
+from neutrino_sbi import Detector, draw_uniform, simulate
 
 FILES = {"train": (300_000, 1), "test": (20_000, 2)}  # number of events, seed
 

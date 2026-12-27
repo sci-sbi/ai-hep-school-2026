@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from prob_reco_school import ClassicalFit, Detector, Events, LightMap, Reconstruction, network_input, rotate, simulate
+from neutrino_sbi import ClassicalFit, Detector, Events, LightMap, Reconstruction, network_input, rotate, simulate
 
 
 @pytest.fixture(scope="module")

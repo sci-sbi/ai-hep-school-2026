@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-SOURCE = Path(__file__).resolve().parents[1] / "src" / "prob_reco_school"
+SOURCE = Path(__file__).resolve().parents[1] / "src" / "neutrino_sbi"
 LAYERS = [
     {"detector", "events", "priors", "spline", "style"},  # sizes, records and rules that stand alone
     {"light", "neutrinos"},  # physics: the paths of the photons, and where the events come from

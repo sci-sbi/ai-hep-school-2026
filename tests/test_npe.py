@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 import torch
 
-from prob_reco_school import NPE, Box, EventPrior
-from prob_reco_school.spline import n_spline_parameters, spline, spline_inverse
+from neutrino_sbi import NPE, Box, EventPrior
+from neutrino_sbi.spline import n_spline_parameters, spline, spline_inverse
 
 
 def raw(n: int, bins: int = 8, seed: int = 0) -> torch.Tensor:

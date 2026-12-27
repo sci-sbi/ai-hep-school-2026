@@ -152,4 +152,4 @@ when you keep the edge and use the vertex of every event.
 | depth of the background | falls by a factor e in 0.6 m | our choice. In a real detector it falls faster ([2107.03669](https://arxiv.org/abs/2107.03669), Sec. 4) |
 | spectrum and amount of the background | falling continuum and the two lines | our choice |
 
-The numbers are the defaults of `Detector` and of `prob_reco_school.neutrinos`. Change them and see what happens.
+The numbers are the defaults of `Detector` and of `neutrino_sbi.neutrinos`. Change them and see what happens.
