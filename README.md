@@ -22,7 +22,7 @@ them to measure two parameters of neutrino oscillation, $\sin^2 \theta_{12}$ and
 <p align="center">
   <img src="docs/img/photons.gif" width="660" alt="Animation: 300 photons spread from a vertex near the edge of a circular detector. Some of them are scattered or absorbed, and others are reflected repeatedly along the edge. The photomultiplier tubes that detect photons turn from black to green">
   <br>
-  <em>Photons of an event near the edge of the detector, where each line is the path of one photon. A part of the light is
+  <em>300 photons of an event near the edge of the detector, where each line is the path of one photon. A part of the light is
   trapped by total reflection at the water (green squares) and arrives late. The energy and the vertex of the event are
   reconstructed from the charges and the first hit times of the PMTs.</em>
 </p>
