@@ -24,7 +24,8 @@ freely available as a PDF and illustrates each concept with figures. The followi
 
 **Main:** G. Papamakarios et al., [Normalizing Flows for Probabilistic Modeling and
 Inference](https://jmlr.org/papers/v22/19-1028.html) ([arXiv](https://arxiv.org/abs/1912.02762)), 2021. This review describes
-how a sequence of simple transformations yields a flexible density. It includes the splines that are used in this project.
+how a complex probability density is constructed from a simple one, e.g., a Gaussian, by a sequence of invertible
+transformations. It includes the splines that are used in this project.
 
 ## Simulation-based inference
 
