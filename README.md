@@ -1,3 +1,10 @@
+<a href="https://github.com/sci-sbi">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/sci-sbi-dark.svg">
+    <img align="right" src="docs/img/sci-sbi-light.svg" alt="Sci-SBI" width="190">
+  </picture>
+</a>
+
 # neutrino-sbi-project
 
 [![Python 3.10 to 3.14](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://www.python.org/downloads/)
