@@ -143,7 +143,7 @@ class Reconstruction:
         Returns
         -------
         numpy.ndarray
-            The density [1/MeV], shape ``[N, M]``.
+            The density [MeV^-1], shape ``[N, M]``.
         """
         npe, m = self.npe, len(energies)
         u, log_du = self.prior.energy_to_free(npe._tensor(energies))

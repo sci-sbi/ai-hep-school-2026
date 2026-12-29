@@ -60,7 +60,7 @@ def _integral(values: np.ndarray, grid: np.ndarray) -> float:
 
 
 def _density(shape: Callable[[np.ndarray], np.ndarray], energy: np.ndarray) -> np.ndarray:
-    """Return a spectrum as a probability density in the energy range of the project [1/MeV]."""
+    """Return a spectrum as a probability density in the energy range of the project [MeV^-1]."""
     return shape(np.asarray(energy)) / _integral(shape(_GRID), _GRID)
 
 
@@ -119,7 +119,7 @@ def survival_probability(
 
 
 def neutrino_spectrum(energy: np.ndarray, sin2_theta12: float, dm2_21: float, distance: float = BASELINE) -> np.ndarray:
-    """Return the probability density of the prompt energy of the IBD events [1/MeV]."""
+    """Return the probability density of the prompt energy of the IBD events [MeV^-1]."""
 
     def shape(e: np.ndarray) -> np.ndarray:
         return reactor_spectrum(e) * survival_probability(e, sin2_theta12, dm2_21, distance)
@@ -128,7 +128,7 @@ def neutrino_spectrum(energy: np.ndarray, sin2_theta12: float, dm2_21: float, di
 
 
 def accidental_spectrum(energy: np.ndarray) -> np.ndarray:
-    """Return the probability density of the prompt energy of the accidental coincidences [1/MeV].
+    """Return the probability density of the prompt energy of the accidental coincidences [MeV^-1].
 
     The spectrum of the gamma rays from natural radioactivity consists of a falling continuum and two lines.
     """
@@ -155,7 +155,7 @@ def accidental_profile(radius: np.ndarray, detector: Detector | None = None) -> 
 
 
 def cosmogenic_spectrum(energy: np.ndarray) -> np.ndarray:
-    """Return the probability density of the prompt energy of the cosmogenic isotopes 9Li and 8He [1/MeV].
+    """Return the probability density of the prompt energy of the cosmogenic isotopes 9Li and 8He [MeV^-1].
 
     Their decays with a beta particle and a neutron are approximated by one allowed beta spectrum.
     """
@@ -163,7 +163,7 @@ def cosmogenic_spectrum(energy: np.ndarray) -> np.ndarray:
 
 
 def geoneutrino_spectrum(energy: np.ndarray) -> np.ndarray:
-    """Return the probability density of the prompt energy of the geoneutrinos [1/MeV].
+    """Return the probability density of the prompt energy of the geoneutrinos [MeV^-1].
 
     The antineutrinos of five beta decays in the 238U and 232Th chains have enough energy for the inverse beta decay.
     """
@@ -177,7 +177,7 @@ def geoneutrino_spectrum(energy: np.ndarray) -> np.ndarray:
 
 
 def uniform_background_spectrum(energy: np.ndarray) -> np.ndarray:
-    """Return the probability density of the prompt energy of the uniform background [1/MeV].
+    """Return the probability density of the prompt energy of the uniform background [MeV^-1].
 
     It consists of the cosmogenic isotopes and the geoneutrinos, which are uniform in the scintillator.
     """
