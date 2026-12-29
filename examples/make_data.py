@@ -33,11 +33,11 @@ def main() -> None:
         if path.exists():
             print(f"{path} exists already")
             continue
-        print(f"simulating {n} events for {path}", flush=True)
+        print(f"simulating {n:,} events for {path}", flush=True)
         start = time.perf_counter()
         events = simulate(draw_uniform(n, detector, seed=seed), detector, seed=seed, device=options.device)
         events.save(path)
-        print(f"{path}: {n} events, {time.perf_counter() - start:.0f} s", flush=True)
+        print(f"{path}: {n:,} events, {time.perf_counter() - start:.0f} s", flush=True)
 
 
 if __name__ == "__main__":

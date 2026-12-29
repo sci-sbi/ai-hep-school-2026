@@ -8,7 +8,7 @@ from neutrino_sbi import ClassicalFit, Detector, Events, LightMap, Reconstructio
 
 @pytest.fixture(scope="module")
 def reconstruction(detector: Detector, events: Events) -> Reconstruction:
-    """A network that has seen only 20 000 events: good enough to test the tools around it."""
+    """A network that has seen only 20,000 events: good enough to test the tools around it."""
     out = Reconstruction(detector)
     out.fit(events, epochs=8, verbose=False)
     return out
@@ -45,7 +45,7 @@ def test_the_energy_density_is_the_density_of_the_samples(reconstruction: Recons
 
 
 def test_the_average_over_the_vertex_agrees_with_samples(reconstruction: Reconstruction, events: Events):
-    """The Gauss points against 20 000 random samples of the same posterior."""
+    """The Gauss points against 20,000 random samples of the same posterior."""
     some, step = events[slice(0, 40)], 0.02
     grid = np.arange(0.8 + step / 2, 9, step)
 

@@ -144,7 +144,7 @@ def test_the_light_yield_falls_where_total_reflection_starts():
 
 
 def test_light_is_trapped_only_near_the_edge():
-    """From the center the photons meet the water head on, where 0.3 % are reflected. At 16.8 m 22 % of the light is
+    """From the center the photons meet the water head on, where 0.3% are reflected. At 16.8 m 22% of the light is
     beyond the critical angle. A part of it is scattered or absorbed before it comes to the edge.
     """
     center, edge = (
