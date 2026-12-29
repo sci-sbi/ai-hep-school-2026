@@ -5,10 +5,10 @@ events, and the tests of posteriors and of complete analyses.
 
 ## Likelihood and posterior
 
-The **likelihood** $L(\theta) = p(x \mid \theta)$ is the probability of the observed data $x$ as a function of the parameters
-$\theta$. The best-fit parameters are given by its maximum. For a single parameter, the region with $-2 \Delta \ln L \lt 1$
-around the best-fit value contains the true value in about 68% of all experiments. For two parameters, the corresponding
-threshold is 2.3.
+The **likelihood** $p(x \mid \theta)$ is the probability of the observed data $x$ as a function of the parameters $\theta$. For a
+complete dataset, it is denoted by $\mathcal{L}(\theta)$. The best-fit parameters are given by its maximum. For a single
+parameter, the region with $-2 \Delta \ln \mathcal{L} \lt 1$ around the best-fit value contains the true value in about 68% of all
+experiments. For two parameters, the corresponding threshold is 2.3.
 
 The **posterior** $p(\theta \mid x)$ is the probability density of the parameters for the observed data. It is related to the
 likelihood by Bayes' theorem:
@@ -29,7 +29,7 @@ The data of the experiment consist of thousands of events, each of which is eith
 signal events and $N_b$ expected background events, the likelihood of all events is given by
 
 ```math
--2 \ln L = 2 (N_s + N_b) - 2 \sum_i \ln \left[ N_s\, p_s(x_i) + N_b\, p_b(x_i) \right] ,
+-2 \ln \mathcal{L} = 2 (N_s + N_b) - 2 \sum_i \ln \left[ N_s\, p_s(x_i) + N_b\, p_b(x_i) \right] ,
 ```
 
 where $p_s$ and $p_b$ are the probability densities of the signal and of the background. The first term results from the Poisson

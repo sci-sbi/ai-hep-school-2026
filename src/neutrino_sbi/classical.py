@@ -141,7 +141,7 @@ class ClassicalFit:
             return np.concatenate(list(pool.map(self._fit, parts)))
 
     def cost(self, event: Events, vertices: np.ndarray) -> np.ndarray:
-        """Return ``-2 ln L`` of one event for the vertices ``[P, 2]``, up to a constant, shape ``[P]``."""
+        """Return ``-2 ln p(data | E, x, y)`` of one event for vertices ``[P, 2]``, up to a constant, shape ``[P]``."""
         return self._cost(np.asarray(vertices, dtype=np.float64), *(v[0] for v in self._prepare(event)))
 
     def _prepare(self, events: Events) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -162,7 +162,7 @@ class ClassicalFit:
         return np.column_stack([q.sum(axis=1) / self.map.light(best).sum(axis=1), best])
 
     def _cost(self, vertices: np.ndarray, charge: np.ndarray, time: np.ndarray, weight: np.ndarray) -> np.ndarray:
-        """Return ``-2 ln L`` up to a constant, at the best energy and time of the event for every vertex."""
+        """Return ``-2 ln p(data | E, x, y)`` up to a constant, at the best energy and time for every vertex."""
         log_light = self.map.log_light(vertices)
         log_l = (charge * log_light).sum(-1) - charge.sum(-1) * np.log(np.exp(log_light).sum(-1))
         late = time - self.map.time_of_flight(vertices)

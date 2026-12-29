@@ -61,8 +61,8 @@ is the negative logarithm of the predicted density at the true energy, averaged 
 The first term corresponds to a $\chi^2$ and is large if the predicted width is too small. The second term is large if the
 predicted width is too large. As a result, the network learns the correct width, although no true uncertainty is given.
 
-This loss is equal to $-\ln L$ per event. Thus, the training is a maximum likelihood fit, in which the weights are the free
-parameters.
+This loss is equal to $-\ln \mathcal{L}$ per event. Thus, the training is a maximum likelihood fit, in which the weights are the
+free parameters.
 
 ## Neural posterior estimation
 
@@ -121,12 +121,12 @@ block.
 |:---|:---|
 | network | fit function with a very large number of parameters |
 | weights | fit parameters |
-| loss $-\log \hat p$ | $-\ln L$ per event |
+| loss $-\log \hat p$ | $-\ln \mathcal{L}$ per event |
 | training | maximum likelihood fit |
 | learning rate | step size of the minimization |
 | epoch | one pass through all simulated events |
 | training examples | simulated events with known true parameters |
-| validation loss | $-\ln L$ for events that are not used in the fit |
+| validation loss | $-\ln \mathcal{L}$ for events that are not used in the fit |
 | overfitting | fit with too many parameters for the available data |
 | prior | distribution of the generated parameters |
 | NPE | fit of the posterior for all possible events simultaneously |
