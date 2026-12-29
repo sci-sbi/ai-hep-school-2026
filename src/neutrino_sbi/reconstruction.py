@@ -73,7 +73,7 @@ def network_input(events: Events, detector: Detector, rotated: bool = True) -> t
 
 
 class Reconstruction:
-    """NPE of ``(E, x, y)`` for an event, with the posterior ``q(E) q(x | E) q(y | E, x)``.
+    """NPE of ``(E, x, y)`` for an event, with the posterior ``p_hat(E) p_hat(x | E) p_hat(y | E, x)``.
 
     Parameters
     ----------
@@ -129,7 +129,7 @@ class Reconstruction:
 
     @torch.no_grad()
     def energy_density(self, events: Events, energies: np.ndarray) -> np.ndarray:
-        """Return the posterior density ``q(E | event)`` of every event at the given energies.
+        """Return the posterior density ``p_hat(E | event)`` of every event at the given energies.
 
         Since the energy is the first factor of the posterior, its density is available directly without samples.
 
@@ -152,8 +152,8 @@ class Reconstruction:
         for part in npe._tensor(network_input(events, self.detector, self.rotated)[0]).split(2000):
             raw = npe.heads[0](npe.summary(part))
             z, log_dz = spline(t.repeat(len(part)), raw.repeat_interleave(m, dim=0), npe.bound)
-            log_q = (log_dz - 0.5 * z**2 - 0.5 * np.log(2 * np.pi)).reshape(-1, m) + log_dt
-            out.append(torch.exp(log_q).cpu().numpy())
+            log_p = (log_dz - 0.5 * z**2 - 0.5 * np.log(2 * np.pi)).reshape(-1, m) + log_dt
+            out.append(torch.exp(log_p).cpu().numpy())
         return np.concatenate(out).astype(np.float64)
 
     @torch.no_grad()
@@ -162,7 +162,7 @@ class Reconstruction:
     ) -> np.ndarray:
         """Average a function of the radius over the posterior of the vertex, for given energies.
 
-        This is the integral of ``function(r) q(x, y | E, event)`` over the vertex, which is computed by Gaussian
+        This is the integral of ``function(r) p_hat(x, y | E, event)`` over the vertex, which is computed by Gaussian
         quadrature. The points extend to 3.75 standard deviations, since additional points would be located in the far
         tails, which are not constrained by the training events.
 

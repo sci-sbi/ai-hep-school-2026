@@ -2,12 +2,12 @@
 
 The posterior is an autoregressive flow, a product of one-dimensional conditional densities::
 
-    q(theta | x) = q(theta_1 | x) q(theta_2 | theta_1, x) q(theta_3 | theta_1, theta_2, x)
+    p_hat(theta | x) = p_hat(theta_1 | x) p_hat(theta_2 | theta_1, x) p_hat(theta_3 | theta_1, theta_2, x)
 
 Each factor is a normalizing flow with a spline, whose parameters are computed by a network from the observation ``x``
 and the preceding parameters. The spline maps the parameter to a variable ``z`` with a standard normal density. The
 network is trained on pairs ``(theta, x)`` from the prior and the simulator. The loss is the mean of
-``-log q(theta | x)``.
+``-log p_hat(theta | x)``.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ def _layers(n_in: int, hidden: Sequence[int], n_out: int) -> nn.Sequential:
 
 
 class NPE(nn.Module):
-    """Network for the posterior ``q(theta | x)``, which is trained on simulated pairs.
+    """Network for the posterior ``p_hat(theta | x)``, which is trained on simulated pairs.
 
     Parameters
     ----------
@@ -136,15 +136,15 @@ class NPE(nn.Module):
     def _log_prob(self, theta: Tensor, summary: Tensor) -> Tensor:
         u, log_det = self.prior.to_free(theta)
         t = (u - self.center) / self.scale
-        log_q = log_det - torch.log(self.scale).sum()
+        log_p = log_det - torch.log(self.scale).sum()
         for i, h in enumerate(self.heads):
             z, log_slope = spline(t[:, i], h(torch.cat([summary, t[:, :i]], dim=-1)), self.bound)
-            log_q = log_q - 0.5 * z**2 - 0.5 * math.log(2 * math.pi) + log_slope
-        return log_q
+            log_p = log_p - 0.5 * z**2 - 0.5 * math.log(2 * math.pi) + log_slope
+        return log_p
 
     @torch.no_grad()
     def log_prob(self, theta: ArrayLike, x: ArrayLike) -> np.ndarray:
-        """Return ``log q(theta | x)`` for ``N`` pairs, shape ``[N]``."""
+        """Return ``log p_hat(theta | x)`` for ``N`` pairs, shape ``[N]``."""
         parts = zip(self._tensor(theta).split(ROWS_AT_ONCE), self._tensor(x).split(ROWS_AT_ONCE), strict=True)
         return torch.cat([self._log_prob(a, self.summary(b)) for a, b in parts]).cpu().numpy()
 

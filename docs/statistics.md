@@ -14,10 +14,10 @@ The **posterior** $p(\theta \mid x)$ is the probability density of the parameter
 likelihood by Bayes' theorem:
 
 ```math
-p(\theta \mid x) = \frac{p(x \mid \theta)\, \pi(\theta)}{p(x)} ,
+p(\theta \mid x) = \frac{p(x \mid \theta)\, p(\theta)}{p(x)} ,
 ```
 
-where the **prior** $\pi(\theta)$ describes the knowledge about the parameters before the measurement. In simulation-based
+where the **prior** $p(\theta)$ describes the knowledge about the parameters before the measurement. In simulation-based
 inference, the prior is also the distribution from which the parameters of the simulated events are drawn.
 
 For a uniform prior, the posterior is proportional to the likelihood. This is the case for our training events, since their
@@ -48,11 +48,11 @@ The density $p_s(x_i)$ refers to the charges and the first hit times $x_i$ of an
 exactly, all true energies contribute:
 
 ```math
-p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int q_i(E)\, \frac{p_s(E)}{\pi(E)}\, dE .
+p_s(x_i) = \int p(x_i \mid E)\; p_s(E)\, dE \;\propto\; \int p(E \mid x_i)\, \frac{p_s(E)}{p(E)}\, dE .
 ```
 
-In the second expression, we use Bayes' theorem to replace the likelihood of the event by its posterior $q_i(E)$. The constant
-of proportionality is the same for all types of events, and therefore it does not affect the fit.
+In the second expression, we use Bayes' theorem to replace the likelihood of the event by its posterior $p(E \mid x_i)$. The
+constant of proportionality is the same for all types of events, and therefore it does not affect the fit.
 
 This formula is sufficient for the antineutrinos and for the uniform background, because their vertices are uniform, as in the
 training dataset. The accidental coincidences, however, are concentrated near the edge. Their density contains an additional

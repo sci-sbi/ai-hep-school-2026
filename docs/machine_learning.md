@@ -47,15 +47,15 @@ Second, we can increase the number of training examples, since they are simulate
 
 For the energy of an event, a single predicted value is not sufficient, since a measurement also requires an uncertainty. Near
 the edge of the detector, even the shape of the distribution can be important. Therefore, we train the network to predict a
-probability density $q(E \mid x)$, where $x$ denotes the charges and the first hit times of the PMTs.
+probability density $\hat p(E \mid x)$, where $x$ denotes the charges and the first hit times of the PMTs.
 
 The simplest example is a Gaussian density, for which the network predicts the mean $\mu(x)$ and the width $\sigma(x)$. The loss
 is the negative logarithm of the predicted density at the true energy, averaged over the training examples:
 
 ```math
-\mathrm{loss} = \left\langle -\log q(E_{\rm true} \mid x) \right\rangle ,
+\mathrm{loss} = \left\langle -\log \hat p(E_{\rm true} \mid x) \right\rangle ,
 \qquad
--\log q = \frac{(E_{\rm true} - \mu)^2}{2 \sigma^2} + \log \sigma + \text{const} .
+-\log \hat p = \frac{(E_{\rm true} - \mu)^2}{2 \sigma^2} + \log \sigma + \text{const} .
 ```
 
 The first term corresponds to a $\chi^2$ and is large if the predicted width is too small. The second term is large if the
@@ -69,7 +69,7 @@ parameters.
 The minimum of this loss has an important property. Consider all simulated events with the same data $x$. Their true energies
 differ, and by definition, they are distributed according to the posterior $p(E \mid x)$. A maximum likelihood fit of a density
 to these energies yields the distribution from which they are drawn, provided that the number of examples is large and the
-density is sufficiently flexible. Therefore, the loss is minimal for $q(E \mid x) = p(E \mid x)$.
+density is sufficiently flexible. Therefore, the loss is minimal for $\hat p(E \mid x) = p(E \mid x)$.
 
 The network performs this fit simultaneously for all possible data $x$. This method is called **neural posterior estimation
 (NPE)**. It requires only simulated pairs of parameters and data, and the likelihood does not have to be known.
@@ -86,7 +86,7 @@ describe such distributions by a change of variables. A variable $z$ with a stan
 energy by an increasing function $z = f(E)$, and the density of the energy is given by
 
 ```math
-q(E) = \mathcal{N}(f(E)) \, f'(E) ,
+\hat p(E) = \mathcal{N}(f(E)) \, f'(E) ,
 ```
 
 where $\mathcal{N}$ is the standard normal density. Except in the tails of the normal distribution, the density is high where
@@ -104,7 +104,7 @@ An event is described by its energy and its vertex. The joint density of the thr
 of three conditional densities:
 
 ```math
-q(E, x, y \mid \text{data}) = q(E \mid \text{data}) \; q(x \mid E, \text{data}) \; q(y \mid E, x, \text{data}) .
+\hat p(E, x, y \mid \text{data}) = \hat p(E \mid \text{data}) \; \hat p(x \mid E, \text{data}) \; \hat p(y \mid E, x, \text{data}) .
 ```
 
 Each factor is described by a one-dimensional flow, which depends on the data and on the preceding parameters. In this way, the
@@ -112,7 +112,7 @@ correlations between the parameters are included. This structure is called an **
 drawn first, followed by $x$ for this value of $E$, and by $y$ for these values of $E$ and $x$.
 
 We choose this order of the parameters for a practical reason. Since the energy is the first parameter, the factor
-$q(E \mid \text{data})$ is the posterior of the energy alone, marginalized over all vertices. We use this density in the third
+$\hat p(E \mid \text{data})$ is the posterior of the energy alone, marginalized over all vertices. We use this density in the third
 block.
 
 ## Correspondence between machine learning and physics
@@ -121,7 +121,7 @@ block.
 |:---|:---|
 | network | fit function with a very large number of parameters |
 | weights | fit parameters |
-| loss $-\log q$ | $-\ln L$ per event |
+| loss $-\log \hat p$ | $-\ln L$ per event |
 | training | maximum likelihood fit |
 | learning rate | step size of the minimization |
 | epoch | one pass through all simulated events |
