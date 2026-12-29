@@ -57,8 +57,8 @@ def test_vertices_and_their_light_may_use_the_same_seed():
     assert abs(np.corrcoef(level, pull)[0, 1]) < 4 / np.sqrt(300)
 
 
-def test_uniform_vertices_fill_the_disc():
-    """The squared radius of a uniform disc is uniform."""
+def test_uniform_vertices_fill_the_disk():
+    """The squared radius of a uniform disk is uniform."""
     truth = draw_uniform(50_000, seed=8)
     level = (truth[:, 1] ** 2 + truth[:, 2] ** 2) / 17.7**2
     assert np.histogram(level, 10, (0, 1))[0] == pytest.approx(5000, abs=350)
