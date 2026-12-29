@@ -41,11 +41,11 @@ TWO_SQUARES = (11.0, 5.8)
 SMALL_PANELS = (11.0, 3.4)  #: three or four panels in a row
 
 # one meaning per color
-NPE = "royalblue"  #: the answers of a network
+NPE = "royalblue"  #: the posteriors of a network
 FIT = "peru"  #: the classical fit, and an analysis with its values in a histogram
 GAUSSIAN = "darkgreen"  #: an analysis with a Gaussian detector response
 OLD = "gray"  #: a reference, or something before a change
-EXACT = "black"  #: an exact answer from a formula
+EXACT = "black"  #: an exact result from a formula
 TRUTH = "gold"  #: the true values, a star
 DATA = "black"  #: what an experiment measures
 SIMULATION = "gray"  #: simulated events

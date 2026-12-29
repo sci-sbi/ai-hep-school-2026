@@ -11,7 +11,7 @@ freely available as a PDF and illustrates each concept with figures. The followi
 | chapter | content |
 |---|---|
 | 2 Supervised learning, 3 Shallow neural networks | definition of a neural network |
-| 5 Loss functions | loss as a negative log likelihood, and prediction of a distribution |
+| 5 Loss functions | loss as a negative log-likelihood, and prediction of a distribution |
 | 6 Fitting models | training |
 | 8 Measuring performance | overfitting, and effect of the number of training examples |
 | 16 Normalizing flows, sections 16.1 to 16.3 | description of arbitrary densities |

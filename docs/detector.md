@@ -29,7 +29,7 @@ energy spectrum starts at about 1 MeV.
 The light is emitted in all directions and detected by the **photomultiplier tubes (PMTs)** around the scintillator, which
 convert photons into electric pulses. In this project, each PMT provides two quantities:
 
-- the **charge**, which is given here by the number of detected photons (**photoelectrons**)
+- the **charge**, which is given here by the number of detected photons (**photo-electrons**)
 - the **first hit time**, i.e., the arrival time of the first detected photon
 
 An event with 64 PMTs is therefore described by 128 numbers, from which we reconstruct $E$, $x$, and $y$.

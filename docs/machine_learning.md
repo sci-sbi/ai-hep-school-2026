@@ -108,8 +108,8 @@ of three conditional densities:
 ```
 
 Each factor is described by a one-dimensional flow, which depends on the data and on the preceding parameters. In this way, the
-correlations between the parameters are included. This structure is called an **autoregressive** flow. To draw a sample, $E$ is
-drawn first, followed by $x$ for this value of $E$, and by $y$ for these values of $E$ and $x$.
+correlations between the parameters are included. Normalizing flows with this structure are called **autoregressive**. To draw a
+sample, $E$ is drawn first, followed by $x$ for this value of $E$, and by $y$ for these values of $E$ and $x$.
 
 We choose this order of the parameters for a practical reason. Since the energy is the first parameter, the factor
 $\hat p(E \mid \text{data})$ is the posterior of the energy alone, marginalized over all vertices. We use this density in the third

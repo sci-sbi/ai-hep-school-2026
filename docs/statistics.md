@@ -87,7 +87,7 @@ contains the true value can be determined, which is called the **coverage**. Thr
 
 - If the coverage is equal to the credibility level, the posterior is **calibrated**.
 - If the coverage is lower, the posterior is too narrow or biased. It is then called **overconfident**.
-- If the coverage is higher, the posterior is too wide. It is then called **conservative**. The uncertainties are overestimated,
+- If the coverage is higher, the posterior is too wide. It is then called **underconfident**. The uncertainties are overestimated,
   but the results are not misleading.
 
 <p align="center">
@@ -110,6 +110,6 @@ with known parameters, e.g., from a calibration source.
 ## Closure test
 
 The result of an analysis, e.g., $\sin^2 \theta_{12} = 0.31 \pm 0.01$, can be tested in the same way. In a **closure test**, we
-simulate and analyze many complete datasets with known oscillation parameters. The mean of the results should agree with the
-true value, and their spread should agree with the estimated uncertainty. We perform this test before we apply the analysis to
+simulate and analyze many complete datasets with known oscillation parameters. The mean of the estimates should agree with the
+true value, and their variability should agree with the estimated uncertainty. We perform this test before we apply the analysis to
 the data of the experiment.

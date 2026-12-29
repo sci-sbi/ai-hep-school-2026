@@ -47,7 +47,7 @@ which the parameters and the data have been shuffled. Its output can be converte
   with shuffled ones.</em>
 </p>
 
-| method | learned quantity | how the posterior is obtained | particularly suitable for |
+| method | modeled quantity | how the posterior is obtained | particularly suitable for |
 |---|---|---|---|
 | **NPE** | posterior $p(\theta \mid x)$ | directly, for every new observation | a large number of observations, fast inference, and high-dimensional data |
 | **NLE** | likelihood $p(x \mid \theta)$ | with a fit or a sampler | many independent events with common parameters, if the data of each event are low-dimensional |
@@ -102,7 +102,7 @@ The simulation of a detector has parameters of its own, which are determined wit
 liquid scintillator detector, [two networks](https://doi.org/10.1038/s42005-026-02499-6)
 ([arXiv](https://arxiv.org/abs/2507.23297)) were trained to estimate the likelihood of five simulated calibration sources. This
 likelihood depends on three parameters of the energy response: Birks' coefficient $k_B$, the Cherenkov light yield factor $f_C$,
-and the light yield $Y$. A standard sampler then provides their posterior. While the full simulation of one set of parameters
+and the light yield $Y$. A standard sampler then provides their posterior. While the full simulation of one parameter point
 takes hours, the networks yield the corresponding spectra in a fraction of a second. In tests with simulated data, the bias is
 close to zero, and the uncertainties are limited by statistics.
 

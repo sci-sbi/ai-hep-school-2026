@@ -1,11 +1,12 @@
 """Neural posterior estimation (NPE), i.e., a network that predicts the posterior of the parameters for an observation.
 
-The posterior is an autoregressive flow, a product of one-dimensional conditional densities::
+The posterior is modeled by autoregressive normalizing flows, i.e., by a product of one-dimensional conditional
+densities::
 
     p_hat(theta | x) = p_hat(theta_1 | x) p_hat(theta_2 | theta_1, x) p_hat(theta_3 | theta_1, theta_2, x)
 
-Each factor is a normalizing flow with a spline, whose parameters are computed by a network from the observation ``x``
-and the preceding parameters. The spline maps the parameter to a variable ``z`` with a standard normal density. The
+Each factor is one flow with a spline, whose parameters are computed by a network from the observation ``x`` and the
+preceding parameters. The spline maps the parameter to a variable ``z`` with a standard normal density. The
 network is trained on pairs ``(theta, x)`` from the prior and the simulator. The loss is the mean of
 ``-log p_hat(theta | x)``.
 """
