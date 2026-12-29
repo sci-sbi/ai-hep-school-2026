@@ -155,7 +155,7 @@ We use the rates of the first JUNO analysis, i.e., 4.3 and 1.2 events per day, c
 ([2511.14593](https://arxiv.org/abs/2511.14593), Table 1). Such rates are determined by independent measurements and models. For
 simplicity, we assume that the expected number of these events is known exactly.
 
-<p align="center"><img src="img/detector/background.png" width="760" alt="Left: energy spectra on a logarithmic scale. The accidental coincidences dominate below 3 MeV and have two lines, the geoneutrinos end at 2.5 MeV, and the cosmogenic isotopes have a broad spectrum. Right: number of events as a function of the radius. The accidental coincidences increase steeply beyond 16 m, and the other events increase slowly"><br><em>Expected number of events for 2400 reactor antineutrinos as a function of the prompt energy (left) and of the radius of the vertex (right). The energy resolution of the detector is included.</em></p>
+<p align="center"><img src="img/detector/background.png" width="760" alt="Left: energy spectra on a logarithmic scale. The accidental coincidences dominate below 3 MeV and have two lines, the geoneutrinos end at 2.5 MeV, and the cosmogenic isotopes have a broad spectrum. Right: number of events as a function of the radius. The accidental coincidences increase steeply beyond 16 m, and the other events increase slowly"><br><em>Expected number of events for 2,400 reactor antineutrinos as a function of the prompt energy (left) and of the radius of the vertex (right). The energy resolution of the detector is included.</em></p>
 
 ### Fiducial volume cut
 

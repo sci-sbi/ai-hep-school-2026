@@ -150,7 +150,7 @@ galaxy field. Both of them constrain $\sigma_8$ more precisely than the power sp
 <p align="center">
   <img src="img/sbi/galaxies.png" width="760" alt="Left: map of galaxies with clusters, filaments, and empty regions. Right: three measurements of the matter density and the fluctuation amplitude, where the first one has the largest uncertainties">
   <br>
-  <em>Left: 2528 galaxies of the <a href="https://data.sdss.org/sas/dr12/boss/lss/">BOSS survey</a> in a slice of two degrees.
+  <em>Left: 2,528 galaxies of the <a href="https://data.sdss.org/sas/dr12/boss/lss/">BOSS survey</a> in a slice of two degrees.
   Right: results of the later analysis for three summaries of the galaxy distribution. The error bars are 68% credible
   intervals.</em>
 </p>

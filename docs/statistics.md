@@ -98,7 +98,7 @@ contains the true value can be determined, which is called the **coverage**. Thr
 </p>
 
 For $N$ events, the statistical uncertainty of a coverage $p$ is $\sqrt{p (1 - p) / N}$. For example, it is 1.5% for a
-credibility level of 68% and 1000 events.
+credibility level of 68% and 1,000 events.
 
 A correct coverage for simulated events shows that the widths of the posteriors are correct on average. However, it does not
 quantify how much information the posteriors contain. For example, a network that always returns the prior has a perfect
