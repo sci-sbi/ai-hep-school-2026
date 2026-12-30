@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How heavy were the two black holes?</title>
+<meta name="description" content="A practice on simulation-based inference with the real data of the first gravitational wave.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How heavy were the two black holes?">
+<meta property="og:description" content="A practice on simulation-based inference with the real data of the first gravitational wave.">
+<meta property="og:url" content="https://sci-sbi.github.io/black-holes-sbi/">
+<meta property="og:image" content="https://sci-sbi.github.io/black-holes-sbi/img/preview.png">
+<link rel="canonical" href="https://sci-sbi.github.io/black-holes-sbi/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+:root { --page: #ffffff; --ink: #1a1a1a; --soft: #5b6067; --line: #d5d8dc; --field: #f5f6f7; --accent: #8b0000; --button: #8b0000; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0d1117; --ink: #e8e8e8; --soft: #a3aab3; --line: #333a44; --field: #161b22; --accent: #ff8a80; --button: #a4161a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main, footer { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-top: 2.25rem; }
+a { color: var(--accent); }
+h1 { margin: 0; font-size: 1.8rem; line-height: 1.25; text-wrap: balance; }
+h2 { margin: 2.6rem 0 .8rem; font-size: 1.4rem; line-height: 1.3; }
+h3 { margin: 0; font-size: 1.12rem; }
+p { margin: .8rem 0; }
+.mark { display: block; float: right; margin: 0 0 1rem 1.5rem; }
+.mark img { display: block; width: 150px; height: auto; }
+.lecture { color: var(--soft); }
+figure { margin: 1.4rem 0 1.6rem; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .4rem; color: var(--soft); font-size: .92rem; }
+ol { margin: .8rem 0; padding-left: 1.5rem; }
+li { margin: .25rem 0; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem; }
+.way { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem 1.25rem; }
+.way p { margin: .6rem 0; }
+.button { display: block; margin: 1rem 0; padding: .7rem 1rem; border-radius: 8px; background: var(--button); color: #ffffff; font-weight: 600; text-align: center; text-decoration: none; }
+.button:hover, .button:focus-visible { filter: brightness(1.18); }
+code { font: .88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+pre { margin: .5rem 0 .9rem; padding: .6rem .8rem; border-radius: 6px; background: var(--field); white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+td { padding: .6rem .9rem .6rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+td:first-child { width: 38%; }
+footer { margin-top: 3rem; padding-bottom: 2.5rem; color: var(--soft); font-size: .88rem; }
+footer p:first-child { padding-top: 1.4rem; border-top: 1px solid var(--line); }
+@media (max-width: 36rem) {
+  h1 { font-size: 1.6rem; }
+  .mark { float: none; margin: 0 0 1.4rem; }
+  td, td:first-child { display: block; width: auto; padding-right: 0; }
+  td + td { border-top: 0; padding-top: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<a class="mark" href="https://github.com/sci-sbi"><picture><source media="(prefers-color-scheme: dark)" srcset="img/sci-sbi-dark.svg"><img src="img/sci-sbi-light.svg" width="150" height="42" alt="Sci-SBI"></picture></a>
+<h1>How heavy were the two black holes?</h1>
+<p class="lecture">Practice of the lecture <a href="https://indico.ihep.ac.cn/event/31088/">Simulation-based inference for scientific applications</a>, AI@HEP winter school, 4 January 2027</p>
+
+<p>On 14 September 2015, the LIGO detectors recorded the first gravitational wave. It came from two black holes that merged. You have the real data:</p>
+
+<figure>
+<picture>
+<source media="(max-width: 36rem) and (prefers-color-scheme: dark)" srcset="img/data-narrow-dark.svg" width="440" height="370">
+<source media="(max-width: 36rem)" srcset="img/data-narrow-light.svg" width="440" height="370">
+<source media="(prefers-color-scheme: dark)" srcset="img/data-wide-dark.svg">
+<img src="img/data-wide-light.svg" width="840" height="370" alt="The data of the two detectors, Hanford above and Livingston below. After 0.25 seconds of noise, both show an oscillation that becomes faster and stronger, and stops.">
+</picture>
+<figcaption>0.4 seconds from the two detectors. Every frequency is divided by its typical noise.</figcaption>
+</figure>
+
+<p>In this practice, you train a network on simulated signals. Then you ask it how heavy the black holes were. You write <strong>five lines of code</strong>, one for each step:</p>
+<ol>
+<li><strong>The prior.</strong> Which masses are possible?</li>
+<li><strong>The simulator.</strong> What would the detectors record?</li>
+<li><strong>The training.</strong> Which loss gives the posterior?</li>
+<li><strong>The measured data.</strong> How heavy were these two black holes?</li>
+<li><strong>The check.</strong> Can you trust your network?</li>
+</ol>
+
+<h2>Open the notebook</h2>
+<p>There are two ways, and the notebook is the same. It needs no GPU and runs in a few minutes. <strong>Before the practice, run its first cell.</strong> The cell downloads the data (3 MB) and says that everything is ready.</p>
+<div class="ways">
+<section class="way">
+<h3>In the browser</h3>
+<p>There is nothing to install. You need a Google account.</p>
+<a class="button" href="https://colab.research.google.com/github/sci-sbi/black-holes-sbi/blob/main/black_holes.ipynb">Open in Colab</a>
+<p>At the first cell, Colab warns you that the notebook was not written by Google. Choose <em>Run anyway</em>.</p>
+</section>
+<section class="way">
+<h3>On your computer</h3>
+<p>Install four packages. PyTorch is a large download, so do it before the lecture:</p>
+<pre><code>pip install numpy torch matplotlib jupyter</code></pre>
+<a class="button" href="black_holes.ipynb" download>Download the notebook</a>
+<p>Open it from its folder:</p>
+<pre><code>jupyter lab black_holes.ipynb</code></pre>
+</section>
+</div>
+
+<h2>If something does not work</h2>
+<table>
+<tr><td>The first cell cannot download the data</td><td>Save these two files in the folder of the notebook, and run the cell again: <a href="gravitational_waves.py" download>gravitational_waves.py</a> and <a href="gw150914.npz" download>gw150914.npz</a></td></tr>
+<tr><td><code>No module named ...</code></td><td>A package is missing. Run <code>pip install numpy torch matplotlib jupyter</code>, and restart the notebook</td></tr>
+<tr><td><code>NameError</code></td><td>A line of code is still missing, or a cell above did not run. Run the cells from the top, one after the other</td></tr>
+<tr><td>The training takes too long</td><td>Use <code>network = train(theta, waves, epochs=4)</code>. The answer is less precise, but all steps work</td></tr>
+</table>
+
+<h2>After the lecture</h2>
+<p>The solved notebook will be here after the lecture.</p>
+</main>
+<footer>
+<p>This practice has made use of data obtained from the Gravitational Wave Open Science Center (<a href="https://gwosc.org/events/GW150914/">gwosc.org</a>), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA.</p>
+<p>Code and text: Arsenii Gavrikov, <a href="https://github.com/sci-sbi/black-holes-sbi">github.com/sci-sbi/black-holes-sbi</a>, MIT license.</p>
+</footer>
+</body>
+</html>
