@@ -7,7 +7,7 @@ There are two ways, and the notebooks are the same. They need no graphics card.
 <h2>In the browser</h2>
 <p>There is nothing to install. You need a Google account.</p>
 <a class="button" href="{{colab}}0a_detector.ipynb">Open the first notebook in Colab</a>
-<p>At the first cell, Colab warns you that the notebook was not written by Google. Choose <em>Run anyway</em>. This cell installs the project. In blocks 1 and 2, it also simulates the events, which takes about seven minutes on two cores.</p>
+<p>At the first cell, Colab warns you that the notebook was not written by Google. Choose <em>Run anyway</em>. This cell installs the project. In blocks 1 and 2, it also downloads the simulated events (97 MB).</p>
 <p>To keep your work, choose <em>Save a copy in Drive</em> in the <em>File</em> menu before you begin.</p>
 <p>Every notebook starts on a new, empty computer. If it needs a network of the previous block, it trains this network again, which takes three to ten minutes.</p>
 </section>

@@ -70,7 +70,7 @@ This procedure requires the same operating system and the same version of Python
 | problem | solution |
 |---|---|
 | `ModuleNotFoundError: No module named 'neutrino_sbi'` in a notebook | The notebook uses a different environment. Start JupyterLab from the activated environment. |
-| `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the folder `project`. |
+| `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the folder `project`, or save the two files of the [release](https://github.com/sci-sbi/ai-hep-school-2026/releases/tag/events) in `project/data/simulation/`. |
 | The memory of the computer is not sufficient. | Close other programs, and use fewer training events, e.g., `train[slice(0, 100_000)]`. |
 | The training is very slow. | Connect the laptop to a power supply, or use 100,000 training events. The results are nearly as good. |
 
