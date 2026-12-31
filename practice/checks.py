@@ -22,8 +22,10 @@ class NotYet(Exception):
 def prior(theta, low, high):
     """Task 1: 30,000 masses, all equally probable."""
     theta = np.asarray(theta)
-    if theta.shape != (NUMBER,):
+    if theta.size != NUMBER:
         raise NotYet(f"`theta` should hold {NUMBER:,} masses, and it holds {theta.size:,}.")
+    if theta.shape != (NUMBER,):
+        raise NotYet(f"`theta` should be one row of {NUMBER:,} masses, and it has the shape {theta.shape}.")
     if theta.min() < low or theta.max() > high:
         raise NotYet(f"All masses should lie between {low} and {high}.")
     share, _ = np.histogram(theta, bins=5, range=(low, high))
@@ -72,6 +74,8 @@ class KnownDensities:
 
     def log_prob(self, theta, x):
         """Return the logarithm of the density for four simulations."""
+        if theta.shape != (4,) or x.shape != (4, 2, gw.LENGTH):
+            raise NotYet("`log_prob` takes the masses first, and then the signals.")
         return torch.tensor([1.0, 2.0, 3.0, 6.0])
 
 
@@ -95,6 +99,8 @@ def loss(batch_loss):
 def learning(epoch, value, low, high):
     """Stop a training that has found nothing after three epochs: its loss is still the one of the prior."""
     prior_loss = np.log(high - low)
+    if not np.isfinite(value):
+        raise NotYet("The loss is no number any more. This happens if the training pushes it down without an end: look at the sign in Task 3.")
     if epoch == 3 and not value < prior_loss - 0.3:
         raise NotYet(
             f"After three epochs, the loss is still about log({high - low}) = {prior_loss:.1f}, as for a network that only knows the prior. "
@@ -111,9 +117,10 @@ def answer(values):
 
 def coverage(inside, tests):
     """Task 5: true or false for every test."""
-    inside = np.asarray(inside)
-    if inside.dtype != bool or inside.shape != (tests,):
+    if np.shape(inside) != (tests,) or np.asarray(inside).dtype != bool:
         raise NotYet(f"`inside` should hold {tests:,} entries, each of them true or false.")
+    if not isinstance(inside, np.ndarray):
+        raise NotYet("`inside` should be an array: compare the arrays directly, without a loop.")
     if not 0.55 < inside.mean() < 0.8:
         raise NotYet(f"The true value is inside in {100 * inside.mean():.0f}% of the tests, and about 68% are expected. Compare `theta_test` with both limits, `low` and `high`.")
     print("Task 5 is done")
