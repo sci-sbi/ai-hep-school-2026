@@ -5,17 +5,17 @@
   </picture>
 </a>
 
-# black-holes-sbi
+# Practice
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 **How heavy were the two black holes of the first gravitational wave?** A practice on simulation-based inference with the real
 data of LIGO: you train a network on simulated signals, and you ask it for the posterior of the chirp mass. You write five lines
 of code, and the notebook runs in a few minutes without a GPU.
 
-**Start here: [sci-sbi.github.io/black-holes-sbi](https://sci-sbi.github.io/black-holes-sbi/)**
+**Start here: [sci-sbi.github.io/ai-hep-school-2026/practice](https://sci-sbi.github.io/ai-hep-school-2026/practice/)**
 
-- In the browser: [open the notebook in Colab](https://colab.research.google.com/github/sci-sbi/black-holes-sbi/blob/main/black_holes.ipynb).
+- In the browser: [open the notebook in Colab](https://colab.research.google.com/github/sci-sbi/ai-hep-school-2026/blob/main/practice/black_holes.ipynb).
 - On your computer: `pip install numpy torch matplotlib jupyter`, download [black_holes.ipynb](black_holes.ipynb), and open it with
   `jupyter lab black_holes.ipynb`. The first cell downloads the data.
 
@@ -31,4 +31,4 @@ The simulated wave is IMRPhenomB ([Ajith et al., Phys. Rev. Lett. 106, 241101 (2
 
 ## License
 
-The code and the texts are released under the [MIT license](LICENSE).
+The code and the texts are released under the [MIT license](../LICENSE).
