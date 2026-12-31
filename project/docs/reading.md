@@ -38,8 +38,7 @@ guide covers all steps from the simulator to the validation, with examples and w
 - A. Gavrikov et al., [Simulation-based inference for precision neutrino physics through neural Monte Carlo
   tuning](https://doi.org/10.1038/s42005-026-02499-6) ([arXiv](https://arxiv.org/abs/2507.23297),
   [code](https://github.com/sci-sbi/NeuroMCT)), 2026. In this study, networks learn the likelihood of single calibration events,
-  and three parameters of the energy response of a liquid scintillator detector are determined from it. The trained networks
-  are public.
+  and three parameters of the energy response of a liquid scintillator detector are determined from it.
 
 Further examples from physics and other fields are given on the page about [simulation-based inference](sbi.md).
 
