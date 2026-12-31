@@ -35,6 +35,11 @@ guide covers all steps from the simulator to the validation, with examples and w
 - K. Cranmer, J. Brehmer, and G. Louppe, [The frontier of simulation-based inference](https://doi.org/10.1073/pnas.1912789117)
   ([arXiv](https://arxiv.org/abs/1911.01429)), 2020. This short overview explains why the likelihood of a simulator is
   intractable, and which methods can be used instead.
+- A. Gavrikov et al., [Simulation-based inference for precision neutrino physics through neural Monte Carlo
+  tuning](https://doi.org/10.1038/s42005-026-02499-6) ([arXiv](https://arxiv.org/abs/2507.23297),
+  [code](https://github.com/sci-sbi/NeuroMCT)), 2026. In this study, networks learn the likelihood of single calibration events,
+  and three parameters of the energy response of a liquid scintillator detector are determined from it. The trained networks
+  are public.
 
 Further examples from physics and other fields are given on the page about [simulation-based inference](sbi.md).
 
