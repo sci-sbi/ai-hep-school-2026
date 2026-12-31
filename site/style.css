@@ -1,7 +1,7 @@
 /* One style for every page of the website. */
-:root { --page: #ffffff; --ink: #1a1a1a; --soft: #5b6067; --line: #d5d8dc; --field: #f5f6f7; --accent: #8b0000; --button: #8b0000; }
+:root { --page: #ffffff; --ink: #1a1a1a; --soft: #5b6067; --line: #d5d8dc; --field: #f5f6f7; --accent: #8b0000; --button: #8b0000; --wave: #4169e1; }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #0d1117; --ink: #e8e8e8; --soft: #a3aab3; --line: #333a44; --field: #161b22; --accent: #ff8a80; --button: #a4161a; }
+  :root { --page: #0d1117; --ink: #e8e8e8; --soft: #a3aab3; --line: #333a44; --field: #161b22; --accent: #ff8a80; --button: #a4161a; --wave: #8ba4f9; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -41,6 +41,7 @@ footer p:first-child { padding-top: 1.4rem; border-top: 1px solid var(--line); }
 
 /* Navigation */
 .where { margin: .5rem 0 .5rem; color: var(--soft); font-size: .95rem; }
+.where + h1 { clear: right; }
 nav.pages { clear: right; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0 0 1.8rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
 nav.pages a { padding: .15rem 0; text-decoration: none; }
 nav.pages a:hover, nav.pages a:focus-visible { text-decoration: underline; }
@@ -70,3 +71,14 @@ nav.turn a:last-child { margin-left: auto; text-align: right; }
 .buttons { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .9rem; }
 .buttons .button { margin: 0; padding: .5rem 1.1rem; }
 .button.second { border: 1px solid var(--line); background: none; color: var(--accent); }
+
+/* The estimate by eye of the practice */
+.estimate svg { display: block; width: 100%; }
+.estimate path { fill: none; stroke-linejoin: round; }
+.estimate .data { stroke: var(--soft); stroke-width: 1.2; opacity: .75; }
+.estimate .wave { stroke: var(--wave); stroke-width: 2.6; }
+.estimate .axes { stroke: var(--ink); stroke-width: 1.3; }
+.estimate text { fill: var(--ink); font-size: 15px; text-anchor: middle; }
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin: .8rem 0; }
+.choice input { flex: 1 1 14rem; height: 30px; accent-color: var(--button); cursor: pointer; }
+.choice output { width: 10rem; color: var(--wave); font-weight: 600; }

@@ -18,6 +18,7 @@
 <body>
 <main>
 <a class="mark" href="https://github.com/sci-sbi"><picture><source media="(prefers-color-scheme: dark)" srcset="img/sci-sbi-dark.svg"><img src="img/sci-sbi-light.svg" width="150" height="42" alt="Sci-SBI"></picture></a>
+<p class="where"><a href="../index.html">Lecture</a> / Practice</p>
 <h1>How heavy were the two black holes?</h1>
 <p class="lecture">Practice of the lecture <a href="https://indico.ihep.ac.cn/event/31088/">Simulation-based inference for scientific applications</a>, AI@HEP winter school, 4 January 2027</p>
 
@@ -41,6 +42,14 @@
 <li><strong>The measured data.</strong> How heavy were these two black holes?</li>
 <li><strong>The check.</strong> Can you trust your network?</li>
 </ol>
+
+<h2>First, estimate by eye</h2>
+<p>The blue curve is the simulated signal for the chirp mass that you choose. Its time, phase, and strength are already adjusted to the data. Move the mass. <strong>Which value is the best, and how sure are you?</strong></p>
+<figure class="estimate">
+<svg role="img" aria-label="The data of the Hanford detector in gray, and the simulated signal of the chosen chirp mass in blue"><path class="data"/><path class="wave"/><path class="axes"/><g class="labels"></g></svg>
+<div class="choice"><label for="mass">Chirp mass</label><input id="mass" type="range" min="15" max="60" step="0.5" value="20"><output for="mass"></output></div>
+<figcaption>Gray: the data of the Hanford detector. The chirp mass combines the two masses, and it sets how fast the frequency rises. If both black holes are equal, each one weighs 1.15 times the chirp mass.</figcaption>
+</figure>
 
 <h2>Open the notebook</h2>
 <p>There are two ways, and the notebook is the same. It needs no GPU and runs in a few minutes. <strong>Before the practice, run its first cell.</strong> The cell downloads the data (3 MB) and says that everything is ready.</p>
@@ -76,5 +85,7 @@
 <p>This practice has made use of data obtained from the Gravitational Wave Open Science Center (<a href="https://gwosc.org/events/GW150914/">gwosc.org</a>), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA.</p>
 <p>Code and text: Arsenii Gavrikov, <a href="https://github.com/sci-sbi/ai-hep-school-2026">github.com/sci-sbi/ai-hep-school-2026</a>, MIT license.</p>
 </footer>
+<script src="estimate.js"></script>
+<script>estimate(document.querySelector(".estimate svg"), document.querySelector("#mass"), document.querySelector(".estimate output"), 760);</script>
 </body>
 </html>
