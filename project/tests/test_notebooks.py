@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import pytest
+from IPython.core.inputtransformer2 import TransformerManager
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ["0a_detector", "0b_npe", "1_reconstruction", "2_reliability", "3_oscillation"]
@@ -16,11 +17,33 @@ def cells(name: str) -> list[dict]:
     return json.loads((ROOT / "notebooks" / f"{name}.ipynb").read_text(encoding="utf-8"))["cells"]
 
 
+def python_code(cell: dict) -> str:
+    """Return the code of a cell, with the commands of Jupyter (``!`` and ``%``) as calls of ``get_ipython()``."""
+    return TransformerManager().transform_cell("".join(cell["source"]))
+
+
 @pytest.mark.parametrize("name", NAMES)
 def test_every_code_cell_can_be_read_by_python(name: str):
     for cell in cells(name):
         if cell["cell_type"] == "code":
-            ast.parse("".join(cell["source"]))
+            ast.parse(python_code(cell))
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_first_cell_prepares_colab_and_does_nothing_elsewhere(name: str):
+    first, *others = [python_code(cell) for cell in cells(name) if cell["cell_type"] == "code"]
+    commands = []
+
+    class Shell:
+        system = staticmethod(commands.append)
+        run_line_magic = staticmethod(lambda magic, line: commands.append(f"{magic} {line}"))
+
+    exec(first, {"get_ipython": Shell})
+    assert not commands
+    exec(first.replace('"google.colab" in sys.modules', "True"), {"get_ipython": Shell})
+    assert any("pip install" in command for command in commands)
+    needs_events = any('DATA / "simulation"' in cell for cell in others)
+    assert any("make_data.py" in command for command in commands) == needs_events
 
 
 @pytest.mark.parametrize("name", NAMES)
