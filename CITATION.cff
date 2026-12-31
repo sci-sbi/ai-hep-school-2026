@@ -1,10 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this material, please cite it as below."
-title: "neutrino-sbi-project: from single events to neutrino oscillation with simulation-based inference"
+title: "Simulation-based inference for scientific applications: practice and project of the lecture"
 type: software
 authors:
   - family-names: Gavrikov
     given-names: Arsenii
 license: MIT
-repository-code: "https://github.com/sci-sbi/neutrino-sbi-project"
-version: 0.1.0
+repository-code: "https://github.com/sci-sbi/ai-hep-school-2026"

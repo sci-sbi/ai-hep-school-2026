@@ -1,4 +1,4 @@
-"""The notebooks are complete, clean and without syntax errors. The gaps for the team are marked."""
+"""The notebooks are complete, clean and without syntax errors. The gaps are marked."""
 
 import ast
 import json

@@ -11,9 +11,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-**From the light of a single event to neutrino oscillation**, with simulation-based inference (SBI). This is a project for a
-team at the [AI@HEP winter school 2026](https://indico.ihep.ac.cn/event/31088/), planned for one week with about two hours a
-day.
+**From the light of a single event to neutrino oscillation**, with simulation-based inference (SBI). This project is the
+homework of the lecture "Simulation-based inference for scientific applications" at the
+[AI@HEP winter school](https://indico.ihep.ac.cn/event/31088/), 4 January 2027. You work at your own pace, alone or in a group.
+The project takes about 14 hours.
+
+**All pages of the project: [sci-sbi.github.io/ai-hep-school-2026/project](https://sci-sbi.github.io/ai-hep-school-2026/project/)**
 
 Reactor neutrino experiments determine the parameters of neutrino oscillation from the energy spectrum of antineutrinos, which
 is measured with large liquid scintillator detectors. For this purpose, the energy and the vertex of each event are
@@ -153,10 +156,12 @@ oscillation parameters of these data are not disclosed, and you determine both d
 
 The project requires Python 3.10 or newer and runs on a laptop without a graphics card. The following commands are for Linux and
 macOS. The commands for Windows and solutions to common problems are given in [docs/install.md](docs/install.md).
+In Google Colab, the notebooks run without an installation. The links are on the
+[website](https://sci-sbi.github.io/ai-hep-school-2026/project/notebooks.html).
 
 ```bash
-git clone https://github.com/sci-sbi/neutrino-sbi-project.git
-cd neutrino-sbi-project
+git clone https://github.com/sci-sbi/ai-hep-school-2026.git
+cd ai-hep-school-2026/project
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -177,6 +182,9 @@ originals remain unchanged.
 | [3_oscillation.ipynb](notebooks/3_oscillation.ipynb) | three measurements of the oscillation parameters | |
 
 Further literature on each topic is listed in [docs/reading.md](docs/reading.md).
+
+You can ask questions at any time, also after the school, in the [issues](https://github.com/sci-sbi/ai-hep-school-2026/issues) of this
+repository.
 
 ## The package
 
@@ -202,4 +210,4 @@ The example runs in less than half a minute and yields an energy of 3.1 ± 0.2 M
 ## License
 
 The code and the texts are released under the [MIT license](LICENSE). If you use this material, please cite it as described in
-[CITATION.cff](CITATION.cff). The sources of the figures that show data or results of other groups are given in the captions.
+[CITATION.cff](../CITATION.cff). The sources of the figures that show data or results of other groups are given in the captions.

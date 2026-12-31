@@ -6,8 +6,8 @@ environment requires about 2 GB of disk space, and the simulated events require 
 ## Linux and macOS
 
 ```bash
-git clone https://github.com/sci-sbi/neutrino-sbi-project.git
-cd neutrino-sbi-project
+git clone https://github.com/sci-sbi/ai-hep-school-2026.git
+cd ai-hep-school-2026/project
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -21,8 +21,8 @@ In each new terminal, the environment has to be activated again with `source .ve
 ## Windows
 
 ```powershell
-git clone https://github.com/sci-sbi/neutrino-sbi-project.git
-cd neutrino-sbi-project
+git clone https://github.com/sci-sbi/ai-hep-school-2026.git
+cd ai-hep-school-2026/project
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -55,8 +55,8 @@ network = Reconstruction(detector).to("cuda")
 
 ## Installation without internet access
 
-If the internet connection is slow, one member of the team can prepare the installation for the others. For this purpose, the
-folder of the repository with `data/simulation/` and all packages is copied to the other computers:
+In a group with a slow internet connection, one person can prepare the installation for the others. For this purpose, the
+folder of the repository with `project/data/simulation/` and all packages is copied to the other computers:
 
 ```bash
 python -m pip download -d wheels ".[notebooks]" hatchling editables          # with internet access
@@ -70,7 +70,7 @@ This procedure requires the same operating system and the same version of Python
 | problem | solution |
 |---|---|
 | `ModuleNotFoundError: No module named 'neutrino_sbi'` in a notebook | The notebook uses a different environment. Start JupyterLab from the activated environment. |
-| `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the main folder of the repository. |
+| `FileNotFoundError: ../data/simulation/train.npz` | Run `python examples/make_data.py` in the folder `project`. |
 | The memory of the computer is not sufficient. | Close other programs, and use fewer training events, e.g., `train[slice(0, 100_000)]`. |
 | The training is very slow. | Connect the laptop to a power supply, or use 100,000 training events. The results are nearly as good. |
 

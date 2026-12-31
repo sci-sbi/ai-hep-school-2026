@@ -1,4 +1,4 @@
-"""Probabilistic event reconstruction with simulation-based inference for a one-week team project.
+"""Probabilistic event reconstruction with simulation-based inference for the project of the lecture.
 
 Typical usage::
 

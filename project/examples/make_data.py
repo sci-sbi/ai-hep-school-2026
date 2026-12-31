@@ -1,6 +1,6 @@
 """Simulate the events of the project: about three minutes on eight cores, 100 MB in ``data/simulation/``.
 
-Run it once from the root of the repository::
+Run it once from the folder ``project``::
 
     python examples/make_data.py
 

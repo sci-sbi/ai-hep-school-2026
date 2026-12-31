@@ -61,8 +61,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sci-sbi/neutrino-sbi-project"
-Issues = "https://github.com/sci-sbi/neutrino-sbi-project/issues"
+Homepage = "https://sci-sbi.github.io/ai-hep-school-2026/project/"
+Issues = "https://github.com/sci-sbi/ai-hep-school-2026/issues"
 
 [tool.hatch.version]
 path = "src/neutrino_sbi/__init__.py"
@@ -83,7 +83,7 @@ src = ["src", "tests"]
 select = ["E", "F", "W", "I", "UP", "B", "NPY"]
 
 [tool.ruff.lint.per-file-ignores]
-# cells for the team: many names appear or are used only once the team has written its part
+# cells to complete: many names appear or are used only once the missing part is written
 "notebooks/**" = ["E402", "F401", "F821", "F841", "B018"]
 
 # ---------------------------------------------------------------------------------------------------------------- mypy
