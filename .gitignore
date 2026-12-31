@@ -1,6 +1,6 @@
-# Simulated events and trained networks (the events of the experiment are in data/experiment/)
-/data/simulation/
-/data/networks/
+# Simulated events and trained networks (the events of the experiment are in project/data/experiment/)
+/project/data/simulation/
+/project/data/networks/
 
 # Python
 __pycache__/
@@ -45,5 +45,8 @@ slurm-*.out
 .DS_Store
 Thumbs.db
 
-# Copies of the notebooks in which a team works
-/notebooks/my_*.ipynb
+# Copies of the notebooks in which you work
+/project/notebooks/my_*.ipynb
+
+# The website, built by site/build.py
+/_site/

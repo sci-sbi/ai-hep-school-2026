@@ -68,7 +68,7 @@ Issues = "https://github.com/sci-sbi/neutrino-sbi-project/issues"
 path = "src/neutrino_sbi/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/README.md", "/CITATION.cff", "/LICENSE"]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/neutrino_sbi"]
