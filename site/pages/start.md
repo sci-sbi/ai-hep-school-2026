@@ -16,6 +16,6 @@ There are two ways, and the notebooks are the same. They need no graphics card.
 <p>You need Python 3.10 or newer, and 2 GB of disk space.</p>
 <a class="button" href="#linux-and-macos">Install the project</a>
 <p>The installation includes all five notebooks, in the folder <code>project/notebooks</code>.</p>
-<p>Without <code>git</code>, download the repository as a <a href="https://github.com/{{repository}}/archive/refs/heads/main.zip">ZIP file</a> instead of the first command.</p>
+<p>Without <code>git</code>, download the repository as a <a href="https://github.com/{{repository}}/archive/refs/heads/main.zip">ZIP file</a> instead of the first command, and continue in its folder <code>project</code>.</p>
 </section>
 </div>

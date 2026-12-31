@@ -165,7 +165,7 @@ def project_pages() -> list[Page]:
     installation = docs("install").replace("# Installation", "## Installation", 1)
     return [
         Page("index", "Overview", written("overview"), "A project on simulation-based inference for neutrino physics."),
-        Page("start", "Start", written("start") + installation, "Two ways to work on the project."),
+        Page("start", "Start", written("start") + "\n" + installation, "Two ways to work on the project."),
         Page("notebooks", "Notebooks", written("notebooks"), "The five notebooks of the project."),
         *(Page(name, label, docs(name), description) for name, (label, description) in BACKGROUND.items()),
     ]
