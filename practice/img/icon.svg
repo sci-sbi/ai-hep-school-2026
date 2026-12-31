@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img">
+<title>Sci-SBI</title>
+<defs>
+<linearGradient id="forward" gradientUnits="userSpaceOnUse" x1="54" y1="96" x2="164" y2="26"><stop offset="0" stop-color="#151517"/><stop offset="0.5" stop-color="#0A0B0D"/><stop offset="1" stop-color="#64656B"/></linearGradient>
+<linearGradient id="return" gradientUnits="userSpaceOnUse" x1="55" y1="90" x2="166" y2="32"><stop offset="0" stop-color="#ED3936"/><stop offset="0.5" stop-color="#B7121D"/><stop offset="1" stop-color="#8B0000"/></linearGradient>
+<linearGradient id="obs" gradientUnits="userSpaceOnUse" x1="97" y1="88" x2="103" y2="112"><stop offset="0" stop-color="#ED3936"/><stop offset="0.5" stop-color="#B7121D"/><stop offset="1" stop-color="#8B0000"/></linearGradient>
+</defs>
+<path fill="url(#forward)" d="M105 122C50 112 15 89 25 57C36 25 84 7 128 10C182 14 193 55 137 81C165 53 137 41 105 46C52 54 59 94 105 122Z" /><g transform="rotate(180 100 100)"><path fill="url(#return)" d="M105 122C50 112 15 89 25 57C36 25 84 7 128 10C182 14 193 55 137 81C165 53 137 41 105 46C52 54 59 94 105 122Z" /></g><circle cx="100" cy="100" r="15.2" fill="#FFFFFF" /><circle cx="100" cy="100" r="13" fill="url(#obs)" />
+</svg>
